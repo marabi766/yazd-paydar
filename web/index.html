@@ -88,7 +88,16 @@ body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-a
 .seg { display: inline-flex; background: var(--surface-2); border-radius: 10px; padding: 3px; gap: 2px; }
 .seg button { border: 0; background: transparent; padding: 4px 11px; border-radius: 8px; font-size: 12.5px; font-weight: 600; color: var(--muted); }
 .seg button[aria-pressed="true"] { background: var(--surface); color: var(--text); box-shadow: 0 1px 3px rgb(0 0 0 / .08); }
-.search { position: relative; flex: 1 1 200px; max-width: 320px; }
+.search { position: relative; flex: 1 1 240px; max-width: 380px; }
+.sr { position: absolute; top: 40px; right: 0; z-index: 41; width: min(620px, calc(100vw - 32px)); max-height: min(70vh, 640px); overflow-y: auto; overscroll-behavior: contain; background: var(--surface); border: 1px solid var(--border); border-radius: 12px; box-shadow: var(--shadow-float); padding: 6px; }
+.sr-head { display: flex; justify-content: space-between; align-items: center; gap: 8px; padding: 6px 8px 8px; font-size: 12px; color: var(--muted); border-bottom: 1px solid var(--border); margin-bottom: 4px; position: sticky; top: -6px; background: var(--surface); z-index: 1; }
+.sr-grp { font-size: 11.5px; font-weight: 700; color: var(--muted); padding: 8px 8px 2px; }
+.sr-item { display: block; width: 100%; text-align: right; border: 0; background: none; border-radius: 9px; padding: 7px 9px; font-size: 13px; line-height: 1.75; }
+.sr-item:hover, .sr-item.on { background: var(--surface-2); }
+.sr-item .m { display: flex; gap: 6px; align-items: center; flex-wrap: wrap; font-size: 11.5px; color: var(--muted); margin-top: 2px; }
+.sr-item mark { background: color-mix(in srgb, var(--st-warn) 45%, transparent); color: inherit; border-radius: 3px; padding: 0 1px; }
+.sr-empty { padding: 18px 10px; text-align: center; color: var(--muted); font-size: 13px; }
+[data-nid].hit { outline: 2px solid var(--accent); outline-offset: 4px; border-radius: 6px; transition: outline-color 1.6s; }
 .search input { width: 100%; height: 34px; border-radius: 10px; border: 1px solid var(--border); background: var(--surface); padding: 0 32px 0 10px; font-size: 13px; }
 .search svg { position: absolute; right: 9px; top: 9px; width: 16px; height: 16px; stroke: var(--muted); fill: none; stroke-width: 2; }
 .pick { position: relative; }
@@ -96,12 +105,15 @@ body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-a
 .pick > button .cnt { background: var(--accent); color: var(--accent-ink); border-radius: 999px; padding: 0 7px; font-size: 11px; line-height: 18px; }
 .pick > button .lbl { text-align: right; line-height: 1.5; padding-block: 4px; }
 .pick > button::after { content: ""; width: 7px; height: 7px; border: solid var(--muted); border-width: 0 1.6px 1.6px 0; transform: rotate(45deg) translateY(-2px); }
-.pop { position: absolute; top: 40px; right: 0; z-index: 40; width: min(340px, calc(100vw - 32px)); background: var(--surface); border: 1px solid var(--border); border-radius: 12px; box-shadow: var(--shadow-float); padding: 8px; }
-.pop input { width: 100%; height: 32px; border: 1px solid var(--border); border-radius: 8px; padding: 0 8px; background: var(--surface-2); font-size: 13px; }
-.pop ul { list-style: none; margin: 6px 0 0; padding: 0; max-height: 300px; overflow-y: auto; }
-.pop li label { display: flex; gap: 8px; align-items: flex-start; padding: 5px 6px; border-radius: 7px; font-size: 13px; line-height: 1.55; cursor: pointer; }
+.pop { position: absolute; top: 40px; right: 0; z-index: 40; width: min(380px, calc(100vw - 32px)); background: var(--surface); border: 1px solid var(--border); border-radius: 12px; box-shadow: var(--shadow-float); padding: 8px; }
+.pop input[type="search"] { width: 100%; height: 34px; border: 1px solid var(--border); border-radius: 8px; padding: 0 8px; background: var(--surface-2); font-size: 13px; }
+.pop ul { list-style: none; margin: 6px 0 0; padding: 0; max-height: min(360px, 55vh); overflow-y: auto; overscroll-behavior: contain; }
+.pop li label { display: grid; grid-template-columns: 18px minmax(0, 1fr) auto; gap: 10px; align-items: start; padding: 6px 8px; border-radius: 7px; font-size: 13px; line-height: 1.6; cursor: pointer; }
+.pop li input[type="checkbox"] { width: 16px; height: 16px; margin: 3px 0 0; accent-color: var(--accent); cursor: pointer; }
+.pop li label span { text-align: right; }
+.pop li label:has(input:checked) { background: var(--accent-soft); }
 .pop li label:hover { background: var(--surface-2); }
-.pop li small { color: var(--muted); margin-inline-start: auto; font-size: 11.5px; }
+.pop li small { color: var(--muted); font-size: 11.5px; padding-top: 1px; font-variant-numeric: tabular-nums; }
 .pop li.grp { font-size: 11px; color: var(--muted); padding: 6px 6px 2px; }
 .pop .pop-foot { display: flex; justify-content: space-between; gap: 8px; border-top: 1px solid var(--border); margin-top: 6px; padding-top: 6px; }
 .link-btn { border: 0; background: none; color: var(--accent); font-size: 12.5px; font-weight: 600; padding: 2px 4px; }
@@ -216,6 +228,8 @@ td small { color: var(--muted); }
 .theme-chips button { border: 1px solid var(--border); background: var(--surface); border-radius: 999px; padding: 2px 11px; font-size: 12px; font-weight: 600; }
 .theme-chips button[aria-pressed="true"] { background: var(--accent); color: var(--accent-ink); border-color: var(--accent); }
 .prose { font-size: 14px; line-height: 2.05; max-width: 80ch; }
+/* Running text is justified (right-aligned last line), as in Persian print. */
+.prose p, .page-head p, .panel .hint, .stmt p, .sec li, ul.plain li, ol.steps li, .gist dd, .note, .flag { text-align: justify; text-align-last: right; hyphens: none; }
 .prose p { margin: 0 0 10px; }
 ol.steps, ul.plain { margin: 0; padding: 0 18px 0 0; display: flex; flex-direction: column; gap: 6px; font-size: 13.5px; line-height: 1.85; }
 .analysis-card { border: 1px solid var(--border); border-radius: 14px; background: var(--surface); padding: 14px 16px; display: flex; flex-direction: column; gap: 8px; }
@@ -274,6 +288,8 @@ details[open] summary { margin-bottom: 6px; }
   .filters { position: static; }
 }
 @media (max-width: 560px) {
+  .search { flex-basis: 100%; max-width: none; }
+  .sr { width: 100%; }
   .app { grid-template-columns: 52px minmax(0, 1fr); }
   .nav { padding-left: 4px; padding-right: max(4px, env(safe-area-inset-right, 0px)); }
   .brand-mark { width: 32px; height: 32px; }
@@ -361,11 +377,11 @@ let D = null;            // data.json
 let SHEETS = [];
 const F = { set: "all", area: new Set(), agency: new Set(), county: new Set(), status: new Set(), fund: new Set(), q: "" };
 let riskTheme = null;    // risks page theme filter
+let stmtLimit = 60;      // risks page: statements shown before «more»
 let sortState = store.get("yp-sort", { key: "page", dir: 1 });
 let mapMetric = "count";
 
 function applyFilters(list, opts = {}) {
-  const q = norm(F.q);
   return list.filter((s) => {
     if (!opts.ignoreSet && F.set !== "all" && s.set !== F.set) return false;
     if (F.area.size && !F.area.has(s.area)) return false;
@@ -373,7 +389,7 @@ function applyFilters(list, opts = {}) {
     if (F.county.size && !s.counties.some((c) => F.county.has(c))) return false;
     if (F.status.size && !F.status.has(s.status)) return false;
     if (F.fund.size && !F.fund.has(s.fund)) return false;
-    if (q && !s._q.includes(q)) return false;
+    if (F.q.trim() && !SEARCH.sheets.has(s.id)) return false;
     return true;
   });
 }
@@ -495,6 +511,125 @@ function scatter(points, { xLabel, yLabel, xMax = 150 } = {}) {
   return out + "</svg>";
 }
 
+/* ================= search (fuzzy, over everything the radar holds) ================= */
+// Every worksheet field and every report passage is one entry. A query matches an entry when each of its words is
+// found in it: inside a word (prefix or part), or, for words of 4+ letters, within one or two typing mistakes. Persian
+// letter variants (ي/ی، ك/ک، ة/ه، أ/ا), digits (۱/1) and half-spaces are made equal first.
+const STOP = new Set(["و", "در", "از", "به", "با", "که", "این", "آن", "را", "تا", "بر", "برای", "های", "ها", "یا", "هم", "می", "است"]);
+const nz = (t) => String(t ?? "").toLowerCase()
+  .replace(/ي|ى/g, "ی").replace(/ك/g, "ک").replace(/[ۀة]/g, "ه").replace(/[أإآٱ]/g, "ا").replace(/ؤ/g, "و").replace(/ئ/g, "ی")
+  .replace(/[ً-ٰٟـ]/g, "")
+  .replace(/[۰-۹]/g, (d) => "۰۱۲۳۴۵۶۷۸۹".indexOf(d)).replace(/[٠-٩]/g, (d) => "٠١٢٣٤٥٦٧٨٩".indexOf(d))
+  .replace(/‌/g, "");
+const wordsOf = (t) => nz(t).split(/[^\p{L}\p{N}]+/u).filter((w) => w.length > 1);
+function lev(a, b, max) {   // edit distance, stopping once it passes `max`
+  if (Math.abs(a.length - b.length) > max) return max + 1;
+  let prev = Array.from({ length: b.length + 1 }, (_, i) => i);
+  for (let i = 1; i <= a.length; i++) {
+    const cur = [i]; let best = i;
+    for (let j = 1; j <= b.length; j++) { cur[j] = Math.min(prev[j] + 1, cur[j - 1] + 1, prev[j - 1] + (a[i - 1] === b[j - 1] ? 0 : 1)); best = Math.min(best, cur[j]); }
+    if (best > max) return max + 1;
+    prev = cur;
+  }
+  return prev[b.length];
+}
+const KIND = { sheet: "کاربرگ", done: "اقدام انجام‌شده", remaining: "اقدام باقی‌مانده", risks: "ریسک", obstacles: "مانع", success: "علت موفقیت", notes: "ملاحظه", report: "متن گزارش" };
+let ENTRIES = [], VOCAB = new Map();
+let SEARCH = { q: "", hits: [], sheets: new Set(), tokens: [] };
+function buildSearch() {
+  ENTRIES = []; VOCAB = new Map();
+  const add = (e) => { e.flat = wordsOf(e.text).join(" "); const i = ENTRIES.push(e) - 1; for (const w of new Set(wordsOf(e.text))) { if (!VOCAB.has(w)) VOCAB.set(w, []); VOCAB.get(w).push(i); } };
+  for (const s of SHEETS) {
+    add({ kind: "sheet", text: [s.title, s.agency, s.area, s.unit, s.scope, ...s.counties].filter(Boolean).join(" "), sheet: s });
+    for (const k of ["done", "remaining", "risks", "obstacles", "success", "notes"]) for (const x of s[k]) add({ kind: k, text: x, sheet: s });
+    for (const o of s.other || []) for (const x of o.items) add({ kind: "notes", text: x, sheet: s, label: o.label });
+  }
+  const N = D.narrative || {};
+  (N.summary || "").split(/\n\n+/).forEach((x, i) => add({ kind: "report", label: "چکیدهٔ مدیریتی", text: x, nid: `sum-${i}` }));
+  (N.target_analysis || []).forEach((x, i) => add({ kind: "report", label: "تبیین هدف: " + x.heading, text: x.heading + " " + x.text, show: x.text, nid: `ta-${i}` }));
+  (N.discussion || []).forEach((d, i) => d.paragraphs.forEach((x, j) => add({ kind: "report", label: d.heading, text: x, nid: `d-${i}-${j}` })));
+  [["limits_program", "lp", "محدودیت پیشبرد برنامه"], ["proposals_program", "pp", "پیشنهاد برای پیشبرد برنامه"], ["limits_report", "lr", "محدودیت تدوین گزارش"], ["proposals_report", "pr", "پیشنهاد برای گزارش‌های آینده"], ["method_steps", "ms", "روش تهیهٔ گزارش"]]
+    .forEach(([k, id, label]) => (N[k] || []).forEach((x, i) => add({ kind: "report", label, text: x, nid: `${id}-${i}` })));
+}
+function runSearch(q) {
+  const raw = String(q || "").trim();
+  SEARCH = { q: raw, hits: [], sheets: new Set(), tokens: [] };
+  if (!raw) return;
+  const toks = wordsOf(raw).filter((t) => !STOP.has(t));
+  const tokens = toks.length ? toks : wordsOf(raw);
+  if (!tokens.length) return;
+  SEARCH.tokens = tokens;
+  const score = new Map();   // entry -> [summed score, tokens matched]
+  tokens.forEach((t) => {
+    const best = new Map();
+    const tol = t.length >= 7 ? 2 : t.length >= 4 ? 1 : 0;
+    const put = (ids, sc) => { for (const i of ids) best.set(i, Math.max(best.get(i) || 0, sc)); };
+    for (const [w, ids] of VOCAB) {   // the word as typed: whole word, start of a word, or inside one
+      if (w === t) put(ids, 3); else if (w.startsWith(t)) put(ids, 2.4); else if (t.length >= 3 && w.includes(t)) put(ids, 1.8);
+    }
+    if (!best.size && tol) for (const [w, ids] of VOCAB) {   // only when nothing matched as typed: allow typing mistakes
+      if (lev(t, w, tol) <= tol) put(ids, 1.2);
+      else if (w.length > t.length && lev(t, w.slice(0, t.length), 1) <= 1) put(ids, 1);
+    }
+    for (const [i, sc] of best) { const v = score.get(i) || [0, 0]; score.set(i, [v[0] + sc, v[1] + 1]); }
+  });
+  const phrase = wordsOf(raw).join(" ");
+  const need = tokens.length >= 4 ? tokens.length - 1 : tokens.length;   // a long query may miss one word
+  const hits = [];
+  for (const [i, [sc, n]] of score) {
+    if (n < need) continue;
+    const e = ENTRIES[i];
+    hits.push({ e, sc: sc + (n === tokens.length ? 2 : 0) + (phrase.length > 2 && e.flat.includes(phrase) ? 4 : 0) + (e.kind === "sheet" ? 1.5 : 0) });
+  }
+  hits.sort((a, b) => b.sc - a.sc);
+  SEARCH.hits = hits;
+  for (const h of hits) if (h.e.sheet) SEARCH.sheets.add(h.e.sheet.id);
+}
+// Highlight the typed words in a passage (letter variants and half-spaces allowed); fuzzy-only matches stay plain.
+const VAR = { "ی": "[یيى]", "ک": "[کك]", "ه": "[هۀة]", "ا": "[اأإآ]", "و": "[وؤ]" };
+function marked(text, tokens, len = 220) {
+  let t = String(text ?? "");
+  const pats = tokens.filter((x) => x.length >= 2).map((x) => [...x].map((c) => (VAR[c] || c.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")) + "‌?").join(""));
+  const re = pats.length ? new RegExp(`(${pats.join("|")})`, "gi") : null;
+  if (t.length > len) {
+    const m = re ? t.search(re) : -1;
+    const start = m > len / 2 ? Math.max(0, m - Math.floor(len / 3)) : 0;
+    t = (start ? "…" : "") + t.slice(start, start + len) + (start + len < t.length ? "…" : "");
+  }
+  if (!re) return esc(t);
+  return t.split(re).map((part, i) => (i % 2 ? `<mark>${esc(part)}</mark>` : esc(part))).join("");
+}
+function showResults() {
+  const box = document.getElementById("sr"), inp = document.getElementById("q");
+  if (!box) return;
+  if (!SEARCH.q) { hideResults(); return; }
+  const H = SEARCH.hits, tk = SEARCH.tokens;
+  const sheets = H.filter((h) => h.e.kind === "sheet").slice(0, 8);
+  const lines = H.filter((h) => h.e.kind !== "sheet" && h.e.kind !== "report").slice(0, 30);
+  const report = H.filter((h) => h.e.kind === "report").slice(0, 12);
+  const item = (h) => h.e.kind === "sheet"
+    ? `<button type="button" class="sr-item" data-ws="${esc(h.e.sheet.id)}"><div>${marked(h.e.sheet.title, tk)}</div><div class="m">${pill(h.e.sheet.status)}<span>${marked(h.e.sheet.agency, tk)}</span><span>· ${esc(h.e.sheet.area)}</span><span>· صفحهٔ ${fa(h.e.sheet.page, 0)}</span></div></button>`
+    : h.e.kind === "report"
+      ? `<button type="button" class="sr-item" data-nid="${esc(h.e.nid)}"><div>${marked(h.e.show || h.e.text, tk)}</div><div class="m"><span class="tag">${esc(h.e.label)}</span></div></button>`
+      : `<button type="button" class="sr-item" data-ws="${esc(h.e.sheet.id)}"><div>${marked(h.e.text, tk)}</div><div class="m"><span class="tag">${esc(h.e.label || KIND[h.e.kind])}</span><span>${esc(h.e.sheet.title.length > 70 ? h.e.sheet.title.slice(0, 70) + "…" : h.e.sheet.title)}</span></div></button>`;
+  const grp = (title, arr, total) => arr.length ? `<div class="sr-grp">${title} (${fa(total, 0)})</div>${arr.map(item).join("")}` : "";
+  const nS = H.filter((h) => h.e.kind === "sheet").length, nL = H.filter((h) => h.e.kind !== "sheet" && h.e.kind !== "report").length, nR = H.filter((h) => h.e.kind === "report").length;
+  box.innerHTML = `<div class="sr-head"><span>${H.length ? `${fa(H.length, 0)} نتیجه · داشبورد به ${fa(SEARCH.sheets.size, 0)} کاربرگ محدود شد` : "نتیجه‌ای پیدا نشد"}</span><span><button type="button" class="link-btn" data-srclear="1">پاک کردن جست‌وجو</button><button type="button" class="link-btn" data-srclose="1">بستن</button></span></div>
+    ${H.length ? grp("کاربرگ‌ها", sheets, nS) + grp("اقدام‌ها، ریسک‌ها، موانع و ملاحظات", lines, nL) + grp("متن گزارش", report, nR)
+      : `<div class="sr-empty">برای «${esc(SEARCH.q)}» چیزی پیدا نشد. واژهٔ کوتاه‌تر یا هم‌معنی را امتحان کنید.</div>`}`;
+  box.hidden = false; inp?.setAttribute("aria-expanded", "true");
+}
+function hideResults() { const box = document.getElementById("sr"); if (box) box.hidden = true; document.getElementById("q")?.setAttribute("aria-expanded", "false"); }
+function goReport(nid) {
+  if (view !== "analysis") go("analysis");
+  setTimeout(() => {
+    const el = document.querySelector(`[data-nid="${CSS.escape(nid)}"]`); if (!el) return;
+    el.querySelector("details")?.setAttribute("open", "");
+    el.scrollIntoView({ behavior: "smooth", block: "center" });
+    el.classList.add("hit"); setTimeout(() => el.classList.remove("hit"), 2600);
+  }, 60);
+}
+
 /* ================= filters UI ================= */
 function counts(list, f) { const m = new Map(); list.forEach((s) => { const ks = f(s); (Array.isArray(ks) ? ks : [ks]).forEach((k) => k && m.set(k, (m.get(k) || 0) + 1)); }); return m; }
 const PICKERS = [
@@ -524,7 +659,7 @@ function renderFilters() {
     <div class="seg" role="group" aria-label="مجموعهٔ کاربرگ‌ها">
       ${[["all", "همه"], ["t", "۲۹ هدف کمی"], ["s", "۱۳۱ بخشی و فرابخشی"]].map(([k, l]) => `<button type="button" data-set="${k}" aria-pressed="${F.set === k}">${l}</button>`).join("")}
     </div>
-    <label class="search"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><input id="q" type="search" placeholder="جست‌وجو در عنوان، اقدام، ریسک و مانع…" value="${esc(F.q)}" aria-label="جست‌وجو"></label>
+    <div class="search" role="search"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><input id="q" type="search" autocomplete="off" placeholder="جست‌وجو در همهٔ رادار: کاربرگ، دستگاه، اقدام، ریسک، متن گزارش…" value="${esc(F.q)}" aria-label="جست‌وجو در همهٔ رادار" aria-controls="sr" aria-expanded="false"><div class="sr" id="sr" hidden></div></div>
     ${PICKERS.map((p) => `<div class="pick" data-pick="${p.key}"><button type="button" aria-haspopup="listbox" aria-expanded="${openPick === p.key}">${F[p.key].size ? `<span class="cnt">${fa(F[p.key].size, 0)}</span>` : ""}<span class="lbl">${esc(F[p.key].size === 1 ? optText(p.key, [...F[p.key]][0]) : p.label)}</span></button></div>`).join("")}
     <span class="result-count">${fa(n, 0)} کاربرگ از ${fa(SHEETS.length, 0)}</span>
     <div class="active-chips">${PICKERS.flatMap((p) => [...F[p.key]].map((v) => `<button type="button" class="chip" data-unpick="${p.key}" data-v="${esc(v)}">${esc(optText(p.key, v))}<i aria-label="حذف">×</i></button>`)).join("")}${hasFilters() ? `<button type="button" class="link-btn" data-clear="1">پاک کردن همهٔ فیلترها</button>` : ""}</div>`;
@@ -536,7 +671,10 @@ function renderPop(key, keepQuery) {
   const p = PICKERS.find((x) => x.key === key);
   let pop = host.querySelector(".pop");
   const q = keepQuery ?? "";
-  if (!pop) { pop = document.createElement("div"); pop.className = "pop"; pop.innerHTML = `<input type="search" placeholder="بنویسید تا پیدا شود…" aria-label="جست‌وجو در ${esc(p.label)}" id="pick-q-${key}"><ul role="listbox" aria-multiselectable="true"></ul><div class="pop-foot"><button type="button" class="link-btn" data-pclear="${key}">همه</button><button type="button" class="link-btn" data-pclose="1">بستن</button></div>`; host.append(pop); }
+  if (!pop) { pop = document.createElement("div"); pop.className = "pop"; pop.innerHTML = `<input type="search" placeholder="بنویسید تا پیدا شود…" aria-label="جست‌وجو در ${esc(p.label)}" id="pick-q-${key}"><ul role="listbox" aria-multiselectable="true"></ul><div class="pop-foot"><button type="button" class="link-btn" data-pclear="${key}">پاک کردن انتخاب</button><button type="button" class="link-btn" data-pclose="1">بستن</button></div>`; host.append(pop); }
+  // keep the list on screen: open towards whichever side has room
+  const hr = host.getBoundingClientRect();
+  if (hr.right - Math.min(380, innerWidth - 32) < 8) { pop.style.right = "auto"; pop.style.left = "0"; } else { pop.style.left = ""; pop.style.right = ""; }
   const nq = norm(q);
   const opts = p.options();
   pop.querySelector("ul").innerHTML = opts.filter((o) => o.grp || !nq || norm(o.text || o.v).includes(nq)).map((o) => o.grp
@@ -546,6 +684,10 @@ function renderPop(key, keepQuery) {
 }
 document.getElementById("filters").addEventListener("click", (e) => {
   const t = e.target;
+  const it = t.closest(".sr-item");
+  if (it) { hideResults(); if (it.dataset.ws) openSheet(it.dataset.ws); else if (it.dataset.nid) goReport(it.dataset.nid); return; }
+  if (t.closest("[data-srclose]")) { hideResults(); return; }
+  if (t.closest("[data-srclear]")) { F.q = ""; runSearch(""); hideResults(); changed(); return; }
   const set = t.closest("[data-set]"); if (set) { F.set = set.dataset.set; changed(); return; }
   const pk = t.closest(".pick > button"); if (pk) { const k = pk.parentElement.dataset.pick; openPick = openPick === k ? null : k; renderFilters(); return; }
   const un = t.closest("[data-unpick]"); if (un) { F[un.dataset.unpick].delete(un.dataset.v); changed(); return; }
@@ -560,10 +702,31 @@ document.getElementById("filters").addEventListener("change", (e) => {
   changed(true); renderPop(k, q);
 });
 document.getElementById("filters").addEventListener("input", (e) => {
-  if (e.target.id === "q") { F.q = e.target.value; clearTimeout(window._qt); window._qt = setTimeout(() => { renderView(); document.querySelector(".result-count").textContent = `${fa(applyFilters(SHEETS).length, 0)} کاربرگ از ${fa(SHEETS.length, 0)}`; }, 180); return; }
+  if (e.target.id === "q") {
+    F.q = e.target.value;
+    clearTimeout(window._qt);
+    window._qt = setTimeout(() => { runSearch(F.q); showResults(); renderView(); document.querySelector(".result-count").textContent = `${fa(applyFilters(SHEETS).length, 0)} کاربرگ از ${fa(SHEETS.length, 0)}`; }, 160);
+    return;
+  }
   if (e.target.id?.startsWith("pick-q-")) renderPop(e.target.id.slice(7), e.target.value);
 });
-document.addEventListener("click", (e) => { if (openPick && !e.target.closest(".pick") && document.contains(e.target)) { openPick = null; renderFilters(); } });
+document.addEventListener("click", (e) => {
+  if (openPick && !e.target.closest(".pick") && document.contains(e.target)) { openPick = null; renderFilters(); }
+  if (!e.target.closest(".search")) hideResults();
+});
+document.getElementById("filters").addEventListener("focusin", (e) => { if (e.target.id === "q" && F.q.trim()) showResults(); });
+document.getElementById("filters").addEventListener("keydown", (e) => {
+  if (e.target.id !== "q") return;
+  const items = [...document.querySelectorAll("#sr .sr-item")];
+  const cur = items.findIndex((x) => x.classList.contains("on"));
+  if (e.key === "ArrowDown" || e.key === "ArrowUp") {
+    e.preventDefault(); if (!items.length) return;
+    const n = e.key === "ArrowDown" ? (cur + 1) % items.length : (cur <= 0 ? items.length - 1 : cur - 1);
+    items.forEach((x, i) => x.classList.toggle("on", i === n)); items[n].scrollIntoView({ block: "nearest" });
+  } else if (e.key === "Enter") {
+    e.preventDefault(); (items[cur] || items[0])?.click();
+  } else if (e.key === "Escape") { e.stopPropagation(); hideResults(); }
+});
 document.addEventListener("keydown", (e) => { if (e.key === "Escape") { if (!document.getElementById("drawer").hidden) closeDrawer(); else if (openPick) { openPick = null; renderFilters(); } else if (document.getElementById("side").classList.contains("open")) setNav(false); } });
 function changed(keepPop) { if (!keepPop) openPick = null; store.set("yp-filters", { set: F.set, area: [...F.area], agency: [...F.agency], county: [...F.county], status: [...F.status], fund: [...F.fund] }); renderFilters(); renderView(); }
 function setOnly(key, v) { F[key].clear(); F[key].add(v); changed(); window.scrollTo({ top: 0, behavior: "smooth" }); }
@@ -696,7 +859,7 @@ function vAgencies() {
   const ag = [...counts(L, (s) => s.agency)].map(([a, n]) => { const g = L.filter((s) => s.agency === a); return { a, n, g, med: median(g.filter((s) => s.ach != null).map((s) => s.achC)), done: sum(g.map((s) => s.done.length)), rem: sum(g.map((s) => s.remaining.length)), rk: sum(g.map((s) => s.risks.length + s.obstacles.length)) }; }).sort((a, b) => b.n - a.n);
   const stackRows = ag.map((x) => ({ label: x.a, key: x.a, value: x.n, display: fa(x.n, 0), stack: statusParts(x.g) }));
   const medRows = ag.filter((x) => x.med != null).sort((a, b) => b.med - a.med).map((x) => ({ label: x.a, key: x.a, value: Math.min(150, x.med), display: pct(x.med), small: `${fa(x.g.filter((s) => s.ach != null).length, 0)} کاربرگ`, color: "var(--viz-1)", tip: [["میانهٔ درصد تحقق", pct(x.med)], ["کاربرگ دارای درصد", fa(x.g.filter((s) => s.ach != null).length, 0)]] }));
-  const loadRows = ag.map((x) => ({ label: x.a, key: x.a, value: x.done + x.rem, max: undefined, display: fa(x.done, 0) + " / " + fa(x.rem, 0), stack: [{ v: x.done, color: "var(--viz-3)", label: "انجام‌شده" }, { v: x.rem, color: "var(--viz-4)", label: "باقی‌مانده" }] })).sort((a, b) => b.value - a.value);
+  const loadRows = ag.map((x) => ({ label: x.a, key: x.a, value: x.done + x.rem, max: undefined, display: fa(x.done, 0) + " انجام‌شده", small: fa(x.rem, 0) + " باقی‌مانده", stack: [{ v: x.done, color: "var(--viz-3)", label: "انجام‌شده" }, { v: x.rem, color: "var(--viz-4)", label: "باقی‌مانده" }] })).sort((a, b) => b.value - a.value);
   return `<div class="page-head"><h2>دستگاه‌های متولی</h2><p>سهم هر دستگاه از کاربرگ‌ها، وضعیت تحقق و بار اقدام‌های انجام‌شده و باقی‌مانده. روی نام هر دستگاه بزنید تا همهٔ داشبورد به همان دستگاه محدود شود.</p></div>
   <div class="grid kpis">${kpi("دستگاه متولی", fa(ag.length, 0), "در فیلتر فعلی")}${kpi("بیشترین کاربرگ", fa(ag[0].n, 0), esc(ag[0].a))}${kpi("میانهٔ کاربرگ هر دستگاه", fa(median(ag.map((x) => x.n))), "کاربرگ")}</div>
   <div class="grid cols-2">
@@ -752,7 +915,7 @@ function vRisks() {
   if (!L.length) return emptyAll();
   const th = D.themes;
   const rows = th.map((t) => ({ t, r: L.filter((s) => s.riskThemes.includes(t.k)).length, o: L.filter((s) => s.obsThemes.includes(t.k)).length })).sort((a, b) => (b.r + b.o) - (a.r + a.o));
-  const tr = rows.filter((x) => x.r + x.o).map((x) => ({ label: x.t.label, key: x.t.k, value: x.r + x.o, display: fa(x.r, 0) + " / " + fa(x.o, 0), stack: [{ v: x.r, color: "var(--st-serious)", label: "در ریسک‌ها" }, { v: x.o, color: "var(--st-critical)", label: "در موانع" }] }));
+  const tr = rows.filter((x) => x.r + x.o).map((x) => ({ label: x.t.label, key: x.t.k, value: x.r + x.o, display: fa(x.r, 0) + " ریسک", small: fa(x.o, 0) + " مانع", stack: [{ v: x.r, color: "var(--st-serious)", label: "در ریسک‌ها" }, { v: x.o, color: "var(--st-critical)", label: "در موانع" }] }));
   const areas = [...counts(L, (s) => s.area)].sort((a, b) => b[1] - a[1]).map(([a]) => a);
   const topT = rows.filter((x) => x.r + x.o).slice(0, 8).map((x) => x.t);
   const cellShare = (a, t) => { const g = L.filter((s) => s.area === a); return g.length ? g.filter((s) => s.themes.includes(t.k)).length / g.length : 0; };
@@ -761,38 +924,38 @@ function vRisks() {
   const stmts = [];
   L.forEach((s) => { s.risks.forEach((x, i) => stmts.push({ s, x, kind: "risk", th: s.riskTh[i] || [] })); s.obstacles.forEach((x, i) => stmts.push({ s, x, kind: "obs", th: s.obsTh[i] || [] })); });
   const shown = stmts.filter((m) => !riskTheme || m.th.includes(riskTheme));
-  const LIMIT = 150;
+  const LIMIT = stmtLimit;
   return `<div class="page-head"><h2>ریسک‌ها و موانع</h2><p>همهٔ جمله‌های بخش‌های «ریسک‌ها» و «موانع» کاربرگ‌ها با واژه‌های کلیدی در ${fa(th.length, 0)} موضوع دسته‌بندی شده است (یک جمله ممکن است در چند موضوع باشد). این دسته‌بندی ماشینی است و جایگزین داوری کارشناس نیست.</p></div>
   <div class="grid kpis">${kpi("ریسک ثبت‌شده", fa(sum(L.map((s) => s.risks.length)), 0), `در ${fa(L.filter((s) => s.risks.length).length, 0)} کاربرگ`)}${kpi("مانع ثبت‌شده", fa(sum(L.map((s) => s.obstacles.length)), 0), `در ${fa(L.filter((s) => s.obstacles.length).length, 0)} کاربرگ`)}${kpi("پرتکرارترین موضوع", rows[0] && rows[0].r + rows[0].o ? esc(rows[0].t.label) : "–", rows[0] ? `${fa(rows[0].r + rows[0].o, 0)} اشاره در کاربرگ‌ها` : "", null, true)}${kpi("علل موفقیت ثبت‌شده", fa(sum(L.map((s) => s.success.length)), 0), "بند «علل موفقیت»")}</div>
   <div class="grid cols-2">
     <div class="panel"><h3>موضوع‌ها: در ریسک‌ها و در موانع</h3><p class="hint">شمار کاربرگ‌هایی که موضوع را در ریسک‌ها (نارنجی) یا موانع (قرمز) آورده‌اند. روی موضوع بزنید تا جمله‌ها پایین صفحه بیایند.</p>${bars(tr, { onClick: "theme" })}<div class="legend"><span><i class="sw" style="background:var(--st-serious)"></i>در ریسک‌ها</span><span><i class="sw" style="background:var(--st-critical)"></i>در موانع</span></div></div>
-    <div class="panel"><h3>موضوع‌ها در هر حوزه (درصد کاربرگ‌ها)</h3><p class="hint">چند درصد کاربرگ‌های هر حوزه به هر یک از هشت موضوع پرتکرار اشاره کرده‌اند.</p>${heat}</div>
+    <div class="panel span-2"><h3>موضوع‌ها در هر حوزه (درصد کاربرگ‌ها)</h3><p class="hint">چند درصد کاربرگ‌های هر حوزه به هر یک از هشت موضوع پرتکرار اشاره کرده‌اند.</p>${heat}</div>
   </div>
   <div class="panel" style="margin-top:14px"><div class="panel-head"><h3 id="stmts">جمله‌ها (${fa(shown.length, 0)})</h3></div>
     <div class="theme-chips"><button type="button" data-theme-k="" aria-pressed="${!riskTheme}">همهٔ موضوع‌ها</button>${th.map((t) => `<button type="button" data-theme-k="${t.k}" aria-pressed="${riskTheme === t.k}">${esc(t.label)}</button>`).join("")}</div>
     <div class="statements">${shown.slice(0, LIMIT).map((m) => `<div class="stmt"><span class="kind ${m.kind}">${m.kind === "risk" ? "ریسک" : "مانع"}</span><div><p>${esc(m.x)}</p><a data-ws="${esc(m.s.id)}" tabindex="0" role="button">${esc(m.s.title)} · ${esc(m.s.agency)}</a></div></div>`).join("")}</div>
-    ${shown.length > LIMIT ? `<p class="note">${fa(LIMIT, 0)} جملهٔ نخست نشان داده شد؛ با جست‌وجو یا فیلترها فهرست را کوتاه‌تر کنید.</p>` : ""}</div>`;
+    ${shown.length > LIMIT ? `<p class="note">${fa(LIMIT, 0)} جمله از ${fa(shown.length, 0)} نشان داده شد. <button type="button" class="link-btn" data-more="1">نمایش ${fa(Math.min(60, shown.length - LIMIT), 0)} جملهٔ دیگر</button></p>` : ""}</div>`;
 }
 
 function vAnalysis() {
   const N = D.narrative;
-  const list = (a) => `<ul class="plain">${a.map((x) => `<li>${esc(x)}</li>`).join("")}</ul>`;
-  const ta = (N.target_analysis || []).filter((x) => !F.q || norm(x.heading + x.text).includes(norm(F.q)));
-  return `<div class="page-head"><h2>تحلیل، محدودیت‌ها و پیشنهادهای گزارش</h2><p>متن‌های تحلیلی گزارش: چکیدهٔ مدیریتی، تبیین ۲۹ هدف، جمع‌بندی، محدودیت‌ها و پیشنهادها. جست‌وجوی بالا تبیین‌ها را هم محدود می‌کند.</p></div>
+  const list = (a, id) => `<ul class="plain">${a.map((x, i) => `<li data-nid="${id}-${i}">${esc(x)}</li>`).join("")}</ul>`;
+  const ta = N.target_analysis || [];
+  return `<div class="page-head"><h2>تحلیل، محدودیت‌ها و پیشنهادهای گزارش</h2><p>متن‌های تحلیلی گزارش: چکیدهٔ مدیریتی، تبیین ۲۹ هدف، جمع‌بندی، محدودیت‌ها و پیشنهادها. جست‌وجوی بالا این متن‌ها را هم می‌گردد و با زدن نتیجه، همان بند را نشان می‌دهد.</p></div>
   <div class="grid cols-2">
-    <div class="panel span-2"><h3>چکیدهٔ مدیریتی</h3><div class="prose" style="margin-top:8px">${(N.summary || "").split(/\n\n+/).map((p) => `<p>${esc(p)}</p>`).join("")}</div>
+    <div class="panel span-2"><h3>چکیدهٔ مدیریتی</h3><div class="prose" style="margin-top:8px">${(N.summary || "").split(/\n\n+/).map((p, i) => `<p data-nid="sum-${i}">${esc(p)}</p>`).join("")}</div>
       ${N.pillars?.length ? `<div class="chips-row">${N.pillars.map((p) => `<span class="tag">${esc(p)}</span>`).join("")}</div><p class="note">شش برنامهٔ اصلی سند یزد پایدار.</p>` : ""}</div>
-    <div class="panel"><h3>محدودیت‌ها و چالش‌های پیشبرد برنامه</h3><p class="hint">بخش ۱۱-۱ گزارش.</p>${list(N.limits_program || [])}</div>
-    <div class="panel"><h3>پیشنهادها برای پیشبرد برنامه</h3><p class="hint">بخش ۱۲-۱ گزارش.</p>${list(N.proposals_program || [])}</div>
-    <div class="panel"><h3>محدودیت‌های تدوین گزارش</h3><p class="hint">بخش ۱۱-۲ گزارش.</p>${list(N.limits_report || [])}</div>
-    <div class="panel"><h3>پیشنهادها برای گزارش‌های آینده</h3><p class="hint">بخش ۱۲-۲ گزارش.</p>${list(N.proposals_report || [])}</div>
-    ${(N.discussion || []).map((d) => `<div class="panel span-2"><h3>${esc(d.heading)}</h3><div class="prose" style="margin-top:8px">${d.paragraphs.map((p) => `<p>${esc(p)}</p>`).join("")}</div></div>`).join("")}
+    <div class="panel"><h3>محدودیت‌ها و چالش‌های پیشبرد برنامه</h3><p class="hint">بخش ۱۱-۱ گزارش.</p>${list(N.limits_program || [], "lp")}</div>
+    <div class="panel"><h3>پیشنهادها برای پیشبرد برنامه</h3><p class="hint">بخش ۱۲-۱ گزارش.</p>${list(N.proposals_program || [], "pp")}</div>
+    <div class="panel"><h3>محدودیت‌های تدوین گزارش</h3><p class="hint">بخش ۱۱-۲ گزارش.</p>${list(N.limits_report || [], "lr")}</div>
+    <div class="panel"><h3>پیشنهادها برای گزارش‌های آینده</h3><p class="hint">بخش ۱۲-۲ گزارش.</p>${list(N.proposals_report || [], "pr")}</div>
+    ${(N.discussion || []).map((d, i) => `<div class="panel span-2"><h3>${esc(d.heading)}</h3><div class="prose" style="margin-top:8px">${d.paragraphs.map((p, j) => `<p data-nid="d-${i}-${j}">${esc(p)}</p>`).join("")}</div></div>`).join("")}
     <div class="panel span-2"><h3>تبیین و تحلیل ۲۹ هدف (بخش ۷ گزارش)</h3><p class="hint">برای هر هدف: اقدام، ریسک، مانع و نقطهٔ قوت اصلی به گفتهٔ گزارش؛ متن کامل در «متن گزارش».</p>
-      <div class="grid cols-2" style="margin-top:8px">${ta.map((x) => `<div class="analysis-card"><h4>${esc(x.heading)}</h4><dl class="gist">${x.done ? `<dt>اقدام</dt><dd>${esc(x.done)}</dd>` : ""}${x.risk ? `<dt>ریسک</dt><dd>${esc(x.risk)}</dd>` : ""}${x.obstacle ? `<dt>مانع</dt><dd>${esc(x.obstacle)}</dd>` : ""}${x.strength ? `<dt>نقطهٔ قوت</dt><dd>${esc(x.strength)}</dd>` : ""}</dl>${x.ws ? `<a class="link-btn" data-ws="${esc(x.ws)}" tabindex="0" role="button">کاربرگ این هدف</a>` : ""}<details><summary>متن گزارش</summary><div class="prose" style="font-size:13px">${esc(x.text).split(/\n+/).map((p) => `<p>${p}</p>`).join("")}</div></details></div>`).join("")}</div></div>
+      <div class="grid cols-2" style="margin-top:8px">${ta.map((x, i) => `<div class="analysis-card" data-nid="ta-${i}"><h4>${esc(x.heading)}</h4><dl class="gist">${x.done ? `<dt>اقدام</dt><dd>${esc(x.done)}</dd>` : ""}${x.risk ? `<dt>ریسک</dt><dd>${esc(x.risk)}</dd>` : ""}${x.obstacle ? `<dt>مانع</dt><dd>${esc(x.obstacle)}</dd>` : ""}${x.strength ? `<dt>نقطهٔ قوت</dt><dd>${esc(x.strength)}</dd>` : ""}</dl>${x.ws ? `<a class="link-btn" data-ws="${esc(x.ws)}" tabindex="0" role="button">کاربرگ این هدف</a>` : ""}<details><summary>متن گزارش</summary><div class="prose" style="font-size:13px">${esc(x.text).split(/\n+/).map((p) => `<p>${p}</p>`).join("")}</div></details></div>`).join("")}</div></div>
     <div class="panel span-2"><h3>کیفیت داده</h3><p class="hint">عددها و متن‌ها همان چاپ گزارش‌اند و اصلاح نشده‌اند. این کاربرگ‌ها با خودشان یا با پیوست‌ها نمی‌خوانند:</p>
       <div class="statements">${SHEETS.filter((x) => x.flags?.length).map((x) => `<div class="stmt"><span class="kind risk">صفحهٔ ${fa(x.page, 0)}</span><div>${flagText(x).map((t) => `<p>${esc(t)}</p>`).join("")}<a data-ws="${esc(x.id)}" tabindex="0" role="button">${esc(x.title)}</a></div></div>`).join("")}</div>
       <ul class="plain note" style="margin-top:10px"><li>پیوست ۱۳-۱ برای ادارهٔ کل میراث فرهنگی صفحهٔ ۲۵۷ را آورده که کاربرگی ندارد؛ به احتمال زیاد منظور صفحهٔ ۲۴۹ است.</li><li>«درصد تحقق» صفحهٔ ۴۳ (روزهای ناسالم) نرخ تغییر علامت‌دار است و در میانه‌ها به شمار نیامده است.</li><li>موضوع‌بندی ریسک‌ها و موانع با واژه‌های کلیدی و ماشینی انجام شده است.</li></ul></div>
-    <div class="panel span-2"><h3>روش تهیهٔ گزارش</h3><p class="hint">سیزده گام دبیرخانه، به ترتیب اجرا.</p><ol class="steps">${(N.method_steps || []).map((x) => `<li>${esc(x)}</li>`).join("")}</ol></div>
+    <div class="panel span-2"><h3>روش تهیهٔ گزارش</h3><p class="hint">سیزده گام دبیرخانه، به ترتیب اجرا.</p><ol class="steps">${(N.method_steps || []).map((x, i) => `<li data-nid="ms-${i}">${esc(x)}</li>`).join("")}</ol></div>
   </div>`;
 }
 
@@ -812,7 +975,8 @@ document.getElementById("view").addEventListener("click", (e) => {
   const so = t.closest("[data-sort]"); if (so) { const k = so.dataset.sort; sortState = { key: k, dir: sortState.key === k ? -sortState.dir : (COLS.find((c) => c.key === k).n ? -1 : 1) }; store.set("yp-sort", sortState); renderView(); return; }
   const cty = t.closest("[data-county]"); if (cty) { const c = cty.dataset.county; F.county.has(c) ? F.county.delete(c) : (F.county.clear(), F.county.add(c)); changed(); return; }
   const me = t.closest("[data-metric]"); if (me) { mapMetric = me.dataset.metric; renderView(); return; }
-  const thk = t.closest("[data-theme-k]"); if (thk) { riskTheme = thk.dataset.themeK || null; renderView(); document.getElementById("stmts")?.scrollIntoView({ behavior: "smooth", block: "start" }); return; }
+  if (t.closest("[data-more]")) { const y = scrollY; stmtLimit += 60; renderView(); scrollTo({ top: y }); return; }
+  const thk = t.closest("[data-theme-k]"); if (thk) { riskTheme = thk.dataset.themeK || null; stmtLimit = 60; renderView(); document.getElementById("stmts")?.scrollIntoView({ behavior: "smooth", block: "start" }); return; }
   if (t.closest("[data-clear-all]")) { F.set = "all"; F.q = ""; PICKERS.forEach((p) => F[p.key].clear()); changed(); }
 });
 document.getElementById("view").addEventListener("keydown", (e) => { if ((e.key === "Enter" || e.key === " ") && e.target.matches("[role=button],[data-ws],[data-county]")) { e.preventDefault(); e.target.click(); } });
@@ -899,7 +1063,8 @@ fetch("data.json").then((r) => { if (!r.ok) throw new Error(r.status); return r.
     for (const k of ["done", "remaining", "success", "notes"]) o[k] = s[k].filter((x) => !x.startsWith("§"));
     return o;
   };
-  SHEETS = d.sheets.map(strip).map((s) => ({ ...s, achC: s.ach == null ? null : Math.min(200, s.ach), _q: norm([s.title, s.agency, s.area, s.unit, ...s.done, ...s.remaining, ...s.risks, ...s.obstacles, ...s.success, ...s.notes].join(" ")) }));
+  SHEETS = d.sheets.map(strip).map((s) => ({ ...s, achC: s.ach == null ? null : Math.min(200, s.ach) }));
+  buildSearch();
   const saved = store.get("yp-filters", null);
   if (saved) { F.set = saved.set || "all"; ["area", "agency", "county", "status", "fund"].forEach((k) => (saved[k] || []).forEach((v) => F[k].add(v))); }
   document.getElementById("nav-foot").innerHTML = `منبع: ${esc(d.meta.source)}<br>${esc(d.meta.publisher)}، ${esc(d.meta.date)}<br>${fa(d.meta.pages, 0)} صفحه · ${fa(SHEETS.length, 0)} کاربرگ`;
