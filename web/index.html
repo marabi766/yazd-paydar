@@ -1,0 +1,906 @@
+<title>رادار یزد پایدار</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<meta name="description" content="داشبورد تحلیلی پایش برنامهٔ راهبردی توسعهٔ پایدار استان یزد (یزد پایدار) در سال ۱۴۰۴: ۲۹ کاربرگ هدف کمی و ۱۳۱ کاربرگ بخشی و فرابخشی">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700;800&display=swap">
+<style>
+/* Layout: the radars' shell (menu on the right, top bar, one filter row, cards on a quiet ground), RTL throughout.
+   Tokens are the radars' own (TradeRadar/web-ui/src/index.css); status colours are the dataviz status steps. */
+@font-face { font-family: "VazirmatnLocal"; src: url("fonts/Vazirmatn-VF.woff2") format("woff2"); font-weight: 100 900; font-display: swap; }
+:root {
+  --bg: #f6f6f3; --surface: #ffffff; --surface-2: #f0f0eb; --text: #1d1f21; --muted: #5f6368;
+  --border: #e3e3dd; --border-strong: #c9c9c1; --accent: #1f5f8b; --accent-soft: #e3eef6; --accent-ink: #ffffff;
+  --sand: #b8874a; --sand-soft: #f5ecdf;
+  --viz-1: #2a78d6; --viz-2: #eb6834; --viz-3: #1baf7a; --viz-4: #eda100; --viz-other: #9a9ea4;
+  --seq-0: #eef4fb; --seq-1: #cce3fd; --seq-2: #9dc8f7; --seq-3: #519ced; --seq-4: #2370cd; --seq-5: #0e3d7e;
+  --st-good: #0aac23; --st-warn: #fbb315; --st-serious: #f18a59; --st-critical: #dc3c3d; --st-none: #b4b7bb;
+  --grid: rgb(29 31 33 / .08); --scrim: rgb(20 22 26 / .32);
+  --shadow-float: 0 18px 48px rgb(20 24 28 / .16), 0 3px 10px rgb(20 24 28 / .07);
+  --font-text: "VazirmatnLocal", "Vazirmatn", Tahoma, sans-serif;
+  color-scheme: light;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #15171a; --surface: #1d2024; --surface-2: #262a2f; --text: #e6e6e3; --muted: #a0a4a8;
+    --border: #30353b; --border-strong: #454b52; --accent: #7fb6dd; --accent-soft: #1f3241; --accent-ink: #10202c;
+    --sand: #d9ad72; --sand-soft: #3a2f22;
+    --viz-1: #3987e5; --viz-2: #d95926; --viz-3: #199e70; --viz-4: #c98500; --viz-other: #6f747a;
+    --seq-0: #1f262e; --seq-1: #1b3655; --seq-2: #1d4f86; --seq-3: #2a6fc0; --seq-4: #519ced; --seq-5: #b6d5f8;
+    --st-none: #5c6167; --grid: rgb(230 230 227 / .08); --scrim: rgb(0 0 0 / .55);
+    --shadow-float: 0 18px 48px rgb(0 0 0 / .5), 0 3px 10px rgb(0 0 0 / .3);
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #15171a; --surface: #1d2024; --surface-2: #262a2f; --text: #e6e6e3; --muted: #a0a4a8;
+  --border: #30353b; --border-strong: #454b52; --accent: #7fb6dd; --accent-soft: #1f3241; --accent-ink: #10202c;
+  --sand: #d9ad72; --sand-soft: #3a2f22;
+  --viz-1: #3987e5; --viz-2: #d95926; --viz-3: #199e70; --viz-4: #c98500; --viz-other: #6f747a;
+  --seq-0: #1f262e; --seq-1: #1b3655; --seq-2: #1d4f86; --seq-3: #2a6fc0; --seq-4: #519ced; --seq-5: #b6d5f8;
+  --st-none: #5c6167; --grid: rgb(230 230 227 / .08); --scrim: rgb(0 0 0 / .55);
+  --shadow-float: 0 18px 48px rgb(0 0 0 / .5), 0 3px 10px rgb(0 0 0 / .3);
+  color-scheme: dark;
+}
+* { box-sizing: border-box; }
+html, body { background: var(--bg); color: var(--text); }
+body { font-family: var(--font-text); font-weight: 500; font-size: 14px; line-height: 1.75; direction: rtl; margin: 0; }
+button, input { font: inherit; color: inherit; }
+button { cursor: pointer; }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.num, td.n, .tab { font-variant-numeric: tabular-nums; }
+h1, h2, h3 { text-wrap: balance; margin: 0; }
+
+/* ---- shell ---- */
+.app { display: grid; grid-template-columns: 236px minmax(0, 1fr); min-height: 100vh; }
+.nav { grid-column: 1; grid-row: 1; position: sticky; top: 0; height: 100vh; overflow-y: auto; background: var(--surface); border-inline-start: 0; border-inline-end: 1px solid var(--border); padding: 18px 12px 24px; display: flex; flex-direction: column; gap: 18px; }
+.brand { display: flex; align-items: center; gap: 10px; padding: 0 6px; }
+.brand-mark { width: 38px; height: 38px; flex: none; }
+.brand-mark img { width: 100%; height: 100%; }
+:root[data-theme="dark"] .brand-mark img { filter: brightness(0) invert(1); }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .brand-mark img { filter: brightness(0) invert(1); } }
+.brand b { display: block; font-size: 15px; font-weight: 800; line-height: 1.4; }
+.brand span { display: block; font-size: 11.5px; color: var(--muted); line-height: 1.4; }
+.nav-group { display: flex; flex-direction: column; gap: 2px; }
+.nav-group > span { font-size: 11.5px; color: var(--muted); padding: 0 10px 4px; letter-spacing: .02em; }
+.nav a { display: flex; align-items: center; gap: 10px; padding: 7px 10px; border-radius: 10px; color: var(--text); text-decoration: none; font-weight: 600; font-size: 13.5px; }
+.nav a:hover { background: var(--surface-2); }
+.nav a[aria-current="page"] { background: var(--accent-soft); color: var(--accent); }
+.nav svg { width: 18px; height: 18px; flex: none; stroke: currentColor; fill: none; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+.nav-toggle { display: none; align-self: center; width: 40px; height: 40px; border-radius: 10px; border: 1px solid var(--border); background: var(--surface); align-items: center; justify-content: center; flex: none; }
+.nav-toggle svg { width: 20px; height: 20px; stroke: currentColor; fill: none; stroke-width: 2; stroke-linecap: round; }
+.nav-foot { margin-top: auto; font-size: 11.5px; color: var(--muted); padding: 0 10px; line-height: 1.7; }
+main { grid-column: 2; grid-row: 1; min-width: 0; padding-block: 0 48px; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
+.wrap { max-width: 1320px; margin: 0 auto; }
+.topbar { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 16px 4px 12px; flex-wrap: wrap; }
+.topbar h1 { font-size: 21px; font-weight: 800; line-height: 1.45; }
+.topbar p { margin: 2px 0 0; color: var(--muted); font-size: 12.5px; }
+.top-actions { display: flex; gap: 8px; align-items: center; }
+.icon-btn { display: inline-flex; align-items: center; justify-content: center; gap: 6px; height: 36px; min-width: 36px; padding: 0 10px; border-radius: 10px; border: 1px solid var(--border); background: var(--surface); font-size: 12.5px; font-weight: 600; }
+.icon-btn:hover { border-color: var(--border-strong); }
+.icon-btn svg { width: 17px; height: 17px; stroke: currentColor; fill: none; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+
+/* ---- filter row ---- */
+.filters { position: sticky; top: env(safe-area-inset-top, 0px); z-index: 20; background: color-mix(in srgb, var(--bg) 92%, transparent); backdrop-filter: blur(8px); padding: 8px 4px 10px; border-bottom: 1px solid var(--border); margin-bottom: 18px; display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-area-inset-top, 0px); z-index: 30; background: var(--bg); }
+.seg { display: inline-flex; background: var(--surface-2); border-radius: 10px; padding: 3px; gap: 2px; }
+.seg button { border: 0; background: transparent; padding: 4px 11px; border-radius: 8px; font-size: 12.5px; font-weight: 600; color: var(--muted); }
+.seg button[aria-pressed="true"] { background: var(--surface); color: var(--text); box-shadow: 0 1px 3px rgb(0 0 0 / .08); }
+.search { position: relative; flex: 1 1 200px; max-width: 320px; }
+.search input { width: 100%; height: 34px; border-radius: 10px; border: 1px solid var(--border); background: var(--surface); padding: 0 32px 0 10px; font-size: 13px; }
+.search svg { position: absolute; right: 9px; top: 9px; width: 16px; height: 16px; stroke: var(--muted); fill: none; stroke-width: 2; }
+.pick { position: relative; }
+.pick > button { min-height: 34px; border-radius: 10px; border: 1px solid var(--border); background: var(--surface); padding: 0 10px; font-size: 12.5px; font-weight: 600; display: inline-flex; align-items: center; gap: 6px; max-width: 340px; }
+.pick > button .cnt { background: var(--accent); color: var(--accent-ink); border-radius: 999px; padding: 0 7px; font-size: 11px; line-height: 18px; }
+.pick > button .lbl { text-align: right; line-height: 1.5; padding-block: 4px; }
+.pick > button::after { content: ""; width: 7px; height: 7px; border: solid var(--muted); border-width: 0 1.6px 1.6px 0; transform: rotate(45deg) translateY(-2px); }
+.pop { position: absolute; top: 40px; right: 0; z-index: 40; width: min(340px, calc(100vw - 32px)); background: var(--surface); border: 1px solid var(--border); border-radius: 12px; box-shadow: var(--shadow-float); padding: 8px; }
+.pop input { width: 100%; height: 32px; border: 1px solid var(--border); border-radius: 8px; padding: 0 8px; background: var(--surface-2); font-size: 13px; }
+.pop ul { list-style: none; margin: 6px 0 0; padding: 0; max-height: 300px; overflow-y: auto; }
+.pop li label { display: flex; gap: 8px; align-items: flex-start; padding: 5px 6px; border-radius: 7px; font-size: 13px; line-height: 1.55; cursor: pointer; }
+.pop li label:hover { background: var(--surface-2); }
+.pop li small { color: var(--muted); margin-inline-start: auto; font-size: 11.5px; }
+.pop li.grp { font-size: 11px; color: var(--muted); padding: 6px 6px 2px; }
+.pop .pop-foot { display: flex; justify-content: space-between; gap: 8px; border-top: 1px solid var(--border); margin-top: 6px; padding-top: 6px; }
+.link-btn { border: 0; background: none; color: var(--accent); font-size: 12.5px; font-weight: 600; padding: 2px 4px; }
+.active-chips { display: flex; flex-wrap: wrap; gap: 6px; width: 100%; }
+.active-chips:empty { display: none; }
+.chip { display: inline-flex; align-items: center; gap: 6px; padding: 1px 4px 1px 10px; border-radius: 999px; background: var(--accent-soft); color: var(--accent); font-size: 12px; font-weight: 600; border: 0; }
+.chip i { font-style: normal; width: 18px; height: 18px; display: inline-flex; align-items: center; justify-content: center; border-radius: 50%; }
+.chip:hover i { background: var(--surface); }
+.result-count { font-size: 12px; color: var(--muted); margin-inline-start: auto; }
+
+/* ---- content ---- */
+.page-head { margin: 4px 4px 16px; }
+.page-head h2 { font-size: 18px; font-weight: 800; }
+.page-head p { margin: 4px 0 0; color: var(--muted); font-size: 13px; max-width: 78ch; }
+.grid { display: grid; gap: 14px; }
+.kpis { grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); margin-bottom: 14px; }
+.kpi { background: var(--surface); border: 1px solid var(--border); border-radius: 14px; padding: 14px 16px; display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+.kpi > span:first-child { font-size: 12.5px; font-weight: 600; color: var(--muted); }
+.kpi b { font-size: 27px; font-weight: 800; line-height: 1.35; overflow-wrap: anywhere; }
+.kpi b.txt { font-size: 17px; line-height: 1.6; }
+.kpi small { font-size: 12px; color: var(--muted); line-height: 1.6; }
+.cols-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.cols-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.span-2 { grid-column: span 2; }
+.panel { background: var(--surface); border: 1px solid var(--border); border-radius: 14px; padding: 16px 18px 14px; min-width: 0; }
+.panel h3 { font-size: 14.5px; font-weight: 700; line-height: 1.6; }
+.panel .hint { font-size: 12px; color: var(--muted); margin: 2px 0 12px; line-height: 1.7; }
+.panel-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 10px; flex-wrap: wrap; }
+.legend { display: flex; flex-wrap: wrap; gap: 4px 14px; font-size: 12px; color: var(--muted); margin-top: 10px; }
+.legend span { display: inline-flex; align-items: center; gap: 6px; }
+.sw { width: 11px; height: 11px; border-radius: 3px; display: inline-block; flex: none; }
+.sw.line { height: 3px; width: 16px; border-radius: 2px; }
+.empty { padding: 26px 8px; text-align: center; color: var(--muted); font-size: 13px; }
+
+/* bars (HTML): label | bar | value; bars grow from the right, as text does */
+.bars { display: flex; flex-direction: column; gap: 7px; }
+.bar-row { display: grid; grid-template-columns: minmax(150px, 40%) minmax(60px, 1fr) minmax(52px, auto); gap: 4px 12px; align-items: center; font-size: 12.5px; border-radius: 8px; padding: 3px 4px; }
+.bar-row.click { cursor: pointer; }
+.bar-row.click:hover { background: var(--surface-2); }
+.bar-row .bl { min-width: 0; line-height: 1.45; }
+.bar-row .bl em { display: block; font-style: normal; font-size: 11px; color: var(--muted); }
+.bar-row .bl span { display: block; overflow-wrap: anywhere; }
+.track { position: relative; height: 14px; }
+.track .fill { position: absolute; top: 0; bottom: 0; right: 0; border-radius: 0 4px 4px 0; border-top-right-radius: 0; border-bottom-right-radius: 0; border-top-left-radius: 4px; border-bottom-left-radius: 4px; transition: width .5s cubic-bezier(.33,1,.68,1); }
+.track .stack { position: absolute; inset: 0; display: flex; gap: 2px; }
+.track .stack i { display: block; height: 100%; }
+.track .stack i:last-child { border-top-left-radius: 4px; border-bottom-left-radius: 4px; }
+.track .ref { position: absolute; top: -3px; bottom: -3px; width: 0; border-left: 1.5px dashed var(--text); opacity: .55; }
+.bar-row .bv { text-align: left; direction: ltr; font-weight: 700; white-space: nowrap; }
+.bar-row .bv small { display: block; font-weight: 500; font-size: 11px; color: var(--muted); }
+
+/* svg charts */
+svg.chart { display: block; width: 100%; height: auto; overflow: visible; }
+svg.chart text { fill: var(--muted); font-family: var(--font-text); font-size: 11px; }
+svg.chart .gl { stroke: var(--grid); }
+svg.chart .ax { stroke: var(--border-strong); }
+.hot { cursor: pointer; }
+.hot:hover { opacity: .85; }
+
+/* status pill */
+.pill { display: inline-flex; align-items: center; gap: 5px; border-radius: 999px; padding: 0 9px 0 8px; font-size: 11.5px; font-weight: 700; line-height: 22px; white-space: nowrap; background: var(--surface-2); color: var(--text); }
+.pill .dot { width: 8px; height: 8px; border-radius: 50%; }
+.tag { display: inline-flex; border-radius: 6px; padding: 0 7px; font-size: 11.5px; line-height: 21px; background: var(--surface-2); color: var(--muted); font-weight: 600; }
+
+/* target cards */
+.sector { margin: 22px 0 10px; display: flex; align-items: baseline; gap: 10px; }
+.sector h3 { font-size: 15.5px; font-weight: 800; }
+.sector span { color: var(--muted); font-size: 12.5px; }
+.cards { grid-template-columns: repeat(auto-fill, minmax(290px, 1fr)); }
+.tcard { background: var(--surface); border: 1px solid var(--border); border-radius: 14px; padding: 14px 16px; display: flex; flex-direction: column; gap: 8px; text-align: right; min-width: 0; }
+.tcard:hover { border-color: var(--border-strong); }
+.tcard h4 { margin: 0; font-size: 13.5px; font-weight: 700; line-height: 1.7; }
+.tcard .meta { display: flex; justify-content: space-between; align-items: center; gap: 8px; font-size: 11.5px; color: var(--muted); }
+.gauge { position: relative; height: 10px; background: var(--surface-2); border-radius: 999px; overflow: hidden; }
+.gauge i { position: absolute; right: 0; top: 0; bottom: 0; border-radius: 999px; }
+.gauge-row { display: flex; align-items: center; gap: 10px; font-size: 12px; }
+.gauge-row .gauge { flex: 1; }
+.gauge-row b { min-width: 52px; text-align: left; direction: ltr; }
+.counts { display: flex; gap: 12px; font-size: 11.5px; color: var(--muted); }
+.counts b { color: var(--text); font-weight: 700; }
+
+/* table */
+.tbl-wrap { overflow-x: auto; border: 1px solid var(--border); border-radius: 14px; background: var(--surface); }
+table { border-collapse: collapse; width: 100%; font-size: 12.5px; }
+th, td { padding: 8px 10px; text-align: right; border-bottom: 1px solid var(--border); vertical-align: top; }
+th { font-size: 11.5px; color: var(--muted); font-weight: 700; background: var(--surface-2); position: sticky; top: 0; white-space: nowrap; }
+th button { border: 0; background: none; font-weight: 700; color: inherit; padding: 0; font-size: inherit; }
+th[aria-sort] button::after { content: " ▾"; }
+th[aria-sort="ascending"] button::after { content: " ▴"; }
+td.n { text-align: left; direction: ltr; white-space: nowrap; }
+tbody tr { cursor: pointer; }
+tbody tr:hover td { background: var(--surface-2); }
+td .t { font-weight: 600; line-height: 1.6; min-width: 240px; }
+td small { color: var(--muted); }
+
+/* heat matrix */
+.heat td, .heat th { text-align: center; padding: 6px 6px; font-size: 11.5px; border: 1px solid var(--surface); }
+.heat th:first-child, .heat td:first-child { text-align: right; position: sticky; right: 0; background: var(--surface); z-index: 1; min-width: 150px; max-width: 220px; }
+.heat td.c { min-width: 42px; font-weight: 700; cursor: pointer; }
+.heat tr { cursor: default; }
+.heat tbody tr:hover td { background: inherit; }
+
+/* lists */
+.statements { display: flex; flex-direction: column; gap: 8px; }
+.stmt { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 10px; padding: 10px 12px; border: 1px solid var(--border); border-radius: 12px; background: var(--surface); }
+.stmt p { margin: 0; font-size: 13px; line-height: 1.8; }
+.stmt a { color: var(--accent); font-size: 12px; text-decoration: none; font-weight: 600; cursor: pointer; }
+.kind { font-size: 11px; font-weight: 700; padding: 0 7px; border-radius: 6px; line-height: 21px; height: 21px; white-space: nowrap; }
+.kind.risk { background: color-mix(in srgb, var(--st-serious) 22%, transparent); }
+.kind.obs { background: color-mix(in srgb, var(--st-critical) 18%, transparent); }
+.theme-chips { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 12px; }
+.theme-chips button { border: 1px solid var(--border); background: var(--surface); border-radius: 999px; padding: 2px 11px; font-size: 12px; font-weight: 600; }
+.theme-chips button[aria-pressed="true"] { background: var(--accent); color: var(--accent-ink); border-color: var(--accent); }
+.prose { font-size: 14px; line-height: 2.05; max-width: 80ch; }
+.prose p { margin: 0 0 10px; }
+ol.steps, ul.plain { margin: 0; padding: 0 18px 0 0; display: flex; flex-direction: column; gap: 6px; font-size: 13.5px; line-height: 1.85; }
+.analysis-card { border: 1px solid var(--border); border-radius: 14px; background: var(--surface); padding: 14px 16px; display: flex; flex-direction: column; gap: 8px; }
+.analysis-card h4 { margin: 0; font-size: 14px; font-weight: 800; }
+.gist { display: grid; grid-template-columns: 74px minmax(0, 1fr); gap: 4px 10px; font-size: 12.5px; line-height: 1.75; }
+.gist dt { color: var(--muted); font-weight: 700; }
+.gist dd { margin: 0; }
+details summary { cursor: pointer; color: var(--accent); font-size: 12.5px; font-weight: 600; }
+details[open] summary { margin-bottom: 6px; }
+
+/* drawer */
+.scrim { position: fixed; inset: 0; background: var(--scrim); z-index: 50; }
+.drawer { position: fixed; top: 0; bottom: 0; left: 0; width: min(760px, 100vw); z-index: 60; background: var(--bg); box-shadow: var(--shadow-float); overflow-y: auto; padding: calc(18px + env(safe-area-inset-top, 0px)) max(18px, env(safe-area-inset-right, 0px)) calc(40px + env(safe-area-inset-bottom, 0px)) max(18px, env(safe-area-inset-left, 0px)); }
+.drawer-head { display: flex; justify-content: space-between; gap: 12px; align-items: flex-start; }
+.drawer-head h2 { font-size: 17px; font-weight: 800; line-height: 1.7; }
+.drawer .eyebrow { font-size: 12px; color: var(--muted); font-weight: 600; }
+.chips-row { display: flex; flex-wrap: wrap; gap: 6px; margin: 10px 0 14px; }
+.sec { margin-top: 14px; }
+.sec h3 { font-size: 13.5px; font-weight: 800; margin-bottom: 6px; display: flex; align-items: center; gap: 8px; }
+.sec h3 .n { color: var(--muted); font-weight: 600; font-size: 12px; }
+.sec li.sub { list-style: none; font-weight: 700; margin: 6px -18px 0 0; }
+.sec ul { margin: 0; padding: 0 18px 0 0; display: flex; flex-direction: column; gap: 4px; font-size: 13px; line-height: 1.85; }
+.numtable td, .numtable th { text-align: center; white-space: nowrap; padding: 6px 8px; }
+.numtable td:first-child, .numtable th:first-child { text-align: right; }
+.numtable tbody tr { cursor: default; }
+.numtable tbody tr:hover td { background: inherit; }
+
+/* tooltip */
+.tip { position: fixed; z-index: 80; pointer-events: none; background: var(--surface); color: var(--text); border: 1px solid var(--border); border-radius: 10px; box-shadow: var(--shadow-float); padding: 8px 10px; font-size: 12px; line-height: 1.7; max-width: 320px; }
+.tip b { display: block; font-size: 12.5px; }
+.tip .r { display: flex; gap: 8px; align-items: center; justify-content: space-between; }
+.tip .r span:last-child { font-weight: 700; direction: ltr; }
+
+.loading { padding: 80px 0; text-align: center; color: var(--muted); }
+.flag { margin: 0 0 10px; padding: 8px 12px; border-radius: 10px; background: color-mix(in srgb, var(--st-warn) 18%, transparent); font-size: 12.5px; line-height: 1.8; }
+.note { font-size: 12px; color: var(--muted); line-height: 1.8; }
+
+@media (max-width: 1080px) { .cols-3 { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 1000px) {
+  .app { grid-template-columns: 64px minmax(0, 1fr); }
+  .nav { padding: 12px 8px; overflow-x: hidden; z-index: 45; gap: 12px; padding-right: max(8px, env(safe-area-inset-right, 0px)); }
+  .nav .brand { padding: 0; justify-content: center; }
+  .nav .brand div, .nav-group > span, .nav-foot, .nav a .t { display: none; }
+  .nav a { justify-content: center; padding: 10px 0; }
+  .nav-toggle { display: inline-flex; }
+  .nav.open { position: fixed; top: 0; right: 0; bottom: 0; width: min(280px, 85vw); height: 100%; box-shadow: var(--shadow-float); }
+  .nav.open .brand { justify-content: flex-start; padding: 0 6px; }
+  .nav.open .brand div, .nav.open .nav-foot { display: block; }
+  .nav.open .nav-group > span { display: block; }
+  .nav.open a { justify-content: flex-start; padding: 8px 10px; }
+  .nav.open a .t { display: inline; }
+}
+@media (max-width: 860px) {
+  .cols-2, .cols-3 { grid-template-columns: minmax(0, 1fr); }
+  .span-2 { grid-column: auto; }
+  .filters { position: static; }
+}
+@media (max-width: 560px) {
+  .app { grid-template-columns: 52px minmax(0, 1fr); }
+  .nav { padding-left: 4px; padding-right: max(4px, env(safe-area-inset-right, 0px)); }
+  .brand-mark { width: 32px; height: 32px; }
+  .bar-row { grid-template-columns: minmax(0, 1fr) minmax(48px, auto); }
+  .bar-row .bl { grid-column: 1 / -1; }
+  main { padding-left: max(12px, env(safe-area-inset-left, 0px)); padding-right: 12px; }
+}
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; animation: none !important; } }
+</style>
+
+<div class="app">
+  <aside class="nav" id="side" aria-label="بخش‌ها">
+    <button type="button" class="nav-toggle" id="nav-toggle" aria-label="باز کردن منو" aria-expanded="false"><svg viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button>
+    <div class="brand">
+      <span class="brand-mark"><img src="brand/yazdccima-emblem.svg" alt="" width="38" height="38" onerror="this.replaceWith(Object.assign(document.createElement('span'),{innerHTML:'<svg viewBox=&quot;0 0 40 40&quot; width=&quot;38&quot; height=&quot;38&quot; aria-hidden=&quot;true&quot;><circle cx=&quot;20&quot; cy=&quot;20&quot; r=&quot;18&quot; fill=&quot;none&quot; stroke=&quot;currentColor&quot; stroke-width=&quot;2&quot; opacity=&quot;.35&quot;/><circle cx=&quot;20&quot; cy=&quot;20&quot; r=&quot;11&quot; fill=&quot;none&quot; stroke=&quot;currentColor&quot; stroke-width=&quot;2&quot; opacity=&quot;.6&quot;/><path d=&quot;M20 20 L33 9&quot; stroke=&quot;currentColor&quot; stroke-width=&quot;2.4&quot; stroke-linecap=&quot;round&quot;/><circle cx=&quot;20&quot; cy=&quot;20&quot; r=&quot;3&quot; fill=&quot;currentColor&quot;/></svg>'}))"></span>
+      <div><b>رادار یزد پایدار</b><span>پایش برنامهٔ توسعهٔ پایدار استان</span></div>
+    </div>
+    <nav id="nav"></nav>
+    <div class="nav-foot" id="nav-foot"></div>
+  </aside>
+  <main>
+    <div class="wrap">
+      <header class="topbar">
+        <div>
+          <h1 id="page-title">نمای کلی</h1>
+          <p>گزارش وضعیت تحقق خروجی‌ها و اهداف کمی برنامهٔ راهبردی توسعهٔ پایدار استان یزد، سال ۱۴۰۴</p>
+        </div>
+        <div class="top-actions">
+          <button class="icon-btn" id="theme-btn" type="button" aria-label="تغییر پوسته"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg><span id="theme-lbl">پوسته</span></button>
+        </div>
+      </header>
+      <div class="filters" id="filters"></div>
+      <section id="view"><div class="loading">در حال بارگذاری داده‌ها…</div></section>
+    </div>
+  </main>
+</div>
+<div class="scrim" id="scrim" hidden></div>
+<aside class="drawer" id="drawer" hidden aria-modal="true" role="dialog" aria-labelledby="dr-title"></aside>
+<div class="tip" id="tip" hidden></div>
+
+<script>
+"use strict";
+/* ================= helpers ================= */
+const NF = new Intl.NumberFormat("fa-IR", { maximumFractionDigits: 1 });
+const NF0 = new Intl.NumberFormat("fa-IR", { maximumFractionDigits: 0 });
+const fa = (v, d) => v == null || Number.isNaN(v) ? "–" : (d === 0 ? NF0 : NF).format(v);
+const pct = (v) => v == null || Number.isNaN(v) ? "–" : fa(v) + "٪";
+const faDigits = (s) => String(s ?? "").replace(/[0-9]/g, (d) => "۰۱۲۳۴۵۶۷۸۹"[d]).replace(/\./g, "٫");
+const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+const median = (a) => { const v = a.filter((x) => x != null && !Number.isNaN(x)).sort((x, y) => x - y); if (!v.length) return null; const m = v.length >> 1; return v.length % 2 ? v[m] : (v[m - 1] + v[m]) / 2; };
+const sum = (a) => a.reduce((s, x) => s + (x || 0), 0);
+const by = (f) => (a, b) => (f(a) < f(b) ? -1 : f(a) > f(b) ? 1 : 0);
+const norm = (s) => String(s ?? "").replace(/[‌‏‎\s]+/g, "").replace(/ي/g, "ی").replace(/ك/g, "ک").replace(/[ۀة]/g, "ه").replace(/[أإآ]/g, "ا");
+const store = { get(k, d) { try { const v = localStorage.getItem(k); return v == null ? d : JSON.parse(v); } catch { return d; } }, set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch { /* private window */ } } };
+const tipAttr = (title, rows) => ` data-tip="${esc(JSON.stringify({ t: title, r: rows || [] }))}"`;
+
+const STATUS = [
+  { k: "done", label: "محقق‌شده", long: "محقق‌شده (۱۰۰٪ و بیشتر)", color: "var(--st-good)", icon: "✓" },
+  { k: "near", label: "نزدیک به هدف", long: "نزدیک به هدف (۷۰ تا ۱۰۰٪)", color: "var(--st-warn)", icon: "◔" },
+  { k: "mid", label: "فاصلهٔ زیاد", long: "فاصلهٔ زیاد از هدف (۳۰ تا ۷۰٪)", color: "var(--st-serious)", icon: "▲" },
+  { k: "low", label: "عقب‌مانده", long: "عقب‌مانده (کمتر از ۳۰٪)", color: "var(--st-critical)", icon: "✕" },
+  { k: "na", label: "بدون درصد تحقق", long: "بدون درصد تحقق عددی", color: "var(--st-none)", icon: "–" },
+];
+const ST = Object.fromEntries(STATUS.map((s) => [s.k, s]));
+const pill = (k) => { const s = ST[k] || ST.na; return `<span class="pill"><span class="dot" style="background:${s.color}"></span>${s.icon} ${esc(s.label)}</span>`; };
+
+const ICONS = {
+  overview: '<rect x="3" y="3" width="7" height="9" rx="1.5"/><rect x="14" y="3" width="7" height="5" rx="1.5"/><rect x="14" y="12" width="7" height="9" rx="1.5"/><rect x="3" y="16" width="7" height="5" rx="1.5"/>',
+  targets: '<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.5"/>',
+  explorer: '<path d="M3 5h18M3 12h18M3 19h18"/><path d="M7 5v14"/>',
+  agencies: '<path d="M3 21h18M5 21V8l7-5 7 5v13"/><path d="M9 21v-6h6v6"/>',
+  counties: '<path d="M9 4 3 6v14l6-2 6 2 6-2V4l-6 2-6-2z"/><path d="M9 4v14M15 6v14"/>',
+  risks: '<path d="M12 3 2 20h20L12 3z"/><path d="M12 10v4M12 17.5v.5"/>',
+  analysis: '<path d="M5 3h10l4 4v14H5z"/><path d="M9 12h6M9 16h6M9 8h3"/>',
+};
+const NAV = [
+  { title: "داشبوردها", items: [["overview", "نمای کلی"], ["targets", "اهداف کمی ۲۹‌گانه"], ["explorer", "کاوشگر کاربرگ‌ها"]] },
+  { title: "تحلیل", items: [["agencies", "دستگاه‌های متولی"], ["counties", "شهرستان‌ها"], ["risks", "ریسک‌ها و موانع"]] },
+  { title: "گزارش", items: [["analysis", "تحلیل، محدودیت‌ها و پیشنهادها"]] },
+];
+const VIEW_NAMES = Object.fromEntries(NAV.flatMap((g) => g.items));
+
+/* ================= state ================= */
+let D = null;            // data.json
+let SHEETS = [];
+const F = { set: "all", area: new Set(), agency: new Set(), county: new Set(), status: new Set(), fund: new Set(), q: "" };
+let riskTheme = null;    // risks page theme filter
+let sortState = store.get("yp-sort", { key: "page", dir: 1 });
+let mapMetric = "count";
+
+function applyFilters(list, opts = {}) {
+  const q = norm(F.q);
+  return list.filter((s) => {
+    if (!opts.ignoreSet && F.set !== "all" && s.set !== F.set) return false;
+    if (F.area.size && !F.area.has(s.area)) return false;
+    if (F.agency.size && !F.agency.has(s.agency)) return false;
+    if (F.county.size && !s.counties.some((c) => F.county.has(c))) return false;
+    if (F.status.size && !F.status.has(s.status)) return false;
+    if (F.fund.size && !F.fund.has(s.fund)) return false;
+    if (q && !s._q.includes(q)) return false;
+    return true;
+  });
+}
+
+/* ================= tooltip ================= */
+const tip = document.getElementById("tip");
+function showTip(el, x, y) {
+  let d; try { d = JSON.parse(el.getAttribute("data-tip")); } catch { return; }
+  tip.replaceChildren();
+  if (d.t) { const b = document.createElement("b"); b.textContent = d.t; tip.append(b); }
+  for (const r of d.r || []) {
+    const row = document.createElement("div"); row.className = "r";
+    const a = document.createElement("span"); a.textContent = r[0];
+    if (r[2]) { const sw = document.createElement("i"); sw.className = "sw"; sw.style.background = r[2]; sw.style.marginInlineEnd = "6px"; a.prepend(sw); }
+    const b = document.createElement("span"); b.textContent = r[1] ?? "";
+    row.append(a, b); tip.append(row);
+  }
+  tip.hidden = false;
+  const w = tip.offsetWidth, h = tip.offsetHeight;
+  let left = x - w - 14; if (left < 8) left = x + 14;
+  let top = y + 14; if (top + h > innerHeight - 8) top = y - h - 14;
+  tip.style.left = Math.max(8, Math.min(left, innerWidth - w - 8)) + "px"; tip.style.top = Math.max(8, top) + "px";
+}
+document.addEventListener("pointermove", (e) => { const el = e.target.closest?.("[data-tip]"); if (el) showTip(el, e.clientX, e.clientY); else tip.hidden = true; });
+document.addEventListener("focusin", (e) => { const el = e.target.closest?.("[data-tip]"); if (el) { const r = el.getBoundingClientRect(); showTip(el, r.left, r.bottom); } });
+document.addEventListener("focusout", () => { tip.hidden = true; });
+addEventListener("scroll", () => { tip.hidden = true; }, { passive: true });
+
+/* ================= charts ================= */
+// Horizontal bars: rows {label, sub, value, display, max, key, color, tip, stack:[{v,color,label}]}
+function bars(rows, { max, ref, onClick, unit = "" } = {}) {
+  if (!rows.length) return `<div class="empty">با این فیلترها داده‌ای نمانده است.</div>`;
+  const M = max ?? Math.max(1, ...rows.map((r) => r.max ?? r.value ?? 0));
+  return `<div class="bars">${rows.map((r) => {
+    const w = Math.max(0, Math.min(1, (r.value ?? 0) / M)) * 100;
+    const inner = r.stack
+      ? `<div class="stack" style="width:${w}%">${r.stack.filter((p) => p.v > 0).map((p) => `<i style="flex:${p.v};background:${p.color}"${tipAttr(r.label, [[p.label, fa(p.v, 0), p.color]])}></i>`).join("")}</div>`
+      : `<div class="fill" style="width:${w}%;background:${r.color || "var(--viz-1)"};${r.value ? "min-width:3px" : ""}"></div>`;
+    const refLine = ref != null && ref <= M ? `<div class="ref" style="right:${(ref / M) * 100}%"></div>` : "";
+    return `<div class="bar-row${onClick ? " click" : ""}" ${onClick ? `data-act="${esc(onClick)}" data-key="${esc(r.key ?? r.label)}" tabindex="0" role="button"` : ""}${r.stack ? "" : tipAttr(r.label, r.tip || [["مقدار", r.display ?? fa(r.value) + unit]])}>
+      <div class="bl"><span>${esc(r.label)}</span>${r.sub ? `<em>${esc(r.sub)}</em>` : ""}</div>
+      <div class="track">${inner}${refLine}</div>
+      <div class="bv">${r.display ?? fa(r.value)}${r.small ? `<small>${r.small}</small>` : ""}</div></div>`;
+  }).join("")}</div>`;
+}
+
+// Columns (histogram): groups [{label, parts:[{v,color,label}]}], stacked
+function columns(groups, { height = 170, yLabel = "" } = {}) {
+  const W = 420, H = height, top = 14, bottom = 34, left = 28, right = 4;
+  const tops = groups.map((g) => sum(g.parts.map((p) => p.v)));
+  const max = Math.max(1, ...tops);
+  const step = max <= 5 ? 1 : max <= 12 ? 2 : max <= 30 ? 5 : max <= 60 ? 10 : 20;
+  const yMax = Math.ceil(max / step) * step;
+  const sy = (v) => (v / yMax) * (H - top - bottom);
+  const gw = (W - left - right) / groups.length, bw = Math.min(46, gw * 0.62);
+  let out = `<svg class="chart" viewBox="0 0 ${W} ${H}" role="img" aria-label="${esc(yLabel)}">`;
+  for (let v = 0; v <= yMax; v += step) { const y = H - bottom - sy(v); out += `<line class="gl" x1="${left}" x2="${W - right}" y1="${y}" y2="${y}"/><text x="${left - 6}" y="${y + 4}" text-anchor="end">${fa(v, 0)}</text>`; }
+  groups.forEach((g, i) => {
+    const x = left + gw * i + (gw - bw) / 2; let acc = 0;
+    g.parts.forEach((p, j) => {
+      if (!p.v) return; const h = sy(p.v); const y = H - bottom - sy(acc) - h; acc += p.v;
+      const isTop = g.parts.slice(j + 1).every((q) => !q.v);
+      const r = isTop ? 4 : 0;
+      out += `<path d="M${x},${y + h} V${y + r} q0,-${r} ${r},-${r} H${x + bw - r} q${r},0 ${r},${r} V${y + h} Z" fill="${p.color}" stroke="var(--surface)" stroke-width="1"/>`;
+    });
+    out += `<rect x="${left + gw * i}" y="${top}" width="${gw}" height="${H - top - bottom}" fill="transparent"${tipAttr(g.label, g.parts.map((p) => [p.label, fa(p.v, 0), p.color]).concat([["جمع", fa(tops[i], 0)]]))}/>`;
+    out += `<text x="${x + bw / 2}" y="${H - bottom + 16}" text-anchor="middle">${esc(g.label)}</text>`;
+  });
+  out += `<line class="ax" x1="${left}" x2="${W - right}" y1="${H - bottom}" y2="${H - bottom}"/>`;
+  return out + "</svg>";
+}
+
+// Line chart over years 1402..1407 (oldest on the left, as in the radars). series [{label, values:{year:v}, color, dash}]
+const YEARS = ["1402", "1403", "1404", "1405", "1406", "1407"];
+function lineChart(series, { height = 200, compact = false, unit = "" } = {}) {
+  const W = compact ? 300 : 620, H = height, top = 12, bottom = compact ? 22 : 28, left = compact ? 6 : 52, right = compact ? 6 : 14;
+  const vals = series.flatMap((s) => YEARS.map((y) => s.values[y]).filter((v) => v != null));
+  if (!vals.length) return `<div class="empty">برای این کاربرگ عدد سالانه‌ای ثبت نشده است.</div>`;
+  let lo = Math.min(0, ...vals), hi = Math.max(...vals); if (hi === lo) hi = lo + 1;
+  const pad = (hi - lo) * 0.08; hi += pad; if (lo < 0) lo -= pad;
+  const sx = (i) => left + (i / (YEARS.length - 1)) * (W - left - right);
+  const sy = (v) => H - bottom - ((v - lo) / (hi - lo)) * (H - top - bottom);
+  let out = `<svg class="chart" viewBox="0 0 ${W} ${H}" role="img" aria-label="روند عملکرد و هدف">`;
+  if (!compact) {
+    const ticks = 4;
+    for (let i = 0; i <= ticks; i++) { const v = lo + ((hi - lo) * i) / ticks; const y = sy(v); out += `<line class="gl" x1="${left}" x2="${W - right}" y1="${y}" y2="${y}"/><text x="${left - 8}" y="${y + 4}" text-anchor="end">${fa(Math.abs(v) >= 100 ? Math.round(v) : +v.toFixed(1))}</text>`; }
+  } else out += `<line class="gl" x1="${left}" x2="${W - right}" y1="${H - bottom}" y2="${H - bottom}"/>`;
+  YEARS.forEach((y, i) => { out += `<text x="${sx(i)}" y="${H - 6}" text-anchor="middle"${y === "1404" ? ' style="font-weight:700;fill:var(--text)"' : ""}>${faDigits(y)}</text>`; });
+  out += `<rect x="${sx(2) - 14}" y="${top}" width="28" height="${H - top - bottom}" fill="var(--accent-soft)" opacity=".55"/>`;
+  series.forEach((s) => {
+    const pts = YEARS.map((y, i) => (s.values[y] != null ? [sx(i), sy(s.values[y])] : null));
+    let d = "", pen = false;
+    pts.forEach((p) => { if (!p) { pen = false; return; } d += (pen ? "L" : "M") + p[0].toFixed(1) + "," + p[1].toFixed(1); pen = true; });
+    out += `<path d="${d}" fill="none" stroke="${s.color}" stroke-width="2" ${s.dash ? 'stroke-dasharray="5 4"' : ""} stroke-linejoin="round" stroke-linecap="round"/>`;
+    pts.forEach((p) => { if (p) out += `<circle cx="${p[0]}" cy="${p[1]}" r="${compact ? 3 : 4}" fill="${s.dash ? "var(--surface)" : s.color}" stroke="${s.color}" stroke-width="2"/>`; });
+  });
+  YEARS.forEach((y, i) => {
+    const rows = series.map((s) => [s.label, s.values[y] != null ? fa(s.values[y]) + unit : "–", s.color]);
+    out += `<rect x="${sx(i) - (W - left - right) / 10}" y="0" width="${(W - left - right) / 5}" height="${H}" fill="transparent"${tipAttr("سال " + faDigits(y), rows)}/>`;
+  });
+  return out + "</svg>";
+}
+
+// Scatter: points [{x,y,r,color,tip,id}]
+function scatter(points, { xLabel, yLabel, xMax = 150 } = {}) {
+  const W = 620, H = 300, top = 12, bottom = 40, left = 40, right = 14;
+  const yMax = Math.max(4, ...points.map((p) => p.y)) + 1;
+  const sx = (v) => left + (Math.min(v, xMax) / xMax) * (W - left - right);
+  const sy = (v) => H - bottom - (v / yMax) * (H - top - bottom);
+  let out = `<svg class="chart" viewBox="0 0 ${W} ${H}" role="img" aria-label="${esc(xLabel)}">`;
+  for (let v = 0; v <= xMax; v += 25) out += `<line class="gl" x1="${sx(v)}" x2="${sx(v)}" y1="${top}" y2="${H - bottom}"/><text x="${sx(v)}" y="${H - bottom + 16}" text-anchor="middle">${fa(v, 0)}${v === xMax ? "+" : ""}</text>`;
+  const ys = yMax <= 10 ? 2 : yMax <= 25 ? 5 : 10;
+  for (let v = 0; v <= yMax; v += ys) out += `<line class="gl" x1="${left}" x2="${W - right}" y1="${sy(v)}" y2="${sy(v)}"/><text x="${left - 6}" y="${sy(v) + 4}" text-anchor="end">${fa(v, 0)}</text>`;
+  out += `<line x1="${sx(100)}" x2="${sx(100)}" y1="${top}" y2="${H - bottom}" stroke="var(--text)" stroke-dasharray="4 4" opacity=".45"/><text x="${sx(100) - 4}" y="${top + 10}" text-anchor="end" style="fill:var(--text)">هدف</text>`;
+  out += `<text x="${(W + left) / 2}" y="${H - 4}" text-anchor="middle">${esc(xLabel)}</text>`;
+  points.sort((a, b) => b.r - a.r).forEach((p) => {
+    out += `<circle class="hot" data-ws="${esc(p.id)}" cx="${sx(p.x).toFixed(1)}" cy="${sy(p.y).toFixed(1)}" r="${p.r}" fill="${p.color}" fill-opacity=".78" stroke="var(--surface)" stroke-width="2" tabindex="0"${tipAttr(p.tip[0], p.tip[1])}/>`;
+  });
+  return out + "</svg>";
+}
+
+/* ================= filters UI ================= */
+function counts(list, f) { const m = new Map(); list.forEach((s) => { const ks = f(s); (Array.isArray(ks) ? ks : [ks]).forEach((k) => k && m.set(k, (m.get(k) || 0) + 1)); }); return m; }
+const PICKERS = [
+  { key: "area", label: "حوزه", all: "همهٔ حوزه‌ها", options: () => {
+      const c = counts(SHEETS, (s) => s.area);
+      const t = [...new Set(SHEETS.filter((s) => s.set === "t").map((s) => s.area))], s2 = [...new Set(SHEETS.filter((s) => s.set === "s").map((s) => s.area))];
+      return [{ grp: "حوزه‌های ۲۹ هدف کمی" }, ...t.map((v) => ({ v, n: c.get(v) })), { grp: "فصل‌های کاربرگ‌های بخشی و فرابخشی" }, ...s2.filter((v) => !t.includes(v)).map((v) => ({ v, n: c.get(v) }))];
+    } },
+  { key: "agency", label: "دستگاه متولی", all: "همهٔ دستگاه‌ها", options: () => [...counts(SHEETS, (s) => s.agency)].sort((a, b) => b[1] - a[1]).map(([v, n]) => ({ v, n })) },
+  { key: "county", label: "شهرستان", all: "همهٔ شهرستان‌ها", options: () => [...counts(SHEETS, (s) => s.counties)].sort((a, b) => b[1] - a[1]).map(([v, n]) => ({ v, n })) },
+  { key: "status", label: "وضعیت تحقق", all: "همهٔ وضعیت‌ها", options: () => { const c = counts(SHEETS, (s) => s.status); return STATUS.map((s) => ({ v: s.k, text: s.long, n: c.get(s.k) || 0 })); } },
+  { key: "fund", label: "منبع مالی", all: "همهٔ منابع", options: () => { const c = counts(SHEETS, (s) => s.fund); return FUNDS.map((f) => ({ v: f.k, text: f.label, n: c.get(f.k) || 0 })); } },
+];
+const FUNDS = [
+  { k: "both", label: "بودجهٔ عمومی و غیردولتی", color: "var(--viz-1)" },
+  { k: "public", label: "فقط بودجهٔ عمومی", color: "var(--viz-3)" },
+  { k: "private", label: "فقط غیردولتی و تسهیلات", color: "var(--viz-2)" },
+  { k: "none", label: "منبع مالی مشخص نشده", color: "var(--viz-other)" },
+];
+const optText = (key, v) => key === "status" ? ST[v]?.label : key === "fund" ? FUNDS.find((f) => f.k === v)?.label : v;
+
+let openPick = null;
+function renderFilters() {
+  const el = document.getElementById("filters");
+  const n = applyFilters(SHEETS).length;
+  el.innerHTML = `
+    <div class="seg" role="group" aria-label="مجموعهٔ کاربرگ‌ها">
+      ${[["all", "همه"], ["t", "۲۹ هدف کمی"], ["s", "۱۳۱ بخشی و فرابخشی"]].map(([k, l]) => `<button type="button" data-set="${k}" aria-pressed="${F.set === k}">${l}</button>`).join("")}
+    </div>
+    <label class="search"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><input id="q" type="search" placeholder="جست‌وجو در عنوان، اقدام، ریسک و مانع…" value="${esc(F.q)}" aria-label="جست‌وجو"></label>
+    ${PICKERS.map((p) => `<div class="pick" data-pick="${p.key}"><button type="button" aria-haspopup="listbox" aria-expanded="${openPick === p.key}">${F[p.key].size ? `<span class="cnt">${fa(F[p.key].size, 0)}</span>` : ""}<span class="lbl">${esc(F[p.key].size === 1 ? optText(p.key, [...F[p.key]][0]) : p.label)}</span></button></div>`).join("")}
+    <span class="result-count">${fa(n, 0)} کاربرگ از ${fa(SHEETS.length, 0)}</span>
+    <div class="active-chips">${PICKERS.flatMap((p) => [...F[p.key]].map((v) => `<button type="button" class="chip" data-unpick="${p.key}" data-v="${esc(v)}">${esc(optText(p.key, v))}<i aria-label="حذف">×</i></button>`)).join("")}${hasFilters() ? `<button type="button" class="link-btn" data-clear="1">پاک کردن همهٔ فیلترها</button>` : ""}</div>`;
+  if (openPick) renderPop(openPick);
+}
+const hasFilters = () => F.set !== "all" || F.q || PICKERS.some((p) => F[p.key].size);
+function renderPop(key, keepQuery) {
+  const host = document.querySelector(`.pick[data-pick="${key}"]`); if (!host) return;
+  const p = PICKERS.find((x) => x.key === key);
+  let pop = host.querySelector(".pop");
+  const q = keepQuery ?? "";
+  if (!pop) { pop = document.createElement("div"); pop.className = "pop"; pop.innerHTML = `<input type="search" placeholder="بنویسید تا پیدا شود…" aria-label="جست‌وجو در ${esc(p.label)}" id="pick-q-${key}"><ul role="listbox" aria-multiselectable="true"></ul><div class="pop-foot"><button type="button" class="link-btn" data-pclear="${key}">همه</button><button type="button" class="link-btn" data-pclose="1">بستن</button></div>`; host.append(pop); }
+  const nq = norm(q);
+  const opts = p.options();
+  pop.querySelector("ul").innerHTML = opts.filter((o) => o.grp || !nq || norm(o.text || o.v).includes(nq)).map((o) => o.grp
+    ? (nq ? "" : `<li class="grp">${esc(o.grp)}</li>`)
+    : `<li><label><input type="checkbox" data-opt="${key}" value="${esc(o.v)}" ${F[key].has(o.v) ? "checked" : ""}><span>${esc(o.text || o.v)}</span><small>${fa(o.n || 0, 0)}</small></label></li>`).join("") || `<li class="grp">موردی پیدا نشد.</li>`;
+  if (keepQuery == null) setTimeout(() => pop.querySelector("input").focus(), 0);
+}
+document.getElementById("filters").addEventListener("click", (e) => {
+  const t = e.target;
+  const set = t.closest("[data-set]"); if (set) { F.set = set.dataset.set; changed(); return; }
+  const pk = t.closest(".pick > button"); if (pk) { const k = pk.parentElement.dataset.pick; openPick = openPick === k ? null : k; renderFilters(); return; }
+  const un = t.closest("[data-unpick]"); if (un) { F[un.dataset.unpick].delete(un.dataset.v); changed(); return; }
+  if (t.closest("[data-clear]")) { F.set = "all"; F.q = ""; PICKERS.forEach((p) => F[p.key].clear()); changed(); return; }
+  const pc = t.closest("[data-pclear]"); if (pc) { F[pc.dataset.pclear].clear(); changed(); return; }
+  if (t.closest("[data-pclose]")) { openPick = null; renderFilters(); }
+});
+document.getElementById("filters").addEventListener("change", (e) => {
+  const o = e.target.closest("[data-opt]"); if (!o) return;
+  const k = o.dataset.opt; o.checked ? F[k].add(o.value) : F[k].delete(o.value);
+  const q = document.getElementById("pick-q-" + k)?.value ?? "";
+  changed(true); renderPop(k, q);
+});
+document.getElementById("filters").addEventListener("input", (e) => {
+  if (e.target.id === "q") { F.q = e.target.value; clearTimeout(window._qt); window._qt = setTimeout(() => { renderView(); document.querySelector(".result-count").textContent = `${fa(applyFilters(SHEETS).length, 0)} کاربرگ از ${fa(SHEETS.length, 0)}`; }, 180); return; }
+  if (e.target.id?.startsWith("pick-q-")) renderPop(e.target.id.slice(7), e.target.value);
+});
+document.addEventListener("click", (e) => { if (openPick && !e.target.closest(".pick") && document.contains(e.target)) { openPick = null; renderFilters(); } });
+document.addEventListener("keydown", (e) => { if (e.key === "Escape") { if (!document.getElementById("drawer").hidden) closeDrawer(); else if (openPick) { openPick = null; renderFilters(); } else if (document.getElementById("side").classList.contains("open")) setNav(false); } });
+function changed(keepPop) { if (!keepPop) openPick = null; store.set("yp-filters", { set: F.set, area: [...F.area], agency: [...F.agency], county: [...F.county], status: [...F.status], fund: [...F.fund] }); renderFilters(); renderView(); }
+function setOnly(key, v) { F[key].clear(); F[key].add(v); changed(); window.scrollTo({ top: 0, behavior: "smooth" }); }
+
+/* ================= views ================= */
+let view = "overview";
+function kpi(label, value, sub, help, txt) { return `<div class="kpi"${help ? tipAttr(label, help) : ""}><span>${label}</span><b class="${txt ? "txt" : "num"}">${value}</b>${sub ? `<small>${sub}</small>` : ""}</div>`; }
+const statusParts = (list) => STATUS.map((s) => ({ v: list.filter((x) => x.status === s.k).length, color: s.color, label: s.label }));
+const legendStatus = () => `<div class="legend">${STATUS.map((s) => `<span><i class="sw" style="background:${s.color}"></i>${s.icon} ${s.long}</span>`).join("")}</div>`;
+
+function vOverview() {
+  const L = applyFilters(SHEETS);
+  if (!L.length) return emptyAll();
+  const withAch = L.filter((s) => s.ach != null);
+  const done = L.filter((s) => s.status === "done").length;
+  const agencies = new Set(L.map((s) => s.agency));
+  const T = L.filter((s) => s.set === "t"), S = L.filter((s) => s.set === "s");
+  // by area
+  const areas = [...counts(L, (s) => s.area)].map(([a, n]) => { const g = L.filter((s) => s.area === a); const m = median(g.map((s) => s.achC)); return { label: a, key: a, value: m ?? 0, display: m == null ? "–" : pct(m), small: `${fa(n, 0)} کاربرگ`, color: "var(--viz-1)", tip: [["میانهٔ درصد تحقق", pct(m)], ["کاربرگ‌ها", fa(n, 0)], ["دارای درصد تحقق", fa(g.filter((s) => s.ach != null).length, 0)], ["محقق‌شده", fa(g.filter((s) => s.status === "done").length, 0)]], n, has: m != null }; })
+    .sort((a, b) => (b.has - a.has) || b.value - a.value);
+  // histogram
+  const bins = [[0, 30, "۰ تا ۳۰"], [30, 50, "۳۰ تا ۵۰"], [50, 70, "۵۰ تا ۷۰"], [70, 90, "۷۰ تا ۹۰"], [90, 100, "۹۰ تا ۱۰۰"], [100, 120, "۱۰۰ تا ۱۲۰"], [120, 1e9, "۱۲۰ و بیشتر"]];
+  const hist = bins.map(([a, b, l]) => ({ label: l, parts: [{ v: T.filter((s) => s.ach != null && s.ach >= a && s.ach < b).length, color: "var(--viz-2)", label: "هدف کمی" }, { v: S.filter((s) => s.ach != null && s.ach >= a && s.ach < b).length, color: "var(--viz-1)", label: "بخشی و فرابخشی" }] }));
+  // themes
+  const themeRows = D.themes.map((t) => { const g = L.filter((s) => s.themes.includes(t.k)); return { label: t.label, key: t.k, value: g.length, display: fa(g.length, 0), small: pct(L.length ? (g.length / L.length) * 100 : 0), color: "var(--st-serious)", tip: [["کاربرگ‌های درگیر", fa(g.length, 0)], ["سهم از کاربرگ‌های فیلترشده", pct(L.length ? (g.length / L.length) * 100 : 0)]] }; }).filter((r) => r.value).sort((a, b) => b.value - a.value);
+  // scatter
+  const pts = withAch.map((s) => ({ id: s.id, x: Math.max(0, s.ach), y: s.risks.length + s.obstacles.length, r: 4 + Math.min(9, Math.sqrt(s.done.length) * 1.6), color: ST[s.status].color, tip: [s.title, [["درصد تحقق", pct(s.ach)], ["ریسک و مانع", fa(s.risks.length + s.obstacles.length, 0)], ["اقدام انجام‌شده", fa(s.done.length, 0)], ["دستگاه", s.agency]]] }));
+  // funding/type
+  const fundRows = FUNDS.map((f) => { const n = L.filter((s) => s.fund === f.k).length; return { label: f.label, key: f.k, value: n, display: fa(n, 0), small: pct((n / L.length) * 100), color: f.color }; });
+  const typeRows = [
+    { label: "طرح", value: L.filter((s) => s.project).length }, { label: "فعالیت", value: L.filter((s) => s.activity).length },
+    { label: "کمی", value: L.filter((s) => s.quant).length }, { label: "کیفی", value: L.filter((s) => s.qual).length },
+  ].map((r) => ({ ...r, display: fa(r.value, 0), small: pct((r.value / L.length) * 100), color: "var(--viz-3)" }));
+  // leaders / laggards
+  const ranked = withAch.slice().sort((a, b) => b.ach - a.ach);
+  const mini = (arr) => `<div class="bars">${arr.map((s) => `<div class="bar-row click" data-ws="${esc(s.id)}" tabindex="0" role="button"${tipAttr(s.title, [["درصد تحقق", pct(s.ach)], ["دستگاه", s.agency]])}><div class="bl"><span>${esc(s.title)}</span><em>${esc(s.agency)}</em></div><div class="track"><div class="fill" style="width:${Math.min(100, Math.max(0, s.ach) / 1.5)}%;background:${ST[s.status].color}"></div><div class="ref" style="right:${100 / 1.5}%"></div></div><div class="bv">${pct(s.ach)}</div></div>`).join("")}</div>`;
+  return `
+  <div class="page-head"><h2>تصویر کلی اجرای برنامه در سال ۱۴۰۴</h2><p>همهٔ عددها از کاربرگ‌های گزارش دبیرخانهٔ پایش برنامهٔ یزد پایدار (مهر ۱۴۰۵) خوانده شده و با فیلترهای بالا محدود می‌شود. «درصد تحقق» سنجهٔ اصلی گزارش، یعنی «درصد تحقق هدف برنامه» است: عملکرد تجمعی سال‌های آغاز برنامه بخش بر هدف همان سال‌ها. اگر کاربرگی آن را نداشت، «درصد تحقق هدف سال ۱۴۰۴» به جایش آمده است.</p></div>
+  <div class="grid kpis">
+    ${kpi("کاربرگ", fa(L.length, 0), `${fa(T.length, 0)} هدف کمی و ${fa(S.length, 0)} بخشی و فرابخشی`)}
+    ${kpi("دستگاه متولی", fa(agencies.size, 0), `${fa(new Set(L.map((s) => s.area)).size, 0)} حوزه و فصل`)}
+    ${kpi("میانهٔ درصد تحقق", pct(median(withAch.map((s) => s.achC))), `از ${fa(withAch.length, 0)} کاربرگ دارای درصد تحقق`, [["روش", "میانه؛ درصدهای بالای ۲۰۰ در ۲۰۰ بریده شده‌اند"]])}
+    ${kpi("محقق‌شده", pct(withAch.length ? (done / withAch.length) * 100 : null), `${fa(done, 0)} کاربرگ به هدف رسیده یا از آن گذشته`)}
+    ${kpi("اقدام انجام‌شده", fa(sum(L.map((s) => s.done.length)), 0), `${fa(sum(L.map((s) => s.remaining.length)), 0)} اقدام باقی‌مانده`)}
+    ${kpi("ریسک و مانع", fa(sum(L.map((s) => s.risks.length + s.obstacles.length)), 0), `${fa(sum(L.map((s) => s.risks.length)), 0)} ریسک و ${fa(sum(L.map((s) => s.obstacles.length)), 0)} مانع`)}
+  </div>
+  <div class="grid cols-2">
+    <div class="panel"><h3>وضعیت تحقق در دو مجموعهٔ کاربرگ</h3><p class="hint">هر نوار ۱۰۰٪ کاربرگ‌های آن مجموعه است. روی هر بخش بایستید تا شمار آن را ببینید؛ با فیلتر «وضعیت تحقق» می‌توانید یک دسته را جدا کنید.</p>
+      ${bars([{ label: "۲۹ هدف کمی", value: T.length, stack: statusParts(T), display: fa(T.length, 0) }, { label: "۱۳۱ کاربرگ بخشی و فرابخشی", value: S.length, stack: statusParts(S), display: fa(S.length, 0) }, { label: "همه", value: L.length, stack: statusParts(L), display: fa(L.length, 0) }].filter((r) => r.value).map((r) => ({ ...r, value: 1, max: 1 })), { max: 1 })}
+      ${legendStatus()}</div>
+    <div class="panel"><h3>توزیع درصد تحقق</h3><p class="hint">شمار کاربرگ‌ها در هر بازهٔ درصد تحقق، به تفکیک دو مجموعه.</p>
+      ${columns(hist, { yLabel: "توزیع درصد تحقق" })}
+      <div class="legend"><span><i class="sw" style="background:var(--viz-2)"></i>هدف کمی</span><span><i class="sw" style="background:var(--viz-1)"></i>بخشی و فرابخشی</span></div></div>
+    <div class="panel span-2"><div class="panel-head"><div><h3>میانهٔ درصد تحقق به تفکیک حوزه</h3><p class="hint">خط‌چین، هدف سال (۱۰۰٪) است. روی هر حوزه بزنید تا همهٔ صفحه به آن حوزه محدود شود.</p></div></div>
+      ${bars(areas.map((r) => ({ ...r, value: Math.min(r.value, 150) })), { max: 150, ref: 100, onClick: "area" })}</div>
+    <div class="panel span-2"><h3>درصد تحقق در برابر بار ریسک و مانع</h3><p class="hint">هر نقطه یک کاربرگ است: محور افقی درصد تحقق، محور عمودی شمار ریسک‌ها و موانع ثبت‌شده و اندازهٔ نقطه شمار اقدام‌های انجام‌شده. روی نقطه بزنید تا کاربرگ باز شود.</p>
+      ${pts.length ? scatter(pts, { xLabel: "درصد تحقق (۱۵۰ و بیشتر در لبه)", yLabel: "ریسک و مانع" }) : '<div class="empty">کاربرگی با درصد تحقق در این فیلتر نیست.</div>'}${legendStatus()}</div>
+    <div class="panel"><h3>پرتکرارترین ریسک‌ها و موانع</h3><p class="hint">موضوع‌بندی جمله‌های «ریسک‌ها» و «موانع» با واژه‌های کلیدی؛ شمار کاربرگ‌هایی که دست‌کم یک بار به آن موضوع اشاره کرده‌اند. برای دیدن جمله‌ها روی موضوع بزنید.</p>
+      ${bars(themeRows, { onClick: "theme" })}</div>
+    <div class="panel"><h3>منبع مالی و نوع طرح</h3><p class="hint">تیک‌های سربرگ کاربرگ. هر کاربرگ ممکن است هم «طرح» و هم «فعالیت» یا هم «کمی» و هم «کیفی» باشد.</p>
+      ${bars(fundRows, { onClick: "fund", max: L.length })}<div style="height:14px"></div>${bars(typeRows, { max: L.length })}</div>
+    <div class="panel"><h3>پیشروترین کاربرگ‌ها</h3><p class="hint">بیشترین درصد تحقق (خط‌چین: ۱۰۰٪).</p>${mini(ranked.slice(0, 8))}</div>
+    <div class="panel"><h3>عقب‌مانده‌ترین کاربرگ‌ها</h3><p class="hint">کمترین درصد تحقق.</p>${mini(ranked.slice(-8).reverse())}</div>
+  </div>`;
+}
+
+function emptyAll() { return `<div class="panel"><div class="empty">هیچ کاربرگی با این فیلترها نمانده است. <button class="link-btn" data-clear-all="1">پاک کردن فیلترها</button></div></div>`; }
+
+function seriesOf(s, ind) {
+  const rows = s.rows.filter((r) => (r.indicator || null) === (ind ?? null));
+  const pick = (k) => rows.find((r) => r.kind === k);
+  const toVals = (r) => Object.fromEntries(YEARS.map((y) => [y, r?.num?.[y] ?? null]));
+  const out = [];
+  const p = pick("perf"), pa = pick("perf_adj"), t = pick("target");
+  if (t) out.push({ label: "هدف", values: toVals(t), color: "var(--sand)", dash: true });
+  if (p) out.push({ label: pa ? "عملکرد اسمی" : "عملکرد", values: toVals(p), color: "var(--viz-1)" });
+  if (pa) out.push({ label: "عملکرد با تعدیل", values: toVals(pa), color: "var(--viz-3)" });
+  return out;
+}
+const indicatorsOf = (s) => [...new Set(s.rows.map((r) => r.indicator || null))];
+
+function vTargets() {
+  const L = applyFilters(SHEETS, { ignoreSet: true }).filter((s) => s.set === "t");
+  if (!L.length) return emptyAll();
+  const sectors = D.sectors29.map((sec) => ({ ...sec, list: L.filter((s) => s.area === sec.sector).sort(by((s) => s.page)) })).filter((x) => x.list.length);
+  const withAch = L.filter((s) => s.ach != null);
+  return `
+  <div class="page-head"><h2>۲۹ هدف کمی برنامه در ۱۳ حوزه</h2><p>هر کارت یک «کاربرگ خروجی و هدف کمی» است: نوار، درصد تحقق هدف برنامه (خط ۱۰۰٪ در دوسوم نوار) و نمودار کوچک، عملکرد (آبی) و هدف (خط‌چین) سال‌های ۱۴۰۲ تا ۱۴۰۷. روی کارت بزنید تا کاربرگ کامل باز شود.</p></div>
+  <div class="grid kpis">
+    ${kpi("هدف کمی", fa(L.length, 0), `${fa(sectors.length, 0)} حوزه`)}
+    ${kpi("دارای درصد تحقق", fa(withAch.length, 0), `میانه: ${pct(median(withAch.map((s) => s.achC)))}`)}
+    ${STATUS.slice(0, 4).map((st) => kpi(`${st.icon} ${st.label}`, fa(L.filter((s) => s.status === st.k).length, 0), st.long.replace(st.label, "").trim())).join("")}
+  </div>
+  ${sectors.map((sec) => `<div class="sector"><h3>${esc(sec.sector)}</h3><span>${fa(sec.list.length, 0)} هدف</span></div>
+  <div class="grid cards">${sec.list.map((s) => {
+    const ser = seriesOf(s, indicatorsOf(s)[0]);
+    const w = s.ach == null ? 0 : Math.min(100, Math.max(0, s.ach) / 1.5);
+    return `<button type="button" class="tcard" data-ws="${esc(s.id)}">
+      <div class="meta"><span>${esc(s.agency)}</span>${pill(s.status)}</div>
+      <h4>${esc(s.title)}</h4>
+      <div class="gauge-row"><div class="gauge"><i style="width:${w}%;background:${ST[s.status].color}"></i><i style="right:${100 / 1.5}%;width:2px;background:var(--text);opacity:.5;border-radius:0"></i></div><b class="num">${pct(s.ach)}</b></div>
+      ${ser.length ? lineChart(ser, { compact: true, height: 92, unit: "" }) : ""}
+      <div class="counts"><span>انجام‌شده <b>${fa(s.done.length, 0)}</b></span><span>باقی‌مانده <b>${fa(s.remaining.length, 0)}</b></span><span>ریسک و مانع <b>${fa(s.risks.length + s.obstacles.length, 0)}</b></span>${s.unit ? `<span>${esc(s.unit)}</span>` : ""}</div>
+    </button>`; }).join("")}</div>`).join("")}`;
+}
+
+const COLS = [
+  { key: "page", label: "صفحه", n: true, get: (s) => s.page, show: (s) => fa(s.page, 0) },
+  { key: "title", label: "عنوان طرح یا پروژه", get: (s) => s.title, show: (s) => `<div class="t">${esc(s.title)}</div><small>${esc(s.area)}${s.unit ? " · " + esc(s.unit) : ""}</small>` },
+  { key: "agency", label: "دستگاه متولی", get: (s) => s.agency, show: (s) => esc(s.agency) },
+  { key: "ach", label: "تحقق برنامه", n: true, get: (s) => s.ach ?? -1e9, show: (s) => pct(s.ach) + (s.achBasis === "1404" ? "<small> (سال)</small>" : "") },
+  { key: "y04", label: "تحقق سال ۱۴۰۴", n: true, get: (s) => s.ach1404 ?? -1e9, show: (s) => pct(s.ach1404) },
+  { key: "done", label: "انجام‌شده", n: true, get: (s) => s.done.length, show: (s) => fa(s.done.length, 0) },
+  { key: "rem", label: "باقی‌مانده", n: true, get: (s) => s.remaining.length, show: (s) => fa(s.remaining.length, 0) },
+  { key: "risk", label: "ریسک و مانع", n: true, get: (s) => s.risks.length + s.obstacles.length, show: (s) => fa(s.risks.length + s.obstacles.length, 0) },
+  { key: "status", label: "وضعیت", get: (s) => STATUS.findIndex((x) => x.k === s.status), show: (s) => pill(s.status) },
+];
+function vExplorer() {
+  const L = applyFilters(SHEETS);
+  const col = COLS.find((c) => c.key === sortState.key) || COLS[0];
+  L.sort((a, b) => { const x = col.get(a), y = col.get(b); return (x < y ? -1 : x > y ? 1 : 0) * sortState.dir; });
+  return `<div class="page-head"><h2>کاوشگر کاربرگ‌ها</h2><p>همهٔ ۱۶۰ کاربرگ گزارش در یک جدول. با سرستون‌ها مرتب کنید و با زدن هر ردیف، کاربرگ کامل (عددهای سال‌به‌سال، اقدام‌ها، ریسک‌ها، موانع و ملاحظات) را ببینید.</p></div>
+  <div class="tbl-wrap"><table><thead><tr>${COLS.map((c) => `<th ${c.key === sortState.key ? `aria-sort="${sortState.dir > 0 ? "ascending" : "descending"}"` : ""}><button type="button" data-sort="${c.key}">${c.label}</button></th>`).join("")}</tr></thead>
+  <tbody>${L.map((s) => `<tr data-ws="${esc(s.id)}" tabindex="0">${COLS.map((c) => `<td class="${c.n ? "n" : ""}">${c.show(s)}</td>`).join("")}</tr>`).join("") || `<tr><td colspan="${COLS.length}"><div class="empty">کاربرگی با این فیلترها نیست.</div></td></tr>`}</tbody></table></div>`;
+}
+
+function vAgencies() {
+  const L = applyFilters(SHEETS);
+  if (!L.length) return emptyAll();
+  const ag = [...counts(L, (s) => s.agency)].map(([a, n]) => { const g = L.filter((s) => s.agency === a); return { a, n, g, med: median(g.filter((s) => s.ach != null).map((s) => s.achC)), done: sum(g.map((s) => s.done.length)), rem: sum(g.map((s) => s.remaining.length)), rk: sum(g.map((s) => s.risks.length + s.obstacles.length)) }; }).sort((a, b) => b.n - a.n);
+  const stackRows = ag.map((x) => ({ label: x.a, key: x.a, value: x.n, display: fa(x.n, 0), stack: statusParts(x.g) }));
+  const medRows = ag.filter((x) => x.med != null).sort((a, b) => b.med - a.med).map((x) => ({ label: x.a, key: x.a, value: Math.min(150, x.med), display: pct(x.med), small: `${fa(x.g.filter((s) => s.ach != null).length, 0)} کاربرگ`, color: "var(--viz-1)", tip: [["میانهٔ درصد تحقق", pct(x.med)], ["کاربرگ دارای درصد", fa(x.g.filter((s) => s.ach != null).length, 0)]] }));
+  const loadRows = ag.map((x) => ({ label: x.a, key: x.a, value: x.done + x.rem, max: undefined, display: fa(x.done, 0) + " / " + fa(x.rem, 0), stack: [{ v: x.done, color: "var(--viz-3)", label: "انجام‌شده" }, { v: x.rem, color: "var(--viz-4)", label: "باقی‌مانده" }] })).sort((a, b) => b.value - a.value);
+  return `<div class="page-head"><h2>دستگاه‌های متولی</h2><p>سهم هر دستگاه از کاربرگ‌ها، وضعیت تحقق و بار اقدام‌های انجام‌شده و باقی‌مانده. روی نام هر دستگاه بزنید تا همهٔ داشبورد به همان دستگاه محدود شود.</p></div>
+  <div class="grid kpis">${kpi("دستگاه متولی", fa(ag.length, 0), "در فیلتر فعلی")}${kpi("بیشترین کاربرگ", fa(ag[0].n, 0), esc(ag[0].a))}${kpi("میانهٔ کاربرگ هر دستگاه", fa(median(ag.map((x) => x.n))), "کاربرگ")}</div>
+  <div class="grid cols-2">
+    <div class="panel span-2"><h3>کاربرگ‌های هر دستگاه به تفکیک وضعیت تحقق</h3><p class="hint">طول نوار، شمار کاربرگ‌ها؛ رنگ‌ها، وضعیت تحقق.</p>${bars(stackRows, { onClick: "agency" })}${legendStatus()}</div>
+    <div class="panel"><h3>میانهٔ درصد تحقق هر دستگاه</h3><p class="hint">فقط کاربرگ‌های دارای درصد تحقق؛ خط‌چین ۱۰۰٪.</p>${bars(medRows, { max: 150, ref: 100, onClick: "agency" })}</div>
+    <div class="panel"><h3>اقدام‌های انجام‌شده و باقی‌مانده</h3><p class="hint">شمار بندهای «اقدامات انجام شده» (سبز) و «اقدامات باقی مانده» (زرد) در کاربرگ‌های هر دستگاه.</p>${bars(loadRows, { onClick: "agency" })}<div class="legend"><span><i class="sw" style="background:var(--viz-3)"></i>انجام‌شده</span><span><i class="sw" style="background:var(--viz-4)"></i>باقی‌مانده</span></div></div>
+  </div>`;
+}
+
+const TILES = { // a schematic tile map of the province (west → east, north → south)
+  "اردکان": [2, 0], "بهاباد": [4, 1], "میبد": [1, 1], "زارچ": [2, 1], "اشکذر": [1, 2], "یزد": [2, 2], "بافق": [3, 2],
+  "تفت": [1, 3], "مهریز": [2, 3], "ابرکوه": [0, 4], "مروست": [1, 4], "خاتم": [2, 5],
+};
+function vCounties() {
+  const L = applyFilters(SHEETS);
+  if (!L.length) return emptyAll();
+  const cs = Object.keys(TILES);
+  const stat = Object.fromEntries(cs.map((c) => { const g = L.filter((s) => s.counties.includes(c)); return [c, { n: g.length, only: g.filter((s) => s.counties.length === 1).length, med: median(g.filter((s) => s.ach != null).map((s) => s.achC)) }]; }));
+  const metric = (c) => mapMetric === "count" ? stat[c].n : mapMetric === "only" ? stat[c].only : stat[c].med;
+  const vals = cs.map(metric).filter((v) => v != null);
+  const lo = Math.min(...vals, 0), hi = Math.max(...vals, 1);
+  const seq = ["var(--seq-1)", "var(--seq-2)", "var(--seq-3)", "var(--seq-4)", "var(--seq-5)"];
+  const colorOf = (v) => v == null ? "var(--surface-2)" : seq[Math.min(4, Math.floor(((v - lo) / (hi - lo || 1)) * 4.999))];
+  const inkOf = (v) => v == null ? "var(--muted)" : (Math.floor(((v - lo) / (hi - lo || 1)) * 4.999) >= 3 ? "#fff" : "var(--text)");
+  const T = 92, G = 6, W = 5 * T + 4 * G, H = 6 * T + 5 * G;
+  let map = `<svg class="chart" viewBox="-4 -4 ${W + 8} ${H + 8}" style="max-width:520px;margin:0 auto" role="img" aria-label="نقشهٔ کاشی شهرستان‌ها">`;
+  for (const c of cs) {
+    const [cx, cy] = TILES[c]; const x = cx * (T + G), y = cy * (T + G); const v = metric(c);
+    map += `<g class="hot" data-county="${esc(c)}" tabindex="0"${tipAttr("شهرستان " + c, [["کاربرگ‌های دربرگیرنده", fa(stat[c].n, 0)], ["کاربرگ ویژهٔ همین شهرستان", fa(stat[c].only, 0)], ["میانهٔ درصد تحقق", pct(stat[c].med)]])}>
+      <rect x="${x}" y="${y}" width="${T}" height="${T}" rx="14" fill="${colorOf(v)}" stroke="${F.county.has(c) ? "var(--text)" : "var(--surface)"}" stroke-width="${F.county.has(c) ? 3 : 1}"/>
+      <text x="${x + T / 2}" y="${y + T / 2 - 4}" text-anchor="middle" style="font-size:14px;font-weight:700;fill:${inkOf(v)}">${esc(c)}</text>
+      <text x="${x + T / 2}" y="${y + T / 2 + 18}" text-anchor="middle" style="font-size:13px;fill:${inkOf(v)}">${mapMetric === "med" ? pct(v) : fa(v, 0)}</text></g>`;
+  }
+  map += `</svg>`;
+  const areas = [...counts(L, (s) => s.area)].sort((a, b) => b[1] - a[1]).map(([a]) => a);
+  const cell = (a, c) => L.filter((s) => s.area === a && s.counties.includes(c)).length;
+  const maxCell = Math.max(1, ...areas.flatMap((a) => cs.map((c) => cell(a, c))));
+  const heat = `<div class="tbl-wrap"><table class="heat"><thead><tr><th>حوزه / شهرستان</th>${cs.map((c) => `<th>${esc(c)}</th>`).join("")}</tr></thead><tbody>${areas.map((a) => `<tr><td>${esc(a)}</td>${cs.map((c) => { const v = cell(a, c); const k = v ? Math.min(4, Math.floor((v / maxCell) * 4.999)) : -1; return `<td class="c" style="background:${k < 0 ? "transparent" : seq[k]};color:${k >= 3 ? "#fff" : "var(--text)"}" data-county="${esc(c)}"${tipAttr(a + " · " + c, [["کاربرگ", fa(v, 0)]])}>${v ? fa(v, 0) : ""}</td>`; }).join("")}</tr>`).join("")}</tbody></table></div>`;
+  const local = L.filter((s) => s.counties.length && s.counties.length <= 3).sort(by((s) => s.counties.length));
+  return `<div class="page-head"><h2>شهرستان‌ها</h2><p>پیوست ۱۳-۲ گزارش برای هر کاربرگ شهرستان‌های دربرگیرنده را آورده است. بیشتر طرح‌ها استانی‌اند و همهٔ شهرستان‌ها را در بر می‌گیرند؛ «ویژهٔ همین شهرستان» طرح‌هایی است که فقط یک شهرستان را نام برده‌اند. روی شهرستان بزنید تا فیلتر شود.</p></div>
+  <div class="grid cols-2">
+    <div class="panel"><div class="panel-head"><h3>نقشهٔ کاشی استان</h3><div class="seg" role="group" aria-label="سنجه">${[["count", "شمار کاربرگ"], ["only", "ویژهٔ شهرستان"], ["med", "میانهٔ تحقق"]].map(([k, l]) => `<button type="button" data-metric="${k}" aria-pressed="${mapMetric === k}">${l}</button>`).join("")}</div></div>
+      <p class="hint">جای کاشی‌ها تقریبی است (شمال بالا، شرق راست)؛ رنگ پررنگ‌تر یعنی مقدار بیشتر.</p>${map}
+      <div class="legend"><span>کم</span>${seq.map((c) => `<i class="sw" style="background:${c}"></i>`).join("")}<span>زیاد</span></div></div>
+    <div class="panel"><h3>طرح‌های محلی (یک تا سه شهرستان)</h3><p class="hint">کاربرگ‌هایی که فقط چند شهرستان را در بر می‌گیرند.</p>
+      <div class="bars" style="max-height:640px;overflow-y:auto">${local.map((s) => `<div class="bar-row click" data-ws="${esc(s.id)}" tabindex="0" role="button" style="grid-template-columns:minmax(0,1fr) auto"><div class="bl"><span style="white-space:normal">${esc(s.title)}</span><em>${esc(s.counties.join("، "))}</em></div><div>${pill(s.status)}</div></div>`).join("") || '<div class="empty">موردی نیست.</div>'}</div></div>
+    <div class="panel span-2"><h3>حوزه در برابر شهرستان</h3><p class="hint">شمار کاربرگ‌های هر حوزه که هر شهرستان را در بر می‌گیرند.</p>${heat}</div>
+  </div>`;
+}
+
+function vRisks() {
+  const L = applyFilters(SHEETS);
+  if (!L.length) return emptyAll();
+  const th = D.themes;
+  const rows = th.map((t) => ({ t, r: L.filter((s) => s.riskThemes.includes(t.k)).length, o: L.filter((s) => s.obsThemes.includes(t.k)).length })).sort((a, b) => (b.r + b.o) - (a.r + a.o));
+  const tr = rows.filter((x) => x.r + x.o).map((x) => ({ label: x.t.label, key: x.t.k, value: x.r + x.o, display: fa(x.r, 0) + " / " + fa(x.o, 0), stack: [{ v: x.r, color: "var(--st-serious)", label: "در ریسک‌ها" }, { v: x.o, color: "var(--st-critical)", label: "در موانع" }] }));
+  const areas = [...counts(L, (s) => s.area)].sort((a, b) => b[1] - a[1]).map(([a]) => a);
+  const topT = rows.filter((x) => x.r + x.o).slice(0, 8).map((x) => x.t);
+  const cellShare = (a, t) => { const g = L.filter((s) => s.area === a); return g.length ? g.filter((s) => s.themes.includes(t.k)).length / g.length : 0; };
+  const seq = ["var(--seq-1)", "var(--seq-2)", "var(--seq-3)", "var(--seq-4)", "var(--seq-5)"];
+  const heat = `<div class="tbl-wrap"><table class="heat"><thead><tr><th>حوزه</th>${topT.map((t) => `<th>${esc(t.label)}</th>`).join("")}</tr></thead><tbody>${areas.map((a) => `<tr><td>${esc(a)}</td>${topT.map((t) => { const v = cellShare(a, t); const k = v ? Math.min(4, Math.floor(v * 4.999)) : -1; return `<td class="c" data-theme-k="${t.k}" style="background:${k < 0 ? "transparent" : seq[k]};color:${k >= 3 ? "#fff" : "var(--text)"}"${tipAttr(a + " · " + t.label, [["سهم کاربرگ‌های حوزه", pct(v * 100)]])}>${v ? fa(Math.round(v * 100), 0) : ""}</td>`; }).join("")}</tr>`).join("")}</tbody></table></div>`;
+  const stmts = [];
+  L.forEach((s) => { s.risks.forEach((x, i) => stmts.push({ s, x, kind: "risk", th: s.riskTh[i] || [] })); s.obstacles.forEach((x, i) => stmts.push({ s, x, kind: "obs", th: s.obsTh[i] || [] })); });
+  const shown = stmts.filter((m) => !riskTheme || m.th.includes(riskTheme));
+  const LIMIT = 150;
+  return `<div class="page-head"><h2>ریسک‌ها و موانع</h2><p>همهٔ جمله‌های بخش‌های «ریسک‌ها» و «موانع» کاربرگ‌ها با واژه‌های کلیدی در ${fa(th.length, 0)} موضوع دسته‌بندی شده است (یک جمله ممکن است در چند موضوع باشد). این دسته‌بندی ماشینی است و جایگزین داوری کارشناس نیست.</p></div>
+  <div class="grid kpis">${kpi("ریسک ثبت‌شده", fa(sum(L.map((s) => s.risks.length)), 0), `در ${fa(L.filter((s) => s.risks.length).length, 0)} کاربرگ`)}${kpi("مانع ثبت‌شده", fa(sum(L.map((s) => s.obstacles.length)), 0), `در ${fa(L.filter((s) => s.obstacles.length).length, 0)} کاربرگ`)}${kpi("پرتکرارترین موضوع", rows[0] && rows[0].r + rows[0].o ? esc(rows[0].t.label) : "–", rows[0] ? `${fa(rows[0].r + rows[0].o, 0)} اشاره در کاربرگ‌ها` : "", null, true)}${kpi("علل موفقیت ثبت‌شده", fa(sum(L.map((s) => s.success.length)), 0), "بند «علل موفقیت»")}</div>
+  <div class="grid cols-2">
+    <div class="panel"><h3>موضوع‌ها: در ریسک‌ها و در موانع</h3><p class="hint">شمار کاربرگ‌هایی که موضوع را در ریسک‌ها (نارنجی) یا موانع (قرمز) آورده‌اند. روی موضوع بزنید تا جمله‌ها پایین صفحه بیایند.</p>${bars(tr, { onClick: "theme" })}<div class="legend"><span><i class="sw" style="background:var(--st-serious)"></i>در ریسک‌ها</span><span><i class="sw" style="background:var(--st-critical)"></i>در موانع</span></div></div>
+    <div class="panel"><h3>موضوع‌ها در هر حوزه (درصد کاربرگ‌ها)</h3><p class="hint">چند درصد کاربرگ‌های هر حوزه به هر یک از هشت موضوع پرتکرار اشاره کرده‌اند.</p>${heat}</div>
+  </div>
+  <div class="panel" style="margin-top:14px"><div class="panel-head"><h3 id="stmts">جمله‌ها (${fa(shown.length, 0)})</h3></div>
+    <div class="theme-chips"><button type="button" data-theme-k="" aria-pressed="${!riskTheme}">همهٔ موضوع‌ها</button>${th.map((t) => `<button type="button" data-theme-k="${t.k}" aria-pressed="${riskTheme === t.k}">${esc(t.label)}</button>`).join("")}</div>
+    <div class="statements">${shown.slice(0, LIMIT).map((m) => `<div class="stmt"><span class="kind ${m.kind}">${m.kind === "risk" ? "ریسک" : "مانع"}</span><div><p>${esc(m.x)}</p><a data-ws="${esc(m.s.id)}" tabindex="0" role="button">${esc(m.s.title)} · ${esc(m.s.agency)}</a></div></div>`).join("")}</div>
+    ${shown.length > LIMIT ? `<p class="note">${fa(LIMIT, 0)} جملهٔ نخست نشان داده شد؛ با جست‌وجو یا فیلترها فهرست را کوتاه‌تر کنید.</p>` : ""}</div>`;
+}
+
+function vAnalysis() {
+  const N = D.narrative;
+  const list = (a) => `<ul class="plain">${a.map((x) => `<li>${esc(x)}</li>`).join("")}</ul>`;
+  const ta = (N.target_analysis || []).filter((x) => !F.q || norm(x.heading + x.text).includes(norm(F.q)));
+  return `<div class="page-head"><h2>تحلیل، محدودیت‌ها و پیشنهادهای گزارش</h2><p>متن‌های تحلیلی گزارش: چکیدهٔ مدیریتی، تبیین ۲۹ هدف، جمع‌بندی، محدودیت‌ها و پیشنهادها. جست‌وجوی بالا تبیین‌ها را هم محدود می‌کند.</p></div>
+  <div class="grid cols-2">
+    <div class="panel span-2"><h3>چکیدهٔ مدیریتی</h3><div class="prose" style="margin-top:8px">${(N.summary || "").split(/\n\n+/).map((p) => `<p>${esc(p)}</p>`).join("")}</div>
+      ${N.pillars?.length ? `<div class="chips-row">${N.pillars.map((p) => `<span class="tag">${esc(p)}</span>`).join("")}</div><p class="note">شش برنامهٔ اصلی سند یزد پایدار.</p>` : ""}</div>
+    <div class="panel"><h3>محدودیت‌ها و چالش‌های پیشبرد برنامه</h3><p class="hint">بخش ۱۱-۱ گزارش.</p>${list(N.limits_program || [])}</div>
+    <div class="panel"><h3>پیشنهادها برای پیشبرد برنامه</h3><p class="hint">بخش ۱۲-۱ گزارش.</p>${list(N.proposals_program || [])}</div>
+    <div class="panel"><h3>محدودیت‌های تدوین گزارش</h3><p class="hint">بخش ۱۱-۲ گزارش.</p>${list(N.limits_report || [])}</div>
+    <div class="panel"><h3>پیشنهادها برای گزارش‌های آینده</h3><p class="hint">بخش ۱۲-۲ گزارش.</p>${list(N.proposals_report || [])}</div>
+    ${(N.discussion || []).map((d) => `<div class="panel span-2"><h3>${esc(d.heading)}</h3><div class="prose" style="margin-top:8px">${d.paragraphs.map((p) => `<p>${esc(p)}</p>`).join("")}</div></div>`).join("")}
+    <div class="panel span-2"><h3>تبیین و تحلیل ۲۹ هدف (بخش ۷ گزارش)</h3><p class="hint">برای هر هدف: اقدام، ریسک، مانع و نقطهٔ قوت اصلی به گفتهٔ گزارش؛ متن کامل در «متن گزارش».</p>
+      <div class="grid cols-2" style="margin-top:8px">${ta.map((x) => `<div class="analysis-card"><h4>${esc(x.heading)}</h4><dl class="gist">${x.done ? `<dt>اقدام</dt><dd>${esc(x.done)}</dd>` : ""}${x.risk ? `<dt>ریسک</dt><dd>${esc(x.risk)}</dd>` : ""}${x.obstacle ? `<dt>مانع</dt><dd>${esc(x.obstacle)}</dd>` : ""}${x.strength ? `<dt>نقطهٔ قوت</dt><dd>${esc(x.strength)}</dd>` : ""}</dl>${x.ws ? `<a class="link-btn" data-ws="${esc(x.ws)}" tabindex="0" role="button">کاربرگ این هدف</a>` : ""}<details><summary>متن گزارش</summary><div class="prose" style="font-size:13px">${esc(x.text).split(/\n+/).map((p) => `<p>${p}</p>`).join("")}</div></details></div>`).join("")}</div></div>
+    <div class="panel span-2"><h3>کیفیت داده</h3><p class="hint">عددها و متن‌ها همان چاپ گزارش‌اند و اصلاح نشده‌اند. این کاربرگ‌ها با خودشان یا با پیوست‌ها نمی‌خوانند:</p>
+      <div class="statements">${SHEETS.filter((x) => x.flags?.length).map((x) => `<div class="stmt"><span class="kind risk">صفحهٔ ${fa(x.page, 0)}</span><div>${flagText(x).map((t) => `<p>${esc(t)}</p>`).join("")}<a data-ws="${esc(x.id)}" tabindex="0" role="button">${esc(x.title)}</a></div></div>`).join("")}</div>
+      <ul class="plain note" style="margin-top:10px"><li>پیوست ۱۳-۱ برای ادارهٔ کل میراث فرهنگی صفحهٔ ۲۵۷ را آورده که کاربرگی ندارد؛ به احتمال زیاد منظور صفحهٔ ۲۴۹ است.</li><li>«درصد تحقق» صفحهٔ ۴۳ (روزهای ناسالم) نرخ تغییر علامت‌دار است و در میانه‌ها به شمار نیامده است.</li><li>موضوع‌بندی ریسک‌ها و موانع با واژه‌های کلیدی و ماشینی انجام شده است.</li></ul></div>
+    <div class="panel span-2"><h3>روش تهیهٔ گزارش</h3><p class="hint">سیزده گام دبیرخانه، به ترتیب اجرا.</p><ol class="steps">${(N.method_steps || []).map((x) => `<li>${esc(x)}</li>`).join("")}</ol></div>
+  </div>`;
+}
+
+const VIEWS = { overview: vOverview, targets: vTargets, explorer: vExplorer, agencies: vAgencies, counties: vCounties, risks: vRisks, analysis: vAnalysis };
+function renderView() {
+  document.getElementById("page-title").textContent = VIEW_NAMES[view];
+  document.title = "رادار یزد پایدار";
+  document.getElementById("view").innerHTML = VIEWS[view]();
+  document.querySelectorAll("#nav a").forEach((a) => { if (a.dataset.view === view) a.setAttribute("aria-current", "page"); else a.removeAttribute("aria-current"); });
+}
+
+document.getElementById("view").addEventListener("click", (e) => {
+  const t = e.target;
+  const ws = t.closest("[data-ws]"); if (ws) { openSheet(ws.dataset.ws); return; }
+  const act = t.closest("[data-act]");
+  if (act) { const a = act.dataset.act, k = act.dataset.key; if (a === "theme") { riskTheme = k; go("risks", "stmts"); } else setOnly(a, k); return; }
+  const so = t.closest("[data-sort]"); if (so) { const k = so.dataset.sort; sortState = { key: k, dir: sortState.key === k ? -sortState.dir : (COLS.find((c) => c.key === k).n ? -1 : 1) }; store.set("yp-sort", sortState); renderView(); return; }
+  const cty = t.closest("[data-county]"); if (cty) { const c = cty.dataset.county; F.county.has(c) ? F.county.delete(c) : (F.county.clear(), F.county.add(c)); changed(); return; }
+  const me = t.closest("[data-metric]"); if (me) { mapMetric = me.dataset.metric; renderView(); return; }
+  const thk = t.closest("[data-theme-k]"); if (thk) { riskTheme = thk.dataset.themeK || null; renderView(); document.getElementById("stmts")?.scrollIntoView({ behavior: "smooth", block: "start" }); return; }
+  if (t.closest("[data-clear-all]")) { F.set = "all"; F.q = ""; PICKERS.forEach((p) => F[p.key].clear()); changed(); }
+});
+document.getElementById("view").addEventListener("keydown", (e) => { if ((e.key === "Enter" || e.key === " ") && e.target.matches("[role=button],[data-ws],[data-county]")) { e.preventDefault(); e.target.click(); } });
+
+/* ================= drawer ================= */
+function flagText(s) {
+  return (s.flags || []).map((f) => f.k === "ach1404"
+    ? `درصد تحقق ۱۴۰۴ چاپ‌شده در کاربرگ (${pct(s.ach1404)}) با عملکرد و هدف همین سال نمی‌خواند: نسبت عملکرد به هدف ${pct(f.calc)} است. عدد چاپ‌شده بی‌تغییر آمده است.`
+    : "پیوست ۱۳-۲ گزارش برای این کاربرگ شهرستانی نام نبرده است.");
+}
+const drawer = document.getElementById("drawer"), scrim = document.getElementById("scrim");
+let lastFocus = null;
+function openSheet(id, fromHash) {
+  const s = SHEETS.find((x) => x.id === id); if (!s) return;
+  lastFocus = document.activeElement;
+  const inds = indicatorsOf(s);
+  const numTable = (ind) => {
+    const rows = s.rows.filter((r) => (r.indicator || null) === ind);
+    const kindL = { perf: "عملکرد", perf_adj: "عملکرد با تعدیل", target: "هدف" };
+    const yrs = ["1400", ...YEARS, "1408"].filter((y) => YEARS.includes(y) || rows.some((r) => y in r.raw));
+    const achI = ind ? s.achByInd?.[ind] : (Object.keys(s.achByInd || {}).length ? null : s.achRaw);
+    const achRow = achI && Object.keys(achI).length ? `<tr><td>درصد تحقق</td>${yrs.map((y) => `<td class="num">${achI[y] == null ? "" : esc(faDigits(achI[y]))}</td>`).join("")}<td class="num">${achI.program == null ? "" : esc(faDigits(achI.program))}</td></tr>` : "";
+    return `<div class="tbl-wrap" style="margin-top:8px"><table class="numtable"><thead><tr><th>${ind ? esc(ind) : ""}</th>${yrs.map((y) => `<th>${faDigits(y)}</th>`).join("")}<th>تجمعی برنامه</th></tr></thead><tbody>${rows.map((r) => `<tr><td>${kindL[r.kind] || esc(r.kind)}</td>${yrs.map((y) => `<td class="num">${r.raw[y] == null ? "" : esc(faDigits(r.raw[y]))}</td>`).join("")}<td class="num">${r.cum == null ? "" : esc(faDigits(r.cum))}</td></tr>`).join("")}${achRow}</tbody></table></div>`;
+  };
+  const sec = (label, arr) => arr && arr.length ? `<div class="sec"><h3>${esc(label)} <span class="n">${fa(arr.filter((x) => !x.startsWith("§")).length, 0)} بند</span></h3><ul>${arr.map((x) => x.startsWith("§") ? `<li class="sub">${esc(x.slice(1))}</li>` : `<li>${esc(x)}</li>`).join("")}</ul></div>` : "";
+  const an = s.analysis;
+  drawer.innerHTML = `
+    <div class="drawer-head"><div><div class="eyebrow">${s.set === "t" ? "کاربرگ هدف کمی" : "کاربرگ " + esc(s.scope || "بخشی")} · صفحهٔ ${fa(s.page, 0)} گزارش</div><h2 id="dr-title">${esc(s.title)}</h2></div>
+      <button class="icon-btn" type="button" id="dr-close" aria-label="بستن"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div>
+    <div class="chips-row">${pill(s.status)}<span class="tag">${esc(s.area)}</span><span class="tag">${esc(s.agency)}</span>${s.unit ? `<span class="tag">واحد: ${esc(s.unit)}</span>` : ""}${s.quant ? '<span class="tag">کمی</span>' : ""}${s.qual ? '<span class="tag">کیفی</span>' : ""}${s.project ? '<span class="tag">طرح</span>' : ""}${s.activity ? '<span class="tag">فعالیت</span>' : ""}<span class="tag">${esc(FUNDS.find((f) => f.k === s.fund)?.label || "")}</span></div>
+    <div class="grid kpis" style="grid-template-columns:repeat(auto-fit,minmax(140px,1fr))">${kpi("درصد تحقق هدف ۱۴۰۴", pct(s.ach1404))}${kpi("درصد تحقق هدف برنامه", pct(s.achProg))}${kpi("اقدام انجام‌شده", fa(s.done.length, 0), `${fa(s.remaining.length, 0)} باقی‌مانده`)}${kpi("ریسک و مانع", fa(s.risks.length + s.obstacles.length, 0))}</div>
+    ${flagText(s).map((t) => `<p class="flag">⚠ ${t}</p>`).join("")}
+    ${inds.map((ind) => { const ser = seriesOf(s, ind); return `<div class="panel" style="margin-top:10px"><h3>${ind ? esc(ind) : "روند عملکرد و هدف"}</h3><p class="hint">سال‌های برنامه، ۱۴۰۲ (پایه) تا ۱۴۰۷؛ ستون رنگی سال ۱۴۰۴ است.</p>${lineChart(ser, { height: 210 })}<div class="legend">${ser.map((x) => `<span><i class="sw line" style="background:${x.color}"></i>${esc(x.label)}</span>`).join("")}</div>${numTable(ind)}</div>`; }).join("")}
+    ${sec("اقدامات انجام‌شده", s.doneAll)}${sec("اقدامات باقی‌مانده", s.remainingAll)}${sec("ریسک‌ها", s.risksAll)}${sec("موانع", s.obstaclesAll)}${sec("علل موفقیت", s.successAll)}${sec("ملاحظات", s.notesAll)}
+    ${(s.other || []).map((o) => sec(o.label, o.items)).join("")}
+    ${s.footnotes?.length ? `<div class="sec"><h3>پانویس‌ها</h3><ul>${s.footnotes.map((x) => `<li class="note">${esc(x)}</li>`).join("")}</ul></div>` : ""}
+    ${an ? `<div class="sec"><h3>تبیین گزارش (بخش ۷)</h3><div class="prose" style="font-size:13.5px">${esc(an.text).split(/\n+/).map((p) => `<p>${p}</p>`).join("")}</div></div>` : ""}
+    <div class="sec"><h3>شهرستان‌ها</h3><div class="chips-row" style="margin:0">${s.counties.length ? s.counties.map((c) => `<span class="tag">${esc(c)}</span>`).join("") : '<span class="note">در پیوست نیامده است.</span>'}</div></div>`;
+  drawer.hidden = false; scrim.hidden = false; document.body.style.overflow = "hidden";
+  drawer.scrollTop = 0;
+  document.getElementById("dr-close").focus();
+  if (!fromHash) { try { history.replaceState(null, "", "#ws-" + s.page); } catch { /* sandboxed */ } }
+}
+function closeDrawer() {
+  drawer.hidden = true; scrim.hidden = true; document.body.style.overflow = ""; tip.hidden = true;
+  try { history.replaceState(null, "", "#" + view); } catch { /* sandboxed */ }
+  lastFocus?.focus?.();
+}
+scrim.addEventListener("click", closeDrawer);
+drawer.addEventListener("click", (e) => { if (e.target.closest("#dr-close")) closeDrawer(); });
+
+/* ================= nav, theme, routing ================= */
+function renderNav() {
+  document.getElementById("nav").innerHTML = NAV.map((g) => `<div class="nav-group"><span>${g.title}</span>${g.items.map(([k, l]) => `<a href="#${k}" data-view="${k}" title="${l}"><svg viewBox="0 0 24 24" aria-hidden="true">${ICONS[k]}</svg><span class="t">${l}</span></a>`).join("")}</div>`).join("");
+}
+const side = document.getElementById("side"), navBtn = document.getElementById("nav-toggle");
+function setNav(open) { side.classList.toggle("open", open); navBtn.setAttribute("aria-expanded", String(open)); navBtn.setAttribute("aria-label", open ? "بستن منو" : "باز کردن منو"); }
+navBtn.addEventListener("click", (e) => { e.stopPropagation(); setNav(!side.classList.contains("open")); });
+side.addEventListener("click", (e) => { if (e.target.closest("#nav a")) setNav(false); });
+document.addEventListener("click", (e) => { if (side.classList.contains("open") && !e.target.closest("#side")) setNav(false); });
+function go(v, anchor) { view = VIEWS[v] ? v : "overview"; try { history.replaceState(null, "", "#" + view); } catch { /* sandboxed */ } renderView(); if (anchor) setTimeout(() => document.getElementById(anchor)?.scrollIntoView({ behavior: "smooth" }), 30); else window.scrollTo({ top: 0 }); }
+function route() {
+  const h = location.hash.slice(1);
+  const m = /^ws-(\d+)$/.exec(h);
+  if (m) { if (!VIEWS[view]) view = "overview"; renderView(); openSheet("ws-" + m[1], true); return; }
+  if (!drawer.hidden) { drawer.hidden = true; scrim.hidden = true; document.body.style.overflow = ""; }
+  view = VIEWS[h] ? h : "overview"; renderView();
+}
+addEventListener("hashchange", route);
+const THEMES = ["system", "light", "dark"], THEME_L = { system: "پوستهٔ سیستم", light: "روشن", dark: "تیره" };
+function applyTheme(t) { if (t === "system") document.documentElement.removeAttribute("data-theme"); else document.documentElement.setAttribute("data-theme", t); document.getElementById("theme-lbl").textContent = THEME_L[t]; }
+let theme = store.get("yp-theme", "system"); applyTheme(theme);
+document.getElementById("theme-btn").addEventListener("click", () => { theme = THEMES[(THEMES.indexOf(theme) + 1) % 3]; store.set("yp-theme", theme); applyTheme(theme); });
+
+/* ================= boot ================= */
+fetch("data.json").then((r) => { if (!r.ok) throw new Error(r.status); return r.json(); }).then((d) => {
+  D = d;
+  const strip = (s) => {   // «§…» items are subheadings: kept for the worksheet view, left out of counts and lists
+    const o = { ...s };
+    for (const k of ["done", "remaining", "risks", "obstacles", "success", "notes"]) o[k + "All"] = s[k];
+    const keep = (arr, th) => arr.map((x, i) => [x, th?.[i] || []]).filter(([x]) => !x.startsWith("§"));
+    const r = keep(s.risks, s.riskTh), ob = keep(s.obstacles, s.obsTh);
+    o.risks = r.map((x) => x[0]); o.riskTh = r.map((x) => x[1]); o.obstacles = ob.map((x) => x[0]); o.obsTh = ob.map((x) => x[1]);
+    for (const k of ["done", "remaining", "success", "notes"]) o[k] = s[k].filter((x) => !x.startsWith("§"));
+    return o;
+  };
+  SHEETS = d.sheets.map(strip).map((s) => ({ ...s, achC: s.ach == null ? null : Math.min(200, s.ach), _q: norm([s.title, s.agency, s.area, s.unit, ...s.done, ...s.remaining, ...s.risks, ...s.obstacles, ...s.success, ...s.notes].join(" ")) }));
+  const saved = store.get("yp-filters", null);
+  if (saved) { F.set = saved.set || "all"; ["area", "agency", "county", "status", "fund"].forEach((k) => (saved[k] || []).forEach((v) => F[k].add(v))); }
+  document.getElementById("nav-foot").innerHTML = `منبع: ${esc(d.meta.source)}<br>${esc(d.meta.publisher)}، ${esc(d.meta.date)}<br>${fa(d.meta.pages, 0)} صفحه · ${fa(SHEETS.length, 0)} کاربرگ`;
+  renderNav(); renderFilters(); route();
+}).catch((err) => { document.getElementById("view").innerHTML = `<div class="panel"><div class="empty">داده‌ها بار نشد (${esc(err.message)}). صفحه را دوباره بار کنید.</div></div>`; });
+</script>
