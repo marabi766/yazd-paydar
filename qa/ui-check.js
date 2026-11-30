@@ -9,7 +9,7 @@ const srv = http.createServer((req, res) => {
   const f = path.join(ROOT, decodeURIComponent(req.url.split('?')[0]).replace(/^\/+/, '') || 'index.html');
   fs.readFile(f, (e, b) => { if (e) { res.writeHead(404); res.end(); return; } res.writeHead(200, { 'Content-Type': TYPES[path.extname(f)] || 'application/octet-stream' }); res.end(b); });
 });
-const VIEWS = ['overview', 'targets', 'explorer', 'agencies', 'counties', 'risks', 'analysis'];
+const VIEWS = ['overview', 'targets', 'gap', 'explorer', 'agencies', 'ag-0', 'counties', 'risks', 'analysis'];
 const issues = [];
 const note = (m) => { issues.push(m); };
 
@@ -89,7 +89,7 @@ srv.listen(0, async () => {
   await p.click('#theme-btn'); const t2 = await p.evaluate(() => document.documentElement.dataset.theme);
   if (!t1 || !t2 || t1 === t2) note(`interact: theme toggle ${t1} -> ${t2}`);
   await p.goto(url + '#counties'); await p.waitForSelector('[data-county]');
-  await p.click('g[data-county="اردکان"]'); await p.waitForTimeout(200);
+  await p.click('path[data-county="اردکان"]'); await p.waitForTimeout(200);
   if (!(await p.$('.chip[data-unpick="county"]'))) note('interact: county tile did not filter');
   await p.click('[data-clear]');
   await p.goto(url + '#risks'); await p.waitForSelector('.theme-chips');

@@ -45,6 +45,7 @@
   color-scheme: dark;
 }
 * { box-sizing: border-box; }
+[hidden] { display: none !important; }
 html, body { background: var(--bg); color: var(--text); }
 body { font-family: var(--font-text); font-weight: 500; font-size: 14px; line-height: 1.75; direction: rtl; margin: 0; }
 button, input { font: inherit; color: inherit; }
@@ -270,6 +271,34 @@ details[open] summary { margin-bottom: 6px; }
 .site-foot { display: flex; flex-wrap: wrap; gap: 6px 18px; justify-content: center; align-items: center; margin-top: 28px; padding: 14px 4px 4px; border-top: 1px solid var(--border); font-size: 12px; color: var(--muted); text-align: center; }
 .site-foot .ver, .nav-foot .ver { font-weight: 700; color: var(--text); }
 .site-foot .ver { padding: 1px 10px; border-radius: 999px; background: var(--surface-2); }
+.gap-box { margin-top: 10px; }
+.gap-text { margin: 6px 0 0; font-size: 13.5px; line-height: 2; text-align: justify; text-align-last: right; }
+.xl-btn { border: 1px solid var(--accent) !important; color: var(--accent); background: var(--surface) !important; }
+.card-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; flex-wrap: wrap; }
+.card-actions { display: flex; gap: 8px; flex-wrap: wrap; }
+.card-actions a.icon-btn { text-decoration: none; color: var(--text); }
+.ag-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 8px; }
+.ag-card { display: flex; flex-direction: column; gap: 2px; padding: 10px 12px; border: 1px solid var(--border); border-radius: 12px; text-decoration: none; color: var(--text); background: var(--surface); }
+.ag-card:hover { border-color: var(--accent); background: var(--accent-soft); }
+.ag-card b { font-size: 13px; line-height: 1.6; }
+.ag-card span { font-size: 11.5px; color: var(--muted); }
+.card-list .cl-ws { margin-top: 10px; }
+.card-list .cl-ws a { font-weight: 700; font-size: 13px; color: var(--accent); cursor: pointer; }
+.card-list ul { margin: 4px 0 0; padding: 0 18px 0 0; font-size: 13px; line-height: 1.85; }
+.card-list li { text-align: justify; text-align-last: right; }
+.toast { position: fixed; bottom: calc(18px + env(safe-area-inset-bottom, 0px)); left: 50%; transform: translateX(-50%); z-index: 90; background: var(--text); color: var(--bg); padding: 8px 16px; border-radius: 10px; font-size: 13px; box-shadow: var(--shadow-float); }
+.linkbox { position: fixed; bottom: calc(18px + env(safe-area-inset-bottom, 0px)); left: 50%; transform: translateX(-50%); z-index: 90; width: min(640px, calc(100vw - 32px)); background: var(--surface); border: 1px solid var(--border); border-radius: 12px; box-shadow: var(--shadow-float); padding: 10px 12px; display: grid; gap: 6px; font-size: 12.5px; }
+.linkbox input { width: 100%; height: 34px; border: 1px solid var(--border); border-radius: 8px; padding: 0 8px; direction: ltr; background: var(--surface-2); }
+@media print {
+  .nav, .filters, .top-actions, .card-actions, .site-foot .ver, .sr, .toast, .linkbox, #theme-btn { display: none !important; }
+  .app { display: block; }
+  main { padding: 0; }
+  body { background: #fff; color: #000; }
+  .panel, .kpi, .tbl-wrap { break-inside: avoid; box-shadow: none; }
+  .card-list { break-inside: auto; }
+  * { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  @page { size: A4; margin: 12mm; }
+}
 .loading { padding: 80px 0; text-align: center; color: var(--muted); }
 .flag { margin: 0 0 10px; padding: 8px 12px; border-radius: 10px; background: color-mix(in srgb, var(--st-warn) 18%, transparent); font-size: 12.5px; line-height: 1.8; }
 .note { font-size: 12px; color: var(--muted); line-height: 1.8; }
@@ -325,6 +354,7 @@ details[open] summary { margin-bottom: 6px; }
           <p>گزارش وضعیت تحقق خروجی‌ها و اهداف کمی برنامهٔ راهبردی توسعهٔ پایدار استان یزد، سال ۱۴۰۴</p>
         </div>
         <div class="top-actions">
+          <button class="icon-btn" id="link-btn" type="button" data-copylink="1" aria-label="کپی پیوند این نما با فیلترهایش"><svg viewBox="0 0 24 24"><path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1"/><path d="M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/></svg><span>پیوند</span></button>
           <button class="icon-btn" id="theme-btn" type="button" aria-label="تغییر پوسته"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg><span id="theme-lbl">پوسته</span></button>
         </div>
       </header>
@@ -337,11 +367,12 @@ details[open] summary { margin-bottom: 6px; }
 <div class="scrim" id="scrim" hidden></div>
 <aside class="drawer" id="drawer" hidden aria-modal="true" role="dialog" aria-labelledby="dr-title"></aside>
 <div class="tip" id="tip" hidden></div>
+<div class="linkbox" id="linkbox" hidden><label for="linkbox-in">پیوند این نما (کپی کنید):</label><input id="linkbox-in" readonly><button type="button" class="link-btn" onclick="this.parentElement.hidden=true">بستن</button></div>
 
 <script>
 "use strict";
 // Release number and date, shown at the foot of every page. Raise it with every change that is published.
-const APP_VERSION = { n: "1.8", date: "۱۴۰۵/۰۹/۰۹" };
+const APP_VERSION = { n: "1.9", date: "۱۴۰۵/۰۹/۰۹" };
 /* ================= helpers ================= */
 const NF = new Intl.NumberFormat("fa-IR", { maximumFractionDigits: 1 });
 const NF0 = new Intl.NumberFormat("fa-IR", { maximumFractionDigits: 0 });
@@ -364,6 +395,16 @@ const STATUS = [
   { k: "na", label: "بدون درصد تحقق", long: "بدون درصد تحقق عددی", color: "var(--st-none)", icon: "–" },
 ];
 const ST = Object.fromEntries(STATUS.map((s) => [s.k, s]));
+const GAP = [
+  { k: "reached", label: "به هدف رسیده", long: "به هدف ۱۴۰۷ رسیده", color: "var(--st-good)", icon: "✓" },
+  { k: "track", label: "در مسیر", long: "در مسیر: سرعت فعلی برای رسیدن به هدف کافی است", color: "var(--viz-1)", icon: "→" },
+  { k: "push", label: "نیازمند شتاب", long: "نیازمند شتاب: سرعت فعلی ۵۰ تا ۱۰۰٪ سرعت لازم", color: "var(--st-warn)", icon: "◔" },
+  { k: "risk", label: "در خطر", long: "در خطر: سرعت فعلی کمتر از نیمی از سرعت لازم یا خلاف جهت هدف", color: "var(--st-critical)", icon: "✕" },
+  { k: "unknown", label: "نامشخص", long: "نامشخص: یک عدد عملکرد بیشتر نیست", color: "var(--st-none)", icon: "–" },
+];
+const GS = Object.fromEntries(GAP.map((g) => [g.k, g]));
+const gpill = (k) => { const g = GS[k] || GS.unknown; return `<span class="pill"><span class="dot" style="background:${g.color}"></span>${g.icon} ${esc(g.label)}</span>`; };
+let gapFilter = null;
 const pill = (k) => { const s = ST[k] || ST.na; return `<span class="pill"><span class="dot" style="background:${s.color}"></span>${s.icon} ${esc(s.label)}</span>`; };
 
 const ICONS = {
@@ -371,16 +412,17 @@ const ICONS = {
   targets: '<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.5"/>',
   explorer: '<path d="M3 5h18M3 12h18M3 19h18"/><path d="M7 5v14"/>',
   agencies: '<path d="M3 21h18M5 21V8l7-5 7 5v13"/><path d="M9 21v-6h6v6"/>',
+  gap: '<path d="M4 20 20 4"/><path d="M14 4h6v6"/><circle cx="6" cy="18" r="2"/>',
   counties: '<path d="M9 4 3 6v14l6-2 6 2 6-2V4l-6 2-6-2z"/><path d="M9 4v14M15 6v14"/>',
   risks: '<path d="M12 3 2 20h20L12 3z"/><path d="M12 10v4M12 17.5v.5"/>',
   analysis: '<path d="M5 3h10l4 4v14H5z"/><path d="M9 12h6M9 16h6M9 8h3"/>',
 };
 const NAV = [
-  { title: "داشبوردها", items: [["overview", "نمای کلی"], ["targets", "اهداف کمی ۲۹‌گانه"], ["explorer", "کاوشگر کاربرگ‌ها"]] },
+  { title: "داشبوردها", items: [["overview", "نمای کلی"], ["targets", "اهداف کمی ۲۹‌گانه"], ["gap", "فاصله تا هدف ۱۴۰۷"], ["explorer", "کاوشگر کاربرگ‌ها"]] },
   { title: "تحلیل", items: [["agencies", "دستگاه‌های متولی"], ["counties", "شهرستان‌ها"], ["risks", "ریسک‌ها و موانع"]] },
   { title: "گزارش", items: [["analysis", "تحلیل، محدودیت‌ها و پیشنهادها"]] },
 ];
-const VIEW_NAMES = Object.fromEntries(NAV.flatMap((g) => g.items));
+const VIEW_NAMES = { ...Object.fromEntries(NAV.flatMap((g) => g.items)), agency: "کارنامهٔ دستگاه" };
 
 /* ================= state ================= */
 let D = null;            // data.json
@@ -751,6 +793,116 @@ function goReport(nid) {
   }, 60);
 }
 
+/* ================= Excel files (.xlsx, written in the browser, no library) ================= */
+// A minimal Office Open XML workbook: one sheet, right-to-left, bold header row, numbers as numbers. The ZIP uses the
+// «stored» method (no compression), which every spreadsheet program reads.
+const CRC = (() => { const t = new Uint32Array(256); for (let n = 0; n < 256; n++) { let c = n; for (let k = 0; k < 8; k++) c = c & 1 ? 0xedb88320 ^ (c >>> 1) : c >>> 1; t[n] = c >>> 0; } return t; })();
+const crc32 = (b) => { let c = 0xffffffff; for (let i = 0; i < b.length; i++) c = CRC[(c ^ b[i]) & 0xff] ^ (c >>> 8); return (c ^ 0xffffffff) >>> 0; };
+function zipStore(files) {   // files: [{name, data: Uint8Array}]
+  const enc = new TextEncoder(), chunks = [], central = []; let off = 0;
+  const u16 = (v) => [v & 255, (v >>> 8) & 255], u32 = (v) => [v & 255, (v >>> 8) & 255, (v >>> 16) & 255, (v >>> 24) & 255];
+  for (const f of files) {
+    const name = enc.encode(f.name), crc = crc32(f.data), n = f.data.length;
+    const head = [...u32(0x04034b50), ...u16(20), ...u16(0x0800), ...u16(0), ...u16(0), ...u16(0x21), ...u32(crc), ...u32(n), ...u32(n), ...u16(name.length), ...u16(0)];
+    chunks.push(new Uint8Array(head), name, f.data);
+    central.push([...u32(0x02014b50), ...u16(20), ...u16(20), ...u16(0x0800), ...u16(0), ...u16(0), ...u16(0x21), ...u32(crc), ...u32(n), ...u32(n), ...u16(name.length), ...u16(0), ...u16(0), ...u16(0), ...u16(0), ...u32(0), ...u32(off)], name);
+    off += head.length + name.length + n;
+  }
+  let csize = 0; const cen = central.map((c) => (c instanceof Uint8Array ? c : new Uint8Array(c))); cen.forEach((c) => (csize += c.length));
+  const end = new Uint8Array([...u32(0x06054b50), ...u16(0), ...u16(0), ...u16(files.length), ...u16(files.length), ...u32(csize), ...u32(off), ...u16(0)]);
+  return new Blob([...chunks, ...cen, end], { type: "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet" });
+}
+function makeXlsx(sheetName, header, rows) {
+  const x = (v) => String(v ?? "").replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c])).replace(/[\u0000-\u0008\u000b\u000c\u000e-\u001f]/g, "");
+  const col = (i) => { let s = ""; i++; while (i) { const m = (i - 1) % 26; s = String.fromCharCode(65 + m) + s; i = Math.floor((i - 1) / 26); } return s; };
+  const cell = (v, r, c, st) => {
+    const ref = col(c) + (r + 1);
+    if (typeof v === "number" && Number.isFinite(v)) return `<c r="${ref}"${st ? ` s="${st}"` : ""}><v>${v}</v></c>`;
+    if (v == null || v === "") return "";
+    return `<c r="${ref}" t="inlineStr"${st ? ` s="${st}"` : ""}><is><t xml:space="preserve">${x(v)}</t></is></c>`;
+  };
+  const all = [header, ...rows];
+  const widths = header.map((_, c) => Math.min(70, Math.max(8, ...all.map((r) => String(r[c] ?? "").length * 0.95 + 2))));
+  const sheet = `<?xml version="1.0" encoding="UTF-8" standalone="yes"?><worksheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main"><sheetViews><sheetView workbookViewId="0" rightToLeft="1"><pane ySplit="1" topLeftCell="A2" activePane="bottomLeft" state="frozen"/></sheetView></sheetViews><cols>${widths.map((w, i) => `<col min="${i + 1}" max="${i + 1}" width="${w.toFixed(1)}" customWidth="1"/>`).join("")}</cols><sheetData>${all.map((r, ri) => `<row r="${ri + 1}">${r.map((v, ci) => cell(v, ri, ci, ri === 0 ? 1 : 2)).join("")}</row>`).join("")}</sheetData><autoFilter ref="A1:${col(header.length - 1)}${all.length}"/></worksheet>`;
+  const styles = `<?xml version="1.0" encoding="UTF-8" standalone="yes"?><styleSheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main"><fonts count="2"><font><sz val="11"/><name val="Tahoma"/></font><font><b/><sz val="11"/><name val="Tahoma"/></font></fonts><fills count="3"><fill><patternFill patternType="none"/></fill><fill><patternFill patternType="gray125"/></fill><fill><patternFill patternType="solid"><fgColor rgb="FFE3EEF6"/></patternFill></fill></fills><borders count="1"><border/></borders><cellStyleXfs count="1"><xf numFmtId="0" fontId="0" fillId="0" borderId="0"/></cellStyleXfs><cellXfs count="3"><xf numFmtId="0" fontId="0" fillId="0" borderId="0" xfId="0"/><xf numFmtId="0" fontId="1" fillId="2" borderId="0" xfId="0" applyFont="1" applyFill="1" applyAlignment="1"><alignment horizontal="right" vertical="center" wrapText="1"/></xf><xf numFmtId="0" fontId="0" fillId="0" borderId="0" xfId="0" applyAlignment="1"><alignment horizontal="right" vertical="top" wrapText="1"/></xf></cellXfs><cellStyles count="1"><cellStyle name="Normal" xfId="0" builtinId="0"/></cellStyles></styleSheet>`;
+  const name = x(sheetName).slice(0, 31) || "Sheet1";
+  const files = {
+    "[Content_Types].xml": `<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types"><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="xml" ContentType="application/xml"/><Override PartName="/xl/workbook.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet.main+xml"/><Override PartName="/xl/worksheets/sheet1.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.worksheet+xml"/><Override PartName="/xl/styles.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.styles+xml"/></Types>`,
+    "_rels/.rels": `<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/officeDocument" Target="xl/workbook.xml"/></Relationships>`,
+    "xl/workbook.xml": `<?xml version="1.0" encoding="UTF-8" standalone="yes"?><workbook xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships"><bookViews><workbookView/></bookViews><sheets><sheet name="${name}" sheetId="1" r:id="rId1"/></sheets><definedNames><definedName name="_xlnm._FilterDatabase" localSheetId="0" hidden="1">'${name}'!$A$1:$${col(header.length - 1)}$${all.length}</definedName></definedNames></workbook>`,
+    "xl/_rels/workbook.xml.rels": `<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/worksheet" Target="worksheets/sheet1.xml"/><Relationship Id="rId2" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/styles" Target="styles.xml"/></Relationships>`,
+    "xl/worksheets/sheet1.xml": sheet,
+    "xl/styles.xml": styles,
+  };
+  const enc = new TextEncoder();
+  return zipStore(Object.entries(files).map(([n, d]) => ({ name: n, data: enc.encode(d) })));
+}
+function download(blob, filename) {
+  const a = document.createElement("a"); a.href = URL.createObjectURL(blob); a.download = filename;
+  document.body.append(a); a.click(); setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 2000);
+  toast(`فایل «${filename}» آماده شد.`);
+}
+function toast(msg) {
+  let t = document.getElementById("toast");
+  if (!t) { t = document.createElement("div"); t.id = "toast"; t.className = "toast"; t.setAttribute("role", "status"); document.body.append(t); }
+  t.textContent = msg; t.hidden = false; clearTimeout(t._h); t._h = setTimeout(() => (t.hidden = true), 3200);
+}
+const n2 = (v) => (v == null || Number.isNaN(v) ? "" : Math.round(v * 100) / 100);
+const statusL = (s) => ST[s.status]?.label || "";
+const fundL = (s) => FUNDS.find((f) => f.k === s.fund)?.label || "";
+// The tables a person can take away, each built from what the page shows (filters applied).
+const XLSX = {
+  sheets(list, name, file) {
+    const H = ["صفحه", "مجموعه", "حوزه", "عنوان طرح یا پروژه", "واحد سنجش", "دستگاه متولی", "منبع مالی", "شهرستان‌ها", "عملکرد ۱۴۰۲", "عملکرد ۱۴۰۳", "عملکرد ۱۴۰۴", "هدف ۱۴۰۴", "هدف ۱۴۰۷", "درصد تحقق ۱۴۰۴", "درصد تحقق برنامه", "وضعیت تحقق", "فاصله تا ۱۴۰۷", "پیموده‌شده تا هدف (درصد)", "اقدام انجام‌شده", "اقدام باقی‌مانده", "ریسک", "مانع", "اقدامات باقی‌مانده", "ریسک‌ها", "موانع"];
+    const R = list.map((s) => {
+      const ind = s.rows[0]?.indicator ?? null, rs = s.rows.filter((r) => (r.indicator ?? null) === ind);
+      const P = rs.find((r) => r.kind === "perf"), T = rs.find((r) => r.kind === "target");
+      const raw = (r, y) => (r ? (r.num[y] ?? (r.raw[y] ?? "")) : "");
+      return [s.page, s.set === "t" ? "هدف کمی" : s.scope, s.area, s.title, s.unit || "", s.agency, fundL(s), s.counties.join("، "), raw(P, "1402"), raw(P, "1403"), raw(P, "1404"), raw(T, "1404"), raw(T, "1407"),
+        n2(s.ach1404), n2(s.achProg), statusL(s), s.gap ? GS[s.gap.status].label : "", s.gap ? n2(s.gap.progress) : "", s.done.length, s.remaining.length, s.risks.length, s.obstacles.length,
+        s.remaining.join("\n"), s.risks.join("\n"), s.obstacles.join("\n")];
+    });
+    download(makeXlsx(name || "کاربرگ‌ها", H, R), file || "yazd-paydar-worksheets.xlsx");
+  },
+  gap(list) {
+    const H = ["صفحه", "عنوان", "دستگاه متولی", "واحد", "نوع هدف", "سال پایه", "مقدار پایه", "آخرین سال", "آخرین مقدار", "سال هدف", "هدف", "جمع انجام‌شده (انباشتی)", "جمع هدف (انباشتی)", "پیموده‌شده (درصد)", "سرعت فعلی در سال", "سرعت لازم در سال", "فعلی به لازم (درصد)", "برآورد سال هدف", "سال رسیدن (برآورد)", "وضعیت", "توضیح"];
+    const R = list.filter((s) => s.gap).map((s) => { const g = s.gap; return [s.page, s.title, s.agency, s.unit || "", g.type === "flow" ? "انباشتی" : "سطحی", g.base?.[0] ?? "", n2(g.base?.[1]), g.latest[0], n2(g.latest[1]), g.goalYear, n2(g.goal), n2(g.done), n2(g.total), n2(g.progress), n2(g.pace), n2(g.need), g.ratio == null ? "" : n2(g.ratio * 100), n2(g.projected), g.eta ? Math.ceil(g.eta) : "", GS[g.status].label, gapText(s)]; });
+    download(makeXlsx("فاصله تا هدف ۱۴۰۷", H, R), "yazd-paydar-gap-1407.xlsx");
+  },
+  statements(list) {
+    const H = ["نوع", "متن", "موضوع‌ها", "صفحه", "عنوان کاربرگ", "دستگاه متولی", "حوزه"];
+    const R = []; list.forEach((s) => { s.risks.forEach((x, i) => R.push(["ریسک", x, (s.riskTh[i] || []).map((k) => D.themes.find((t) => t.k === k)?.label).join("، "), s.page, s.title, s.agency, s.area])); s.obstacles.forEach((x, i) => R.push(["مانع", x, (s.obsTh[i] || []).map((k) => D.themes.find((t) => t.k === k)?.label).join("، "), s.page, s.title, s.agency, s.area])); });
+    download(makeXlsx("ریسک‌ها و موانع", H, R), "yazd-paydar-risks.xlsx");
+  },
+};
+
+/* ================= links that keep the filters ================= */
+// ?set=t&area=…&agency=…&county=…&status=…&fund=…&q=… plus #view. Read once on load; overrides what the browser remembered.
+function shareURL() {
+  const p = new URLSearchParams();
+  if (F.set !== "all") p.set("set", F.set);
+  for (const k of ["area", "agency", "county", "status", "fund"]) for (const v of F[k]) p.append(k, v);
+  if (F.q.trim()) p.set("q", F.q.trim());
+  if (view === "gap" && gapFilter) p.set("gf", gapFilter);
+  const h = !document.getElementById("drawer").hidden && location.hash.startsWith("#ws-") ? location.hash : "#" + (view === "agency" ? "ag-" + agencyIdx : view);
+  return location.origin + location.pathname + (p.toString() ? "?" + p.toString() : "") + h;
+}
+function readURL() {
+  let p; try { p = new URLSearchParams(location.search); } catch { return false; }
+  const keys = ["set", "area", "agency", "county", "status", "fund", "q", "gf"];
+  if (!keys.some((k) => p.has(k))) return false;
+  F.set = ["t", "s"].includes(p.get("set")) ? p.get("set") : "all";
+  for (const k of ["area", "agency", "county", "status", "fund"]) { F[k].clear(); p.getAll(k).forEach((v) => F[k].add(v)); }
+  F.q = p.get("q") || ""; if (F.q) runSearch(F.q);
+  gapFilter = GS[p.get("gf")] ? p.get("gf") : null;
+  return true;
+}
+async function copyLink() {
+  const url = shareURL();
+  try { await navigator.clipboard.writeText(url); toast("پیوند این نما با همهٔ فیلترهایش کپی شد."); }
+  catch { const box = document.getElementById("linkbox"); box.hidden = false; const i = box.querySelector("input"); i.value = url; i.focus(); i.select(); }
+}
+
 /* ================= filters UI ================= */
 function counts(list, f) { const m = new Map(); list.forEach((s) => { const ks = f(s); (Array.isArray(ks) ? ks : [ks]).forEach((k) => k && m.set(k, (m.get(k) || 0) + 1)); }); return m; }
 const PICKERS = [
@@ -929,6 +1081,11 @@ function seriesOf(s, ind) {
   if (t) out.push({ label: "هدف", values: toVals(t), color: "var(--sand)", dash: true });
   if (p) out.push({ label: pa ? "عملکرد اسمی" : "عملکرد", values: toVals(p), color: "var(--viz-1)" });
   if (pa) out.push({ label: "عملکرد با تعدیل", values: toVals(pa), color: "var(--viz-3)" });
+  const g = s.gap;   // projection at the current pace, for a level target of the first indicator
+  if (g && g.type === "level" && g.pace != null && g.status !== "reached" && (ind ?? null) === (s.rows[0]?.indicator ?? null)) {
+    const v = {}; YEARS.forEach((y) => { const n = +y; v[y] = n < g.latest[0] || n > g.goalYear ? null : g.latest[1] + g.pace * (n - g.latest[0]); });
+    out.push({ label: "ادامهٔ روند فعلی (برآورد)", values: v, color: "var(--st-critical)", dash: true });
+  }
   return out;
 }
 const indicatorsOf = (s) => [...new Set(s.rows.map((r) => r.indicator || null))];
@@ -973,7 +1130,7 @@ function vExplorer() {
   const L = applyFilters(SHEETS);
   const col = COLS.find((c) => c.key === sortState.key) || COLS[0];
   L.sort((a, b) => { const x = col.get(a), y = col.get(b); return (x < y ? -1 : x > y ? 1 : 0) * sortState.dir; });
-  return `<div class="page-head"><h2>کاوشگر کاربرگ‌ها</h2><p>همهٔ ۱۶۰ کاربرگ گزارش در یک جدول. با سرستون‌ها مرتب کنید و با زدن هر ردیف، کاربرگ کامل (عددهای سال‌به‌سال، اقدام‌ها، ریسک‌ها، موانع و ملاحظات) را ببینید.</p></div>
+  return `<div class="page-head card-head"><div><h2>کاوشگر کاربرگ‌ها</h2><p>همهٔ ۱۶۰ کاربرگ گزارش در یک جدول. با سرستون‌ها مرتب کنید و با زدن هر ردیف، کاربرگ کامل (عددهای سال‌به‌سال، اقدام‌ها، ریسک‌ها، موانع و ملاحظات) را ببینید.</p></div><div class="card-actions"><button type="button" class="icon-btn xl-btn" data-xlsx="sheets">دریافت اکسل (${fa(L.length, 0)} کاربرگ)</button><button type="button" class="icon-btn" data-copylink="1">کپی پیوند با این فیلترها</button></div></div>
   <div class="tbl-wrap"><table><thead><tr>${COLS.map((c) => `<th ${c.key === sortState.key ? `aria-sort="${sortState.dir > 0 ? "ascending" : "descending"}"` : ""}><button type="button" data-sort="${c.key}">${c.label}</button></th>`).join("")}</tr></thead>
   <tbody>${L.map((s) => `<tr data-ws="${esc(s.id)}" tabindex="0">${COLS.map((c) => `<td class="${c.n ? "n" : ""}">${c.show(s)}</td>`).join("")}</tr>`).join("") || `<tr><td colspan="${COLS.length}"><div class="empty">کاربرگی با این فیلترها نیست.</div></td></tr>`}</tbody></table></div>`;
 }
@@ -986,6 +1143,7 @@ function vAgencies() {
   const medRows = ag.filter((x) => x.med != null).sort((a, b) => b.med - a.med).map((x) => ({ label: x.a, key: x.a, value: Math.min(150, x.med), display: pct(x.med), small: `${fa(x.g.filter((s) => s.ach != null).length, 0)} کاربرگ`, color: "var(--viz-1)", tip: [["میانهٔ درصد تحقق", pct(x.med)], ["کاربرگ دارای درصد", fa(x.g.filter((s) => s.ach != null).length, 0)]] }));
   const loadRows = ag.map((x) => ({ label: x.a, key: x.a, value: x.done + x.rem, max: undefined, display: fa(x.done, 0) + " انجام‌شده", small: fa(x.rem, 0) + " باقی‌مانده", stack: [{ v: x.done, color: "var(--viz-3)", label: "انجام‌شده" }, { v: x.rem, color: "var(--viz-4)", label: "باقی‌مانده" }] })).sort((a, b) => b.value - a.value);
   return `<div class="page-head"><h2>دستگاه‌های متولی</h2><p>سهم هر دستگاه از کاربرگ‌ها، وضعیت تحقق و بار اقدام‌های انجام‌شده و باقی‌مانده. روی نام هر دستگاه بزنید تا همهٔ داشبورد به همان دستگاه محدود شود.</p></div>
+  <div class="panel" style="margin-bottom:14px"><h3>کارنامهٔ هر دستگاه</h3><p class="hint">برای دیدن، چاپ یا گرفتن فایل اکسل کارنامهٔ یک‌صفحه‌ای، روی نام دستگاه بزنید.</p><div class="ag-grid">${agencyStats().map((x) => `<a class="ag-card" href="#ag-${x.i}"><b>${esc(x.a)}</b><span>${fa(x.g.length, 0)} کاربرگ · میانهٔ تحقق ${pct(x.med)}</span></a>`).join("")}</div></div>
   <div class="grid kpis">${kpi("دستگاه متولی", fa(ag.length, 0), "در فیلتر فعلی")}${kpi("بیشترین کاربرگ", fa(ag[0].n, 0), esc(ag[0].a))}${kpi("میانهٔ کاربرگ هر دستگاه", fa(median(ag.map((x) => x.n))), "کاربرگ")}</div>
   <div class="grid cols-2">
     <div class="panel span-2"><h3>کاربرگ‌های هر دستگاه به تفکیک وضعیت تحقق</h3><p class="hint">طول نوار، شمار کاربرگ‌ها؛ رنگ‌ها، وضعیت تحقق.</p>${bars(stackRows, { onClick: "agency" })}${legendStatus()}</div>
@@ -994,7 +1152,7 @@ function vAgencies() {
   </div>`;
 }
 
-const TILES = { // a schematic tile map of the province (west → east, north → south)
+const TILES = { // the twelve counties (the values are no longer drawn; the map uses D.map)
   "اردکان": [2, 0], "بهاباد": [4, 1], "میبد": [1, 1], "زارچ": [2, 1], "اشکذر": [1, 2], "یزد": [2, 2], "بافق": [3, 2],
   "تفت": [1, 3], "مهریز": [2, 3], "ابرکوه": [0, 4], "مروست": [1, 4], "خاتم": [2, 5],
 };
@@ -1009,14 +1167,23 @@ function vCounties() {
   const seq = ["var(--seq-1)", "var(--seq-2)", "var(--seq-3)", "var(--seq-4)", "var(--seq-5)"];
   const colorOf = (v) => v == null ? "var(--surface-2)" : seq[Math.min(4, Math.floor(((v - lo) / (hi - lo || 1)) * 4.999))];
   const inkOf = (v) => v == null ? "var(--muted)" : (Math.floor(((v - lo) / (hi - lo || 1)) * 4.999) >= 3 ? "#fff" : "var(--text)");
-  const T = 92, G = 6, W = 5 * T + 4 * G, H = 6 * T + 5 * G;
-  let map = `<svg class="chart" viewBox="-4 -4 ${W + 8} ${H + 8}" style="max-width:520px;margin:0 auto" role="img" aria-label="نقشهٔ کاشی شهرستان‌ها">`;
-  for (const c of cs) {
-    const [cx, cy] = TILES[c]; const x = cx * (T + G), y = cy * (T + G); const v = metric(c);
-    map += `<g class="hot" data-county="${esc(c)}" tabindex="0"${tipAttr("شهرستان " + c, [["کاربرگ‌های دربرگیرنده", fa(stat[c].n, 0)], ["کاربرگ ویژهٔ همین شهرستان", fa(stat[c].only, 0)], ["میانهٔ درصد تحقق", pct(stat[c].med)]])}>
-      <rect x="${x}" y="${y}" width="${T}" height="${T}" rx="14" fill="${colorOf(v)}" stroke="${F.county.has(c) ? "var(--text)" : "var(--surface)"}" stroke-width="${F.county.has(c) ? 3 : 1}"/>
-      <text x="${x + T / 2}" y="${y + T / 2 - 4}" text-anchor="middle" style="font-size:14px;font-weight:700;fill:${inkOf(v)}">${esc(c)}</text>
-      <text x="${x + T / 2}" y="${y + T / 2 + 18}" text-anchor="middle" style="font-size:13px;fill:${inkOf(v)}">${mapMetric === "med" ? pct(v) : fa(v, 0)}</text></g>`;
+  // The province from its county boundaries (geoBoundaries 2017). Zarach and Marvast were made later, so they are
+  // markers inside Yazd and Khatam, the counties they were split from.
+  const M = D.map, [W, H] = M.size;
+  const tipC = (c) => tipAttr("شهرستان " + c, [["کاربرگ‌های دربرگیرنده", fa(stat[c].n, 0)], ["کاربرگ ویژهٔ همین شهرستان", fa(stat[c].only, 0)], ["میانهٔ درصد تحقق", pct(stat[c].med)]]);
+  const valTxt = (v) => mapMetric === "med" ? pct(v) : fa(v, 0);
+  let map = `<svg class="chart" viewBox="-6 -6 ${W + 12} ${H + 12}" style="max-width:560px;margin:0 auto" role="img" aria-label="نقشهٔ شهرستان‌های استان یزد">`;
+  for (const [c, sh] of Object.entries(M.shapes)) {
+    const v = metric(c), sel = F.county.has(c);
+    map += `<path class="hot" data-county="${esc(c)}" tabindex="0" d="${sh.d}" fill="${colorOf(v)}" stroke="${sel ? "var(--text)" : "var(--surface)"}" stroke-width="${sel ? 3 : 1.5}" stroke-linejoin="round"${tipC(c)}/>`;
+  }
+  for (const [c, sh] of Object.entries(M.shapes)) {
+    const v = metric(c), [lx, ly] = sh.label;
+    map += `<g pointer-events="none"><text x="${lx}" y="${ly - 3}" text-anchor="middle" style="font-size:15px;font-weight:800;fill:${inkOf(v)}">${esc(c)}</text><text x="${lx}" y="${ly + 16}" text-anchor="middle" style="font-size:13.5px;font-weight:600;fill:${inkOf(v)}">${valTxt(v)}</text></g>`;
+  }
+  for (const [c, m] of Object.entries(M.inside || {})) {
+    const v = metric(c), [x, y] = m.at, sel = F.county.has(c);
+    map += `<g class="hot" data-county="${esc(c)}" tabindex="0"${tipC(c)}><circle cx="${x}" cy="${y}" r="25" fill="${colorOf(v)}" stroke="${sel ? "var(--text)" : "var(--surface)"}" stroke-width="${sel ? 3 : 2.5}"/><text x="${x}" y="${y - 2}" text-anchor="middle" style="font-size:11.5px;font-weight:800;fill:${inkOf(v)}">${esc(c)}</text><text x="${x}" y="${y + 12}" text-anchor="middle" style="font-size:11px;fill:${inkOf(v)}">${valTxt(v)}</text></g>`;
   }
   map += `</svg>`;
   const areas = [...counts(L, (s) => s.area)].sort((a, b) => b[1] - a[1]).map(([a]) => a);
@@ -1026,8 +1193,8 @@ function vCounties() {
   const local = L.filter((s) => s.counties.length && s.counties.length <= 3).sort(by((s) => s.counties.length));
   return `<div class="page-head"><h2>شهرستان‌ها</h2><p>پیوست ۱۳-۲ گزارش برای هر کاربرگ شهرستان‌های دربرگیرنده را آورده است. بیشتر طرح‌ها استانی‌اند و همهٔ شهرستان‌ها را در بر می‌گیرند؛ «ویژهٔ همین شهرستان» طرح‌هایی است که فقط یک شهرستان را نام برده‌اند. روی شهرستان بزنید تا فیلتر شود.</p></div>
   <div class="grid cols-2">
-    <div class="panel"><div class="panel-head"><h3>نقشهٔ کاشی استان</h3><div class="seg" role="group" aria-label="سنجه">${[["count", "شمار کاربرگ"], ["only", "ویژهٔ شهرستان"], ["med", "میانهٔ تحقق"]].map(([k, l]) => `<button type="button" data-metric="${k}" aria-pressed="${mapMetric === k}">${l}</button>`).join("")}</div></div>
-      <p class="hint">جای کاشی‌ها تقریبی است (شمال بالا، شرق راست)؛ رنگ پررنگ‌تر یعنی مقدار بیشتر.</p>${map}
+    <div class="panel"><div class="panel-head"><h3>نقشهٔ شهرستان‌های استان</h3><div class="seg" role="group" aria-label="سنجه">${[["count", "شمار کاربرگ"], ["only", "ویژهٔ شهرستان"], ["med", "میانهٔ تحقق"]].map(([k, l]) => `<button type="button" data-metric="${k}" aria-pressed="${mapMetric === k}">${l}</button>`).join("")}</div></div>
+      <p class="hint">رنگ پررنگ‌تر یعنی مقدار بیشتر. روی شهرستان بزنید تا داشبورد به آن محدود شود. زارچ و مروست بعد از ۱۳۹۶ جدا شده‌اند و در مرزهای در دسترس نیستند، پس با دایره درون یزد و خاتم نشان داده شده‌اند (جای تقریبی).</p>${map}<p class="note" style="margin-top:6px">${esc(D.map.attribution)}</p>
       <div class="legend"><span>کم</span>${seq.map((c) => `<i class="sw" style="background:${c}"></i>`).join("")}<span>زیاد</span></div></div>
     <div class="panel"><h3>طرح‌های محلی (یک تا سه شهرستان)</h3><p class="hint">کاربرگ‌هایی که فقط چند شهرستان را در بر می‌گیرند.</p>
       <div class="bars" style="max-height:640px;overflow-y:auto">${local.map((s) => `<div class="bar-row click" data-ws="${esc(s.id)}" tabindex="0" role="button" style="grid-template-columns:minmax(0,1fr) auto"><div class="bl"><span style="white-space:normal">${esc(s.title)}</span><em>${esc(s.counties.join("، "))}</em></div><div>${pill(s.status)}</div></div>`).join("") || '<div class="empty">موردی نیست.</div>'}</div></div>
@@ -1056,7 +1223,7 @@ function vRisks() {
     <div class="panel"><h3>موضوع‌ها: در ریسک‌ها و در موانع</h3><p class="hint">شمار کاربرگ‌هایی که موضوع را در ریسک‌ها (نارنجی) یا موانع (قرمز) آورده‌اند. روی موضوع بزنید تا جمله‌ها پایین صفحه بیایند.</p>${bars(tr, { onClick: "theme" })}<div class="legend"><span><i class="sw" style="background:var(--st-serious)"></i>در ریسک‌ها</span><span><i class="sw" style="background:var(--st-critical)"></i>در موانع</span></div></div>
     <div class="panel span-2"><h3>موضوع‌ها در هر حوزه (درصد کاربرگ‌ها)</h3><p class="hint">چند درصد کاربرگ‌های هر حوزه به هر یک از هشت موضوع پرتکرار اشاره کرده‌اند.</p>${heat}</div>
   </div>
-  <div class="panel" style="margin-top:14px"><div class="panel-head"><h3 id="stmts">جمله‌ها (${fa(shown.length, 0)})</h3></div>
+  <div class="panel" style="margin-top:14px"><div class="panel-head"><h3 id="stmts">جمله‌ها (${fa(shown.length, 0)})</h3><button type="button" class="icon-btn xl-btn" data-xlsx="risks">دریافت اکسل همهٔ ریسک‌ها و موانع</button></div>
     <div class="theme-chips"><button type="button" data-theme-k="" aria-pressed="${!riskTheme}">همهٔ موضوع‌ها</button>${th.map((t) => `<button type="button" data-theme-k="${t.k}" aria-pressed="${riskTheme === t.k}">${esc(t.label)}</button>`).join("")}</div>
     <div class="statements">${shown.slice(0, LIMIT).map((m) => `<div class="stmt"><span class="kind ${m.kind}">${m.kind === "risk" ? "ریسک" : "مانع"}</span><div><p>${esc(m.x)}</p><a data-ws="${esc(m.s.id)}" tabindex="0" role="button">${esc(m.s.title)} · ${esc(m.s.agency)}</a></div></div>`).join("")}</div>
     ${shown.length > LIMIT ? `<p class="note">${fa(LIMIT, 0)} جمله از ${fa(shown.length, 0)} نشان داده شد. <button type="button" class="link-btn" data-more="1">نمایش ${fa(Math.min(60, shown.length - LIMIT), 0)} جملهٔ دیگر</button></p>` : ""}</div>`;
@@ -1084,12 +1251,88 @@ function vAnalysis() {
   </div>`;
 }
 
-const VIEWS = { overview: vOverview, targets: vTargets, explorer: vExplorer, agencies: vAgencies, counties: vCounties, risks: vRisks, analysis: vAnalysis };
+function gapText(s) {
+  const g = s.gap; if (!g) return "";
+  const u = s.unit ? " " + s.unit : "";
+  const yr = (y) => faDigits(String(y));
+  if (g.type === "flow") {
+    const base = `تا ${yr(g.latest[0])} روی هم ${fa(g.done)}${u} از ${fa(g.total)}${u} هدف کل برنامه (${pct(g.progress)}) انجام شده است.`;
+    if (g.status === "reached") return base + " هدف کل برنامه پیش از موعد محقق شده است.";
+    return base + ` میانگین سالانهٔ تا امروز ${fa(g.pace)}${u} است و برای رسیدن به هدف تا ${yr(g.goalYear)} سالی ${fa(g.need)}${u} لازم است${g.ratio != null ? `؛ یعنی سرعت فعلی ${pct(g.ratio * 100)} سرعت لازم است` : ""}.`;
+  }
+  const base = `از ${fa(g.base[1])}${u} در ${yr(g.base[0])} به ${fa(g.latest[1])}${u} در ${yr(g.latest[0])} رسیده و هدف ${yr(g.goalYear)}، ${fa(g.goal)}${u} است؛ ${pct(g.progress)} از راه پیموده شده.`;
+  if (g.status === "reached") return base + " هدف هم‌اکنون محقق شده است.";
+  if (g.pace == null) return base + " برای سنجش سرعت، دست‌کم دو عدد عملکرد لازم است.";
+  const dir = g.pace === 0 ? "بی‌تغییر مانده" : `سالی ${fa(Math.abs(g.pace))}${u} ${g.pace > 0 ? "افزایش" : "کاهش"} داشته`;
+  return base + ` تا امروز ${dir} و از این پس سالی ${fa(Math.abs(g.need ?? 0))}${u} تغییر لازم است. با همین سرعت، عدد ${yr(g.goalYear)} حدود ${fa(g.projected)}${u} می‌شود${g.eta && g.eta <= 1430 ? ` و هدف در حدود سال ${yr(Math.ceil(g.eta))} محقق می‌شود` : g.status === "risk" ? " و هدف با این روند محقق نمی‌شود" : ""}.`;
+}
+function vGap() {
+  const L0 = applyFilters(SHEETS).filter((s) => s.gap);
+  if (!L0.length) return emptyAll();
+  const L = gapFilter ? L0.filter((s) => s.gap.status === gapFilter) : L0;
+  const parts = (list) => GAP.map((g) => ({ v: list.filter((x) => x.gap.status === g.k).length, color: g.color, label: g.label }));
+  const T = L0.filter((s) => s.set === "t"), S = L0.filter((s) => s.set === "s");
+  const areas = [...counts(L0, (s) => s.area)].sort((a, b) => b[1] - a[1]).map(([a, n]) => ({ label: a, key: a, value: n, display: fa(n, 0), stack: parts(L0.filter((s) => s.area === a)) }));
+  const order = { risk: 0, push: 1, unknown: 2, track: 3, reached: 4 };
+  const risky = L0.filter((s) => s.gap.status === "risk").sort((a, b) => (b.set === "t") - (a.set === "t") || (a.gap.progress - b.gap.progress) || (b.risks.length + b.obstacles.length) - (a.risks.length + a.obstacles.length));
+  const rows = L.slice().sort((a, b) => order[a.gap.status] - order[b.gap.status] || (a.gap.ratio ?? 9) - (b.gap.ratio ?? 9));
+  const elapsed = 40;   // 1402 → 1404 of the 1402 → 1407 programme
+  const bar = (s) => { const g = s.gap; const w = Math.max(0, Math.min(150, g.progress)) / 1.5; return `<div class="bar-row click" data-ws="${esc(s.id)}" tabindex="0" role="button"${tipAttr(s.title, [["پیموده‌شده", pct(g.progress)], ["وضعیت", GS[g.status].label], ["سرعت فعلی به لازم", g.ratio == null ? "–" : pct(g.ratio * 100)]])}><div class="bl"><span>${esc(s.title)}</span><em>${esc(s.agency)}</em></div><div class="track"><div class="fill" style="width:${w}%;background:${GS[g.status].color}"></div><div class="ref" style="right:${elapsed / 1.5}%"></div><div class="ref" style="right:${100 / 1.5}%;opacity:.25"></div></div><div class="bv">${pct(g.progress)}</div></div>`; };
+  return `<div class="page-head"><h2>فاصله تا هدف ۱۴۰۷</h2><p>برای هر کاربرگی که هدف عددی ۱۴۰۷ و عملکرد دارد، سرعت پیشرفت تا ۱۴۰۴ با سرعتی سنجیده می‌شود که از این پس برای رسیدن به هدف لازم است. هدف «سطحی» (مثل «از ۵۸۹ به ۸۰۰ شرکت» یا «جذب سالانه…») با آخرین عدد سنجیده می‌شود و هدف «انباشتی» (مثل «برقراری ۲۶۰ هزار نقطه» یا هدف یکسان هر سال) با جمع کار انجام‌شده در برابر جمع هدف‌های سالانه. عددها همان عددهای چاپ‌شدهٔ کاربرگ‌اند و این سنجه برآوردی ساده و خطی است.</p></div>
+  <div class="grid kpis">${kpi("دارای هدف و عملکرد", fa(L0.length, 0), `${fa(T.length, 0)} هدف کمی و ${fa(S.length, 0)} کاربرگ بخشی`)}${GAP.slice(0, 4).map((g) => kpi(`${g.icon} ${g.label}`, fa(L0.filter((s) => s.gap.status === g.k).length, 0), `${fa(T.filter((s) => s.gap.status === g.k).length, 0)} مورد از ۲۹ هدف کمی`)).join("")}</div>
+  <div class="grid cols-2">
+    <div class="panel"><h3>وضعیت مسیر در دو مجموعه</h3><p class="hint">سهم هر وضعیت در هدف‌های کمی و کاربرگ‌های بخشی.</p>${bars([{ label: "هدف‌های کمی", value: 1, max: 1, stack: parts(T), display: fa(T.length, 0) }, { label: "کاربرگ‌های بخشی و فرابخشی", value: 1, max: 1, stack: parts(S), display: fa(S.length, 0) }], { max: 1 })}
+      <div class="legend">${GAP.map((g) => `<span><i class="sw" style="background:${g.color}"></i>${g.icon} ${g.long}</span>`).join("")}</div></div>
+    <div class="panel"><h3>وضعیت مسیر به تفکیک حوزه</h3><p class="hint">روی حوزه بزنید تا همهٔ داشبورد به آن محدود شود.</p>${bars(areas, { onClick: "area" })}</div>
+    <div class="panel span-2"><h3>در خطرترین‌ها (${fa(risky.length, 0)})</h3><p class="hint">کاربرگ‌هایی که با سرعت فعلی به هدف ۱۴۰۷ نمی‌رسند؛ هدف‌های کمی اول و کم‌پیشرفت‌ترها بالاتر. نوار، درصد راه پیموده‌شده است؛ خط‌چین پررنگ ۴۰٪ (زمانی که از برنامه گذشته) و خط کم‌رنگ ۱۰۰٪.</p>
+      <div class="bars" style="max-height:620px;overflow-y:auto">${risky.slice(0, 40).map(bar).join("") || '<div class="empty">موردی نیست.</div>'}</div></div>
+  </div>
+  <div class="panel" style="margin-top:14px"><div class="panel-head"><h3>جدول فاصله تا هدف</h3><div class="theme-chips" style="margin:0"><button type="button" data-gapf="" aria-pressed="${!gapFilter}">همه</button>${GAP.map((g) => `<button type="button" data-gapf="${g.k}" aria-pressed="${gapFilter === g.k}">${g.label}</button>`).join("")}<button type="button" class="xl-btn" data-xlsx="gap">دریافت اکسل</button></div></div>
+    <div class="tbl-wrap" style="margin-top:10px"><table><thead><tr><th>صفحه</th><th>عنوان</th><th>نوع هدف</th><th>آخرین عملکرد</th><th>هدف</th><th>پیموده‌شده</th><th>سرعت فعلی در سال</th><th>سرعت لازم در سال</th><th>فعلی به لازم</th><th>وضعیت</th></tr></thead>
+    <tbody>${rows.map((s) => { const g = s.gap; return `<tr data-ws="${esc(s.id)}" tabindex="0"><td class="n">${fa(s.page, 0)}</td><td><div class="t">${esc(s.title)}</div><small>${esc(s.agency)}${s.unit ? " · " + esc(s.unit) : ""}</small></td><td>${g.type === "flow" ? "انباشتی" : "سطحی"}</td><td class="n">${fa(g.latest[1])}<small> (${faDigits(String(g.latest[0]))})</small></td><td class="n">${g.type === "flow" ? fa(g.total) : fa(g.goal)}<small> (${faDigits(String(g.goalYear))})</small></td><td class="n">${pct(g.progress)}</td><td class="n">${g.pace == null ? "–" : fa(g.pace)}</td><td class="n">${g.need == null ? "–" : fa(g.need)}</td><td class="n">${g.ratio == null ? "–" : pct(g.ratio * 100)}</td><td>${gpill(g.status)}</td></tr>`; }).join("")}</tbody></table></div></div>`;
+}
+
+let agencyIdx = 0;
+const AGENCIES = () => [...new Set(SHEETS.map((s) => s.agency))].sort((a, b) => a.localeCompare(b, "fa"));
+function agencyStats() {
+  return AGENCIES().map((a, i) => { const g = SHEETS.filter((s) => s.agency === a); return { a, i, g, med: median(g.filter((s) => s.ach != null).map((s) => s.achC)) }; });
+}
+function vAgencyCard() {
+  const stats = agencyStats(), me = stats[agencyIdx] || stats[0];
+  const L = me.g, name = me.a;
+  const ranked = stats.filter((x) => x.med != null).sort((a, b) => b.med - a.med), rank = ranked.findIndex((x) => x.a === name) + 1;
+  const withGap = L.filter((s) => s.gap), gparts = GAP.map((g) => ({ v: withGap.filter((s) => s.gap.status === g.k).length, color: g.color, label: g.label }));
+  const themeRows = D.themes.map((t) => { const n = L.filter((s) => s.themes.includes(t.k)).length; return { label: t.label, key: t.k, value: n, display: fa(n, 0), color: "var(--st-serious)" }; }).filter((r) => r.value).sort((a, b) => b.value - a.value);
+  const byWs = (k, title) => { const w = L.filter((s) => s[k].length); return w.length ? `<div class="panel span-2 card-list"><h3>${title} (${fa(sum(w.map((s) => s[k].length)), 0)})</h3>${w.map((s) => `<div class="cl-ws"><a data-ws="${esc(s.id)}" tabindex="0" role="button">صفحهٔ ${fa(s.page, 0)} · ${esc(s.title)}</a><ul>${s[k].map((x) => `<li>${esc(x)}</li>`).join("")}</ul></div>`).join("")}</div>` : ""; };
+  const done = L.filter((s) => s.status === "done").length, risk = withGap.filter((s) => s.gap.status === "risk").length;
+  return `<div class="page-head card-head"><div><h2>کارنامهٔ ${esc(name)}</h2><p>همهٔ کاربرگ‌های این دستگاه در گزارش یزد پایدار ۱۴۰۴، بدون فیلترهای بالای صفحه. برای جلسه‌های پیگیری می‌توانید آن را چاپ کنید یا به‌صورت فایل اکسل بگیرید.</p></div>
+    <div class="card-actions"><button type="button" class="icon-btn" data-print="1">چاپ یا ذخیرهٔ PDF</button><button type="button" class="icon-btn xl-btn" data-xlsx="agency">دریافت اکسل</button><button type="button" class="icon-btn" data-copylink="1">کپی پیوند</button><a class="icon-btn" href="#agencies">همهٔ دستگاه‌ها</a></div></div>
+  <div class="grid kpis">
+    ${kpi("کاربرگ", fa(L.length, 0), `${fa(L.filter((s) => s.set === "t").length, 0)} هدف کمی و ${fa(L.filter((s) => s.set === "s").length, 0)} کاربرگ بخشی`)}
+    ${kpi("میانهٔ درصد تحقق", pct(me.med), rank ? `رتبهٔ ${fa(rank, 0)} از ${fa(ranked.length, 0)} دستگاه` : "بدون درصد تحقق")}
+    ${kpi("محقق‌شده", fa(done, 0), `از ${fa(L.filter((s) => s.ach != null).length, 0)} کاربرگ دارای درصد تحقق`)}
+    ${kpi("در خطر تا ۱۴۰۷", fa(risk, 0), `از ${fa(withGap.length, 0)} کاربرگ دارای هدف ۱۴۰۷`)}
+    ${kpi("اقدام انجام‌شده", fa(sum(L.map((s) => s.done.length)), 0), `${fa(sum(L.map((s) => s.remaining.length)), 0)} اقدام باقی‌مانده`)}
+    ${kpi("ریسک و مانع", fa(sum(L.map((s) => s.risks.length + s.obstacles.length)), 0), `${fa(sum(L.map((s) => s.risks.length)), 0)} ریسک و ${fa(sum(L.map((s) => s.obstacles.length)), 0)} مانع`)}
+  </div>
+  <div class="grid cols-2">
+    <div class="panel"><h3>وضعیت تحقق در برابر همهٔ دستگاه‌ها</h3><p class="hint">سهم هر وضعیت در کاربرگ‌های این دستگاه و در کل برنامه.</p>${bars([{ label: "این دستگاه", value: 1, max: 1, stack: statusParts(L), display: fa(L.length, 0) }, { label: "همهٔ دستگاه‌ها", value: 1, max: 1, stack: statusParts(SHEETS), display: fa(SHEETS.length, 0) }], { max: 1 })}${legendStatus()}</div>
+    <div class="panel"><h3>مسیر تا هدف ۱۴۰۷</h3><p class="hint">برای کاربرگ‌هایی که هدف عددی ۱۴۰۷ و عملکرد دارند.</p>${withGap.length ? bars([{ label: "این دستگاه", value: 1, max: 1, stack: gparts, display: fa(withGap.length, 0) }], { max: 1 }) + `<div class="legend">${GAP.map((g) => `<span><i class="sw" style="background:${g.color}"></i>${g.icon} ${g.label}</span>`).join("")}</div>` : '<div class="empty">کاربرگی با هدف عددی ۱۴۰۷ ندارد.</div>'}</div>
+    <div class="panel span-2"><h3>کاربرگ‌ها</h3><div class="tbl-wrap" style="margin-top:8px"><table><thead><tr><th>صفحه</th><th>عنوان</th><th>حوزه</th><th>تحقق</th><th>وضعیت</th><th>تا ۱۴۰۷</th><th>انجام‌شده</th><th>باقی‌مانده</th><th>ریسک و مانع</th></tr></thead><tbody>${L.slice().sort(by((s) => s.page)).map((s) => `<tr data-ws="${esc(s.id)}" tabindex="0"><td class="n">${fa(s.page, 0)}</td><td><div class="t">${esc(s.title)}</div></td><td>${esc(s.area)}</td><td class="n">${pct(s.ach)}</td><td>${pill(s.status)}</td><td>${s.gap ? gpill(s.gap.status) : "–"}</td><td class="n">${fa(s.done.length, 0)}</td><td class="n">${fa(s.remaining.length, 0)}</td><td class="n">${fa(s.risks.length + s.obstacles.length, 0)}</td></tr>`).join("")}</tbody></table></div></div>
+    ${themeRows.length ? `<div class="panel span-2"><h3>موضوع ریسک‌ها و موانع</h3><p class="hint">شمار کاربرگ‌های این دستگاه که به هر موضوع اشاره کرده‌اند.</p>${bars(themeRows)}</div>` : ""}
+    ${byWs("remaining", "اقدامات باقی‌مانده")}
+    ${byWs("obstacles", "موانع")}
+    ${byWs("risks", "ریسک‌ها")}
+  </div>`;
+}
+
+const VIEWS = { overview: vOverview, targets: vTargets, gap: vGap, agency: vAgencyCard, explorer: vExplorer, agencies: vAgencies, counties: vCounties, risks: vRisks, analysis: vAnalysis };
 function renderView() {
   document.getElementById("page-title").textContent = VIEW_NAMES[view];
   document.title = "رادار یزد پایدار";
   document.getElementById("view").innerHTML = VIEWS[view]();
-  document.querySelectorAll("#nav a").forEach((a) => { if (a.dataset.view === view) a.setAttribute("aria-current", "page"); else a.removeAttribute("aria-current"); });
+  const navKey = view === "agency" ? "agencies" : view;
+  document.querySelectorAll("#nav a").forEach((a) => { if (a.dataset.view === navKey) a.setAttribute("aria-current", "page"); else a.removeAttribute("aria-current"); });
 }
 
 document.getElementById("view").addEventListener("click", (e) => {
@@ -1100,6 +1343,18 @@ document.getElementById("view").addEventListener("click", (e) => {
   const so = t.closest("[data-sort]"); if (so) { const k = so.dataset.sort; sortState = { key: k, dir: sortState.key === k ? -sortState.dir : (COLS.find((c) => c.key === k).n ? -1 : 1) }; store.set("yp-sort", sortState); renderView(); return; }
   const cty = t.closest("[data-county]"); if (cty) { const c = cty.dataset.county; F.county.has(c) ? F.county.delete(c) : (F.county.clear(), F.county.add(c)); changed(); return; }
   const me = t.closest("[data-metric]"); if (me) { mapMetric = me.dataset.metric; renderView(); return; }
+  const gf = t.closest("[data-gapf]"); if (gf) { gapFilter = gf.dataset.gapf || null; renderView(); return; }
+  const xl = t.closest("[data-xlsx]");
+  if (xl) {
+    const k = xl.dataset.xlsx, L = applyFilters(SHEETS);
+    if (k === "gap") XLSX.gap(gapFilter ? L.filter((s) => s.gap?.status === gapFilter) : L);
+    else if (k === "risks") XLSX.statements(L);
+    else if (k === "agency") { const st = agencyStats()[agencyIdx]; XLSX.sheets(st.g, "کارنامه " + st.a, `yazd-paydar-agency-${agencyIdx + 1}.xlsx`); }
+    else { const col = COLS.find((c) => c.key === sortState.key) || COLS[0]; XLSX.sheets(L.slice().sort((a, b) => { const x = col.get(a), y = col.get(b); return (x < y ? -1 : x > y ? 1 : 0) * sortState.dir; }), "کاربرگ‌ها"); }
+    return;
+  }
+  if (t.closest("[data-print]")) { window.print(); return; }
+  if (t.closest("[data-copylink]")) { copyLink(); return; }
   if (t.closest("[data-more]")) { const y = scrollY; stmtLimit += 60; renderView(); scrollTo({ top: y }); return; }
   const thk = t.closest("[data-theme-k]"); if (thk) { riskTheme = thk.dataset.themeK || null; stmtLimit = 60; renderView(); document.getElementById("stmts")?.scrollIntoView({ behavior: "smooth", block: "start" }); return; }
   if (t.closest("[data-clear-all]")) { F.set = "all"; F.q = ""; PICKERS.forEach((p) => F[p.key].clear()); changed(); }
@@ -1134,6 +1389,7 @@ function openSheet(id, fromHash) {
     <div class="chips-row">${pill(s.status)}<span class="tag">${esc(s.area)}</span><span class="tag">${esc(s.agency)}</span>${s.unit ? `<span class="tag">واحد: ${esc(s.unit)}</span>` : ""}${s.quant ? '<span class="tag">کمی</span>' : ""}${s.qual ? '<span class="tag">کیفی</span>' : ""}${s.project ? '<span class="tag">طرح</span>' : ""}${s.activity ? '<span class="tag">فعالیت</span>' : ""}<span class="tag">${esc(FUNDS.find((f) => f.k === s.fund)?.label || "")}</span></div>
     <div class="grid kpis" style="grid-template-columns:repeat(auto-fit,minmax(140px,1fr))">${kpi("درصد تحقق هدف ۱۴۰۴", pct(s.ach1404))}${kpi("درصد تحقق هدف برنامه", pct(s.achProg))}${kpi("اقدام انجام‌شده", fa(s.done.length, 0), `${fa(s.remaining.length, 0)} باقی‌مانده`)}${kpi("ریسک و مانع", fa(s.risks.length + s.obstacles.length, 0))}</div>
     ${flagText(s).map((t) => `<p class="flag">⚠ ${t}</p>`).join("")}
+    ${s.gap ? `<div class="panel gap-box"><div class="panel-head"><h3>فاصله تا هدف ${faDigits(String(s.gap.goalYear))}</h3>${gpill(s.gap.status)}</div><p class="gap-text">${esc(gapText(s))}</p></div>` : ""}
     ${inds.map((ind) => { const ser = seriesOf(s, ind); return `<div class="panel" style="margin-top:10px"><h3>${ind ? esc(ind) : "روند عملکرد و هدف"}</h3><p class="hint">سال‌های برنامه، ۱۴۰۲ (پایه) تا ۱۴۰۷؛ ستون رنگی سال ۱۴۰۴ است.</p>${lineChart(ser, { height: 210 })}<div class="legend">${ser.map((x) => `<span><i class="sw line" style="background:${x.color}"></i>${esc(x.label)}</span>`).join("")}</div>${numTable(ind)}</div>`; }).join("")}
     ${sec("اقدامات انجام‌شده", s.doneAll)}${sec("اقدامات باقی‌مانده", s.remainingAll)}${sec("ریسک‌ها", s.risksAll)}${sec("موانع", s.obstaclesAll)}${sec("علل موفقیت", s.successAll)}${sec("ملاحظات", s.notesAll)}
     ${(s.other || []).map((o) => sec(o.label, o.items)).join("")}
@@ -1165,6 +1421,8 @@ document.addEventListener("click", (e) => { if (side.classList.contains("open") 
 function go(v, anchor) { view = VIEWS[v] ? v : "overview"; try { history.replaceState(null, "", "#" + view); } catch { /* sandboxed */ } renderView(); if (anchor) setTimeout(() => document.getElementById(anchor)?.scrollIntoView({ behavior: "smooth" }), 30); else window.scrollTo({ top: 0 }); }
 function route() {
   const h = location.hash.slice(1);
+  const ma = /^ag-(\d+)$/.exec(h);
+  if (ma) { agencyIdx = +ma[1]; view = "agency"; if (!drawer.hidden) { drawer.hidden = true; scrim.hidden = true; document.body.style.overflow = ""; } renderView(); window.scrollTo({ top: 0 }); return; }
   const m = /^ws-(\d+)$/.exec(h);
   if (m) { if (!VIEWS[view]) view = "overview"; renderView(); openSheet("ws-" + m[1], true); return; }
   if (!drawer.hidden) { drawer.hidden = true; scrim.hidden = true; document.body.style.overflow = ""; }
@@ -1174,6 +1432,7 @@ addEventListener("hashchange", route);
 const THEMES = ["system", "light", "dark"], THEME_L = { system: "پوستهٔ سیستم", light: "روشن", dark: "تیره" };
 function applyTheme(t) { if (t === "system") document.documentElement.removeAttribute("data-theme"); else document.documentElement.setAttribute("data-theme", t); document.getElementById("theme-lbl").textContent = THEME_L[t]; }
 let theme = store.get("yp-theme", "system"); applyTheme(theme);
+document.getElementById("link-btn").addEventListener("click", copyLink);
 document.getElementById("theme-btn").addEventListener("click", () => { theme = THEMES[(THEMES.indexOf(theme) + 1) % 3]; store.set("yp-theme", theme); applyTheme(theme); });
 
 /* ================= boot ================= */
@@ -1190,8 +1449,9 @@ fetch("data.json").then((r) => { if (!r.ok) throw new Error(r.status); return r.
   };
   SHEETS = d.sheets.map(strip).map((s) => ({ ...s, achC: s.ach == null ? null : Math.min(200, s.ach) }));
   buildSearch();
+  const fromURL = readURL();
   const saved = store.get("yp-filters", null);
-  if (saved) { F.set = saved.set || "all"; ["area", "agency", "county", "status", "fund"].forEach((k) => (saved[k] || []).forEach((v) => F[k].add(v))); }
+  if (saved && !fromURL) { F.set = saved.set || "all"; ["area", "agency", "county", "status", "fund"].forEach((k) => (saved[k] || []).forEach((v) => F[k].add(v))); }
   document.getElementById("nav-foot").innerHTML = `منبع: ${esc(d.meta.source)}<br>${esc(d.meta.publisher)}، ${esc(d.meta.date)}<br>${fa(d.meta.pages, 0)} صفحه · ${fa(SHEETS.length, 0)} کاربرگ`;
   const ver = `نسخهٔ ${faDigits(APP_VERSION.n)} · ${APP_VERSION.date}`;
   document.getElementById("site-foot").innerHTML = `<span>رادار یزد پایدار</span><span class="ver">${ver}</span><span>منبع: ${esc(d.meta.source)}، ${esc(d.meta.date)}</span>`;

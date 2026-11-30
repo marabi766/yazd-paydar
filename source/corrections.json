@@ -1,0 +1,93 @@
+[
+ {
+  "page": 43,
+  "path": "ach_by_indicator.یزد.program",
+  "data": "+103",
+  "printed": "+102",
+  "note": "Yazd program achievement cell prints +102 (also matches «۱۰۲ درصد افزایش» in ملاحظات)"
+ },
+ {
+  "page": 96,
+  "path": "rows[1].y1406",
+  "data": "-",
+  "printed": null,
+  "note": "target 1406 cell is hatched (like 1405/1407 and the perf row, which are null); hatched = null"
+ },
+ {
+  "page": 98,
+  "path": "rows[1].y1406",
+  "data": "-",
+  "printed": null,
+  "note": "target 1406 cell is hatched (like 1405/1407 and the perf row, which are null); hatched = null"
+ },
+ {
+  "page": 128,
+  "path": "fund_public",
+  "data": true,
+  "printed": false,
+  "note": "بودجه عمومی box is empty on the printed page; only غیر دولتی و تسهیلات is ticked"
+ },
+ {
+  "page": 222,
+  "path": "rows[0].y1405",
+  "data": null,
+  "printed": "-",
+  "note": "hatched cell with a printed «-» (same convention as the other worksheets in this chapter)"
+ },
+ {
+  "page": 222,
+  "path": "rows[0].y1406",
+  "data": null,
+  "printed": "-",
+  "note": "hatched cell with a printed «-» (same convention as the other worksheets in this chapter)"
+ },
+ {
+  "page": 222,
+  "path": "rows[0].y1407",
+  "data": null,
+  "printed": "-",
+  "note": "hatched cell with a printed «-» (same convention as the other worksheets in this chapter)"
+ },
+ {
+  "page": 222,
+  "path": "rows[1].y1405",
+  "data": null,
+  "printed": "-",
+  "note": "hatched cell with a printed «-» (same convention as the other worksheets in this chapter)"
+ },
+ {
+  "page": 222,
+  "path": "rows[1].y1406",
+  "data": null,
+  "printed": "-",
+  "note": "hatched cell with a printed «-» (same convention as the other worksheets in this chapter)"
+ },
+ {
+  "page": 222,
+  "path": "rows[1].y1407",
+  "data": null,
+  "printed": "-",
+  "note": "hatched cell with a printed «-» (same convention as the other worksheets in this chapter)"
+ },
+ {
+  "page": 222,
+  "path": "ach.1405",
+  "data": null,
+  "printed": "-",
+  "note": "achievement cell missing from ach; printed «-»"
+ },
+ {
+  "page": 222,
+  "path": "ach.1406",
+  "data": null,
+  "printed": "-",
+  "note": "achievement cell missing from ach; printed «-»"
+ },
+ {
+  "page": 222,
+  "path": "ach.1407",
+  "data": null,
+  "printed": "-",
+  "note": "achievement cell missing from ach; printed «-»"
+ }
+]

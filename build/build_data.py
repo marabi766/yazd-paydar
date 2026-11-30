@@ -7,7 +7,7 @@ Input (source/, read from the page images of the 284-page PDF report «گزار�
   index.json         section 5 (13 sectors), section 8 (131 rows with scope and chapter), annexes 13-1 and 13-2
   narrative.json     summary, method, section 7 (analysis of the 29 targets), sections 10–12
 
-Run: python3 -I build/build_data.py   (writes web/data.json)
+Run: python3 -I YazdPaydar/build/build_data.py   (writes YazdPaydar/web/data.json)
 Every number shown by the dashboard is the printed one; this script only parses, classifies and links.
 """
 from __future__ import annotations
@@ -121,6 +121,98 @@ def first_ach(w: dict, year: str) -> tuple[float | None, str | None]:
     return None, (str(v) if v not in (None, "") else None)
 
 
+def gap_to_1407(title: str, rows: list[dict]) -> dict | None:
+    """Where a worksheet stands against its 1407 target, from the printed figures of its first indicator.
+
+    Two kinds of target: a level («از ۵۸۹ به ۸۰۰ شرکت», a yearly rate such as «جذب سالانه …») is judged by the latest
+    value against the 1407 target; an amount added up year by year («برقراری ۲۶۰ هزار نقطه», the same target every
+    year) by the sum done so far against the sum of all yearly targets. Only years up to 1404, the report's year, count
+    as done. The pace so far is compared with the pace still needed; ratio ≥ 1 is on track.
+    """
+    ind = rows[0]["indicator"] if rows else None
+    rs = [r for r in rows if r["indicator"] == ind]
+    perf = next((r for r in rs if r["kind"] == "perf"), None)
+    tgt = next((r for r in rs if r["kind"] == "target"), None)
+    if not perf or not tgt:
+        return None
+    t = {y: tgt["num"].get(y) for y in YEARS}
+    # The goal is the 1407 target, or the last year with a non-zero target where 1407 is blank or zero.
+    goal_year = next((y for y in ("1407", "1406", "1405") if t.get(y)), None) or next((y for y in ("1407", "1406", "1405") if t.get(y) is not None), None)
+    pv = [(int(y), perf["num"][y]) for y in YEARS if y <= "1404" and perf["num"].get(y) is not None]
+    if not goal_year or not pv:
+        return None
+    goal = t[goal_year]
+    yearly = [t[y] for y in ("1403", "1404", "1405", "1406", "1407") if t.get(y) is not None]
+    tcum = num(tgt.get("cum"))
+    sofar = [t[y] for y in ("1403", "1404") if t.get(y) is not None]
+    # An amount added up year by year: the yearly targets sum to a number named in the title («۲۶۰ هزار نقطه»،
+    # «۵ تفاهمنامه»), or every year has the same target. A yearly rate («جذب سالانه …») is a level, not a sum.
+    flow = False
+    if "سالانه" not in title and len(yearly) >= 2:
+        total = sum(yearly)
+        named = []
+        for m in re.finditer(r"(\d+(?:\.\d+)?)\s*(هزار|میلیون|میلیارد)?", title.translate(FA_DIGITS)):
+            named.append(float(m.group(1)) * {"هزار": 1e3, "میلیون": 1e6, "میلیارد": 1e9}.get(m.group(2) or "", 1))
+        if total > 0 and any(abs(total - n) <= 0.05 * n for n in named if n > 0):
+            flow = True
+        elif len(yearly) >= 3 and max(yearly) > 0 and (max(yearly) - min(yearly)) <= 0.1 * max(yearly):
+            flow = True
+        elif "کاهش" not in title and yearly[0] > yearly[-1]:
+            flow = True   # yearly targets that fall without a «کاهش» goal are amounts per year (km built, people trained)
+    out = {"goalYear": int(goal_year), "goal": goal}
+    if flow:
+        done = sum(v for y, v in pv if y >= 1403)
+        total = sum(yearly)
+        if total <= 0:
+            return None
+        years_done = len([1 for y, _ in pv if y >= 1403]) or 1
+        left = max(0, int(goal_year) - 1404)
+        need = (total - done) / left if left else None
+        pace = done / years_done
+        out.update({"type": "flow", "done": done, "total": total, "progress": done / total * 100, "pace": pace, "need": need,
+                    "latest": [pv[-1][0], pv[-1][1]]})
+        if done >= total:
+            st, ratio = "reached", None
+        else:
+            ratio = pace / need if need else None
+            st = "track" if ratio is not None and ratio >= 1 else "push" if ratio is not None and ratio >= 0.5 else "risk"
+        out.update({"ratio": ratio, "status": st, "projected": done + pace * left})
+        return out
+    (by, bv), (ly, lv) = pv[0], pv[-1]
+    # Direction from the wording («کاهش» = down), else from the yearly targets, else from the base value.
+    first_t = next((t[y] for y in ("1403", "1404", "1405", "1406") if t.get(y) is not None), None)
+    if "کاهش" in title:
+        sign = -1
+    elif any(w in title for w in ("افزایش", "حداقل", "جذب", "برقراری", "تامین", "تأمین", "توسعه", "ارتقا")):
+        sign = 1
+    elif first_t is not None and first_t > goal:
+        sign = -1     # the yearly targets fall towards the goal
+    else:
+        sign = 1      # most targets of the programme are increases
+    reached = (lv - goal) * sign >= 0
+    if (goal - bv) * sign > 0:
+        progress = (lv - bv) / (goal - bv) * 100     # share of the way from the base value to the goal
+    else:   # the base was already past the goal (a yearly rate that fell): judge the latest value against the goal
+        progress = (lv / goal * 100) if goal else (100.0 if reached else 0.0)
+    left = max(0, int(goal_year) - ly)
+    pace = (lv - bv) / (ly - by) if ly > by else None
+    need = (goal - lv) / left if left else None
+    out.update({"type": "level", "base": [by, bv], "latest": [ly, lv], "progress": progress, "pace": pace, "need": need})
+    if reached:
+        out.update({"status": "reached", "ratio": None, "projected": lv + (pace or 0) * left, "eta": ly})
+        return out
+    if pace is None:   # one figure only: judge by the share of the way covered against the share of time passed
+        out.update({"status": "unknown", "ratio": None, "projected": None})
+        return out
+    ratio = (pace / need) if need and need * sign > 0 else (0.0 if pace * sign <= 0 else None)
+    eta = None
+    if pace * sign > 0:
+        eta = ly + (goal - lv) / pace
+    out.update({"ratio": ratio, "projected": lv + pace * left, "eta": round(eta, 1) if eta is not None else None,
+                "status": "track" if ratio is not None and ratio >= 1 else "push" if ratio is not None and ratio >= 0.5 else "risk"})
+    return out
+
+
 def status_of(a: float | None) -> str:
     if a is None:
         return "na"
@@ -133,11 +225,38 @@ def status_of(a: float | None) -> str:
     return "low"
 
 
+def apply_corrections(sheets: list[dict], path: Path) -> int:
+    """Apply source/corrections.json: fixes found by checking every worksheet against the PDF page images.
+
+    Each entry names a worksheet by printed page and a field path such as «rows[1].y1406», «ach.1404»,
+    «ach_by_indicator.یزد.program», «fund_public» or «sections.ریسک‌ها[2]», with the value read off the page.
+    """
+    if not path.exists():
+        return 0
+    by_page = {w["page"]: w for w in sheets}
+    n = 0
+    for c in json.loads(path.read_text(encoding="utf-8")):
+        w = by_page[c["page"]]
+        parts = re.findall(r"[^.\[\]]+|\[\d+\]", c["path"])
+        obj = w
+        for k in parts[:-1]:
+            obj = obj[int(k[1:-1])] if k.startswith("[") else obj.setdefault(k, {})
+        last = parts[-1]
+        if last.startswith("["):
+            obj[int(last[1:-1])] = c["printed"]
+        else:
+            obj[last] = c["printed"]
+        n += 1
+    return n
+
+
 def main() -> int:
     parts = {n: json.loads((SRC / f"{n}.json").read_text(encoding="utf-8")) for n in ["t1", "t2", "s1", "s2", "s3", "s4", "s5", "s6", "index"]}
     narr_p = SRC / "narrative.json"
     narrative = json.loads(narr_p.read_text(encoding="utf-8")) if narr_p.exists() else {}
     idx = parts["index"]
+    fixed = apply_corrections(sum((parts[k] for k in ("t1", "t2", "s1", "s2", "s3", "s4", "s5", "s6")), []), SRC / "corrections.json")
+    print(f"{fixed} corrections applied from the full check against the PDF")
     targets = sorted(parts["t1"] + parts["t2"], key=lambda w: w["page"])
     sectoral = sorted(sum((parts[f"s{i}"] for i in range(1, 7)), []), key=lambda w: w["page"])
     assert len(targets) == 29, len(targets)
@@ -241,6 +360,7 @@ def main() -> int:
                 "footnotes": w.get("footnotes") or [],
                 "analysis": {"heading": an["heading"], "text": an["text"]} if an else None,
                 "flags": flags,
+                "gap": gap_to_1407(w["title"], rows),
             })
     missing_c = [s["page"] for s in sheets if not s["counties"]]
     if missing_c:
@@ -253,6 +373,8 @@ def main() -> int:
         "sectors29": [{"sector": c["sector"], "count": c["count"]} for c in idx["categories29"]],
         "agencies_annex": idx["by_agency"],
         "narrative": narrative,
+        # County boundaries of Yazd (geoBoundaries 2017, ODbL 1.0, simplified by the economy radar's spatial layer).
+        "map": json.loads((SRC / "yazd-counties.json").read_text(encoding="utf-8")),
         "sheets": sheets,
     }
     OUT.write_text(json.dumps(data, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
