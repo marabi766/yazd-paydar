@@ -267,6 +267,9 @@ details[open] summary { margin-bottom: 6px; }
 .tip .r { display: flex; gap: 8px; align-items: center; justify-content: space-between; }
 .tip .r span:last-child { font-weight: 700; direction: ltr; }
 
+.site-foot { display: flex; flex-wrap: wrap; gap: 6px 18px; justify-content: center; align-items: center; margin-top: 28px; padding: 14px 4px 4px; border-top: 1px solid var(--border); font-size: 12px; color: var(--muted); text-align: center; }
+.site-foot .ver, .nav-foot .ver { font-weight: 700; color: var(--text); }
+.site-foot .ver { padding: 1px 10px; border-radius: 999px; background: var(--surface-2); }
 .loading { padding: 80px 0; text-align: center; color: var(--muted); }
 .flag { margin: 0 0 10px; padding: 8px 12px; border-radius: 10px; background: color-mix(in srgb, var(--st-warn) 18%, transparent); font-size: 12.5px; line-height: 1.8; }
 .note { font-size: 12px; color: var(--muted); line-height: 1.8; }
@@ -327,6 +330,7 @@ details[open] summary { margin-bottom: 6px; }
       </header>
       <div class="filters" id="filters"></div>
       <section id="view"><div class="loading">در حال بارگذاری داده‌ها…</div></section>
+      <footer class="site-foot" id="site-foot"></footer>
     </div>
   </main>
 </div>
@@ -336,6 +340,8 @@ details[open] summary { margin-bottom: 6px; }
 
 <script>
 "use strict";
+// Release number and date, shown at the foot of every page. Raise it with every change that is published.
+const APP_VERSION = { n: "1.8", date: "۱۴۰۵/۰۹/۰۹" };
 /* ================= helpers ================= */
 const NF = new Intl.NumberFormat("fa-IR", { maximumFractionDigits: 1 });
 const NF0 = new Intl.NumberFormat("fa-IR", { maximumFractionDigits: 0 });
@@ -1187,6 +1193,9 @@ fetch("data.json").then((r) => { if (!r.ok) throw new Error(r.status); return r.
   const saved = store.get("yp-filters", null);
   if (saved) { F.set = saved.set || "all"; ["area", "agency", "county", "status", "fund"].forEach((k) => (saved[k] || []).forEach((v) => F[k].add(v))); }
   document.getElementById("nav-foot").innerHTML = `منبع: ${esc(d.meta.source)}<br>${esc(d.meta.publisher)}، ${esc(d.meta.date)}<br>${fa(d.meta.pages, 0)} صفحه · ${fa(SHEETS.length, 0)} کاربرگ`;
+  const ver = `نسخهٔ ${faDigits(APP_VERSION.n)} · ${APP_VERSION.date}`;
+  document.getElementById("site-foot").innerHTML = `<span>رادار یزد پایدار</span><span class="ver">${ver}</span><span>منبع: ${esc(d.meta.source)}، ${esc(d.meta.date)}</span>`;
+  document.getElementById("nav-foot").insertAdjacentHTML("beforeend", `<br><b class="ver">${ver}</b>`);
   renderNav(); renderFilters(); route();
 }).catch((err) => { document.getElementById("view").innerHTML = `<div class="panel"><div class="empty">داده‌ها بار نشد (${esc(err.message)}). صفحه را دوباره بار کنید.</div></div>`; });
 </script>
