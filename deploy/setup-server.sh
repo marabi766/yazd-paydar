@@ -35,6 +35,8 @@ server {
     server_name $DOMAIN;
     root $WEB;
     index index.html;
+    charset utf-8;
+    charset_types text/html text/plain text/css application/javascript application/json image/svg+xml;
     server_tokens off;
 
     gzip on;
