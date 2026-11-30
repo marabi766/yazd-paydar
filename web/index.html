@@ -132,7 +132,7 @@ body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-a
 /* ---- content ---- */
 .page-head { margin: 4px 4px 16px; }
 .page-head h2 { font-size: 18px; font-weight: 800; }
-.page-head p { margin: 4px 0 0; color: var(--muted); font-size: 13px; max-width: 78ch; }
+.page-head p { margin: 4px 0 0; color: var(--muted); font-size: 13px; max-width: 130ch; }
 .grid { display: grid; gap: 14px; }
 .kpis { grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); margin-bottom: 14px; }
 .kpi { background: var(--surface); border: 1px solid var(--border); border-radius: 14px; padding: 14px 16px; display: flex; flex-direction: column; gap: 2px; min-width: 0; }
@@ -232,7 +232,10 @@ td small { color: var(--muted); }
 .theme-chips { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 12px; }
 .theme-chips button { border: 1px solid var(--border); background: var(--surface); border-radius: 999px; padding: 2px 11px; font-size: 12px; font-weight: 600; }
 .theme-chips button[aria-pressed="true"] { background: var(--accent); color: var(--accent-ink); border-color: var(--accent); }
-.prose { font-size: 14px; line-height: 2.05; max-width: 80ch; }
+.prose { font-size: 14px; line-height: 2.05; }
+/* Long report text fills the panel: two columns side by side on wide screens (right column first), one on narrow. */
+.prose.two { columns: 2 380px; column-gap: 40px; column-rule: 1px solid var(--border); }
+.prose.two p { break-inside: avoid-column; }
 /* Running text is justified (right-aligned last line), as in Persian print. */
 .prose p, .page-head p, .panel .hint, .stmt p, .sec li, ul.plain li, ol.steps li, .gist dd, .note, .flag { text-align: justify; text-align-last: right; hyphens: none; }
 .prose p { margin: 0 0 10px; }
@@ -372,7 +375,7 @@ details[open] summary { margin-bottom: 6px; }
 <script>
 "use strict";
 // Release number and date, shown at the foot of every page. Raise it with every change that is published.
-const APP_VERSION = { n: "1.9", date: "۱۴۰۵/۰۹/۰۹" };
+const APP_VERSION = { n: "1.10", date: "۱۴۰۵/۰۹/۰۹" };
 /* ================= helpers ================= */
 const NF = new Intl.NumberFormat("fa-IR", { maximumFractionDigits: 1 });
 const NF0 = new Intl.NumberFormat("fa-IR", { maximumFractionDigits: 0 });
@@ -1235,13 +1238,13 @@ function vAnalysis() {
   const ta = N.target_analysis || [];
   return `<div class="page-head"><h2>تحلیل، محدودیت‌ها و پیشنهادهای گزارش</h2><p>متن‌های تحلیلی گزارش: چکیدهٔ مدیریتی، تبیین ۲۹ هدف، جمع‌بندی، محدودیت‌ها و پیشنهادها. جست‌وجوی بالا این متن‌ها را هم می‌گردد و با زدن نتیجه، همان بند را نشان می‌دهد.</p></div>
   <div class="grid cols-2">
-    <div class="panel span-2"><h3>چکیدهٔ مدیریتی</h3><div class="prose" style="margin-top:8px">${(N.summary || "").split(/\n\n+/).map((p, i) => `<p data-nid="sum-${i}">${esc(p)}</p>`).join("")}</div>
+    <div class="panel span-2"><h3>چکیدهٔ مدیریتی</h3><div class="prose two" style="margin-top:8px">${(N.summary || "").split(/\n\n+/).map((p, i) => `<p data-nid="sum-${i}">${esc(p)}</p>`).join("")}</div>
       ${N.pillars?.length ? `<div class="chips-row">${N.pillars.map((p) => `<span class="tag">${esc(p)}</span>`).join("")}</div><p class="note">شش برنامهٔ اصلی سند یزد پایدار.</p>` : ""}</div>
     <div class="panel"><h3>محدودیت‌ها و چالش‌های پیشبرد برنامه</h3><p class="hint">بخش ۱۱-۱ گزارش.</p>${list(N.limits_program || [], "lp")}</div>
     <div class="panel"><h3>پیشنهادها برای پیشبرد برنامه</h3><p class="hint">بخش ۱۲-۱ گزارش.</p>${list(N.proposals_program || [], "pp")}</div>
     <div class="panel"><h3>محدودیت‌های تدوین گزارش</h3><p class="hint">بخش ۱۱-۲ گزارش.</p>${list(N.limits_report || [], "lr")}</div>
     <div class="panel"><h3>پیشنهادها برای گزارش‌های آینده</h3><p class="hint">بخش ۱۲-۲ گزارش.</p>${list(N.proposals_report || [], "pr")}</div>
-    ${(N.discussion || []).map((d, i) => `<div class="panel span-2"><h3>${esc(d.heading)}</h3><div class="prose" style="margin-top:8px">${d.paragraphs.map((p, j) => `<p data-nid="d-${i}-${j}">${esc(p)}</p>`).join("")}</div></div>`).join("")}
+    ${(N.discussion || []).map((d, i) => `<div class="panel span-2"><h3>${esc(d.heading)}</h3><div class="prose two" style="margin-top:8px">${d.paragraphs.map((p, j) => `<p data-nid="d-${i}-${j}">${esc(p)}</p>`).join("")}</div></div>`).join("")}
     <div class="panel span-2"><h3>تبیین و تحلیل ۲۹ هدف (بخش ۷ گزارش)</h3><p class="hint">برای هر هدف: اقدام، ریسک، مانع و نقطهٔ قوت اصلی به گفتهٔ گزارش؛ متن کامل در «متن گزارش».</p>
       <div class="grid cols-2" style="margin-top:8px">${ta.map((x, i) => `<div class="analysis-card" data-nid="ta-${i}"><h4>${esc(x.heading)}</h4><dl class="gist">${x.done ? `<dt>اقدام</dt><dd>${esc(x.done)}</dd>` : ""}${x.risk ? `<dt>ریسک</dt><dd>${esc(x.risk)}</dd>` : ""}${x.obstacle ? `<dt>مانع</dt><dd>${esc(x.obstacle)}</dd>` : ""}${x.strength ? `<dt>نقطهٔ قوت</dt><dd>${esc(x.strength)}</dd>` : ""}</dl>${x.ws ? `<a class="link-btn" data-ws="${esc(x.ws)}" tabindex="0" role="button">کاربرگ این هدف</a>` : ""}<details><summary>متن گزارش</summary><div class="prose" style="font-size:13px">${esc(x.text).split(/\n+/).map((p) => `<p>${p}</p>`).join("")}</div></details></div>`).join("")}</div></div>
     <div class="panel span-2"><h3>کیفیت داده</h3><p class="hint">عددها و متن‌ها همان چاپ گزارش‌اند و اصلاح نشده‌اند. این کاربرگ‌ها با خودشان یا با پیوست‌ها نمی‌خوانند:</p>
