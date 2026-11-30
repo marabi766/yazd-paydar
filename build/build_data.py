@@ -267,10 +267,12 @@ def main() -> int:
     items = [(c["sector"], it) for c in idx["categories29"] for it in c["items"]]
     county_by_page = {r["page"]: r["counties"] for r in idx["by_county"]}
     sector_of: dict[int, str] = {}
+    tno_of: dict[int, int] = {}
     free = list(items)
     for w in targets:
         best = max(free, key=lambda x: difflib.SequenceMatcher(None, norm(w["title"]), norm(x[1])).ratio())
         sector_of[w["page"]] = best[0]
+        tno_of[w["page"]] = items.index(best) + 1     # its row in the report's table of the 29 targets (section 5)
         free.remove(best)
 
     # target analysis paragraphs (section 7) to their worksheet
@@ -346,6 +348,8 @@ def main() -> int:
                 flags.append({"k": "counties"})
             sheets.append({
                 "id": f"ws-{w['page']}", "page": w["page"], "set": kind, "area": area, "scope": scope,
+                # The report's own row number: «هدف ۷» of the 29 (section 5) or «کاربرگ ۴۲» of the 131 (section 8).
+                "no": tno_of[w["page"]] if kind == "t" else row_of[i]["row"],
                 "title": w["title"].strip(), "unit": w.get("unit"), "agency": agency,
                 "quant": bool(w.get("quant")), "qual": bool(w.get("qual")), "project": bool(w.get("project")), "activity": bool(w.get("activity")),
                 "fund": "both" if fp and fv else "public" if fp else "private" if fv else "none",
@@ -362,6 +366,42 @@ def main() -> int:
                 "flags": flags,
                 "gap": gap_to_1407(w["title"], rows),
             })
+    # Expert assessment (source/assessment.json): labels for every action, corrective actions, scenarios and weights.
+    ap = SRC / "assessment.json"
+    if ap.exists():
+        A = {a["page"]: a for a in json.loads(ap.read_text(encoding="utf-8"))}
+        for s in sheets:
+            a = A.get(s["page"])
+            if not a:
+                continue
+            w = a.get("weight") or {}
+            s["assess"] = {k: a.get(k) for k in ("summary", "done", "remaining", "reconcile", "drop", "recommend", "base", "base_basis", "base_note", "fix", "w_note")}
+            s["assess"]["weight"] = {k: int(w.get(k) or 1) for k in ("econ", "water_env", "social", "reach", "lever", "urgency")}
+        raw = {s["page"]: sum(s["assess"]["weight"].values()) for s in sheets if s.get("assess")}
+        mean = sum(raw.values()) / len(raw) if raw else 1
+        for s in sheets:
+            if s.get("assess"):
+                s["assess"]["w"] = round(raw[s["page"]] / mean, 3)   # relative weight, 1 = an average worksheet
+        # Where the assessment corrected the formula's trend (a yearly amount read as a level, a one-off jump carried
+        # forward, a wrong denominator…), the gap page follows the corrected projection, so the two pages agree.
+        fixed = 0
+        for s in sheets:
+            a, g = s.get("assess"), s.get("gap")
+            if not a or not g or not (a.get("base_basis") == "judgement" or (a.get("base_note") or "").strip()):
+                continue
+            b07 = (a.get("base") or {}).get("1407")
+            if b07 is None:
+                continue
+            g["formula_status"] = g["status"]
+            g["corrected"] = True
+            g["base1407"] = b07
+            g["note"] = a.get("base_note") or ""
+            if g["status"] == "reached" and b07 >= 100:
+                pass
+            else:
+                g["status"] = "track" if b07 >= 100 else "push" if b07 >= 50 else "risk"
+            fixed += 1
+        print(f"assessment merged for {len(raw)} worksheets; gap trend corrected on {fixed}")
     missing_c = [s["page"] for s in sheets if not s["counties"]]
     if missing_c:
         print("warn: no counties for pages", missing_c, file=sys.stderr)

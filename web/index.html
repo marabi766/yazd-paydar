@@ -360,6 +360,19 @@ details[open] summary { margin-bottom: 6px; }
 @keyframes sp-up { from { transform: translateY(10px); opacity: 0; } }
 @keyframes sp-bar { 0% { transform: translateX(260%); } 100% { transform: translateX(-120%); } }
 @media print { .splash { display: none !important; } }
+.rchip { display: inline-flex; align-items: center; gap: 5px; padding: 0 8px; border-radius: 999px; font-size: 11px; font-weight: 700; line-height: 20px; white-space: nowrap; background: color-mix(in srgb, var(--c) 16%, transparent); color: var(--text); vertical-align: middle; }
+.rchip i { width: 7px; height: 7px; border-radius: 50%; background: var(--c); }
+.rbtn { border: 0; background: none; padding: 0; margin-inline-start: 4px; cursor: pointer; border-radius: 999px; }
+.rbtn:hover .rchip { outline: 1.5px solid var(--c); }
+.lbl-ed { margin: 6px 0 10px; padding: 10px 12px; border: 1px solid var(--border-strong); border-radius: 12px; background: var(--surface); display: grid; gap: 8px; font-size: 12.5px; list-style: none; }
+.lbl-ed label { display: grid; gap: 3px; }
+.lbl-ed input { height: 32px; border: 1px solid var(--border); border-radius: 8px; padding: 0 8px; background: var(--surface-2); font: inherit; }
+.assess-box { margin-top: 10px; border-color: color-mix(in srgb, var(--accent) 35%, var(--border)); }
+.sub-h { margin: 14px 0 6px; font-size: 13.5px; font-weight: 800; }
+ol.rec, ul.drop { margin: 0; padding: 0 18px 0 0; display: grid; gap: 8px; font-size: 13px; line-height: 1.85; }
+ol.rec .m { display: flex; flex-wrap: wrap; gap: 4px; margin-top: 3px; }
+ol.rec p, ul.drop p { margin: 2px 0 0; }
+ul.drop s { color: var(--muted); }
 .loading { padding: 80px 0; text-align: center; color: var(--muted); }
 .flag { margin: 0 0 10px; padding: 8px 12px; border-radius: 10px; background: color-mix(in srgb, var(--st-warn) 18%, transparent); font-size: 12.5px; line-height: 1.8; }
 .note { font-size: 12px; color: var(--muted); line-height: 1.8; }
@@ -452,7 +465,7 @@ function hideSplash(now) {
 document.getElementById("splash")?.addEventListener("click", () => hideSplash(true));
 addEventListener("keydown", (e) => { if (document.getElementById("splash") && !document.getElementById("splash").classList.contains("done")) hideSplash(true); }, { once: true });
 // Release number and date, shown at the foot of every page. Raise it with every change that is published.
-const APP_VERSION = { n: "1.14", date: "۱۴۰۵/۰۹/۰۹" };
+const APP_VERSION = { n: "2.0", date: "۱۴۰۵/۰۹/۰۹" };
 /* ================= helpers ================= */
 const NF = new Intl.NumberFormat("fa-IR", { maximumFractionDigits: 1 });
 const NF0 = new Intl.NumberFormat("fa-IR", { maximumFractionDigits: 0 });
@@ -493,6 +506,8 @@ const ICONS = {
   explorer: '<path d="M3 5h18M3 12h18M3 19h18"/><path d="M7 5v14"/>',
   agencies: '<path d="M3 21h18M5 21V8l7-5 7 5v13"/><path d="M9 21v-6h6v6"/>',
   gap: '<path d="M4 20 20 4"/><path d="M14 4h6v6"/><circle cx="6" cy="18" r="2"/>',
+  assess: '<path d="M9 11l2 2 4-4"/><rect x="3" y="3" width="18" height="18" rx="3"/><path d="M7 17h10"/>',
+  scenario: '<path d="M3 20h18"/><path d="M4 16l5-5 4 3 7-8"/><path d="M4 16l5-2 4 1 7-3" stroke-dasharray="2 2"/>',
   guide: '<circle cx="12" cy="12" r="9"/><path d="M9.5 9a2.5 2.5 0 1 1 3.5 2.3c-.6.3-1 .9-1 1.6V14"/><path d="M12 17.5v.5"/>',
   counties: '<path d="M9 4 3 6v14l6-2 6 2 6-2V4l-6 2-6-2z"/><path d="M9 4v14M15 6v14"/>',
   risks: '<path d="M12 3 2 20h20L12 3z"/><path d="M12 10v4M12 17.5v.5"/>',
@@ -500,7 +515,7 @@ const ICONS = {
 };
 const NAV = [
   { title: "داشبوردها", items: [["overview", "نمای کلی"], ["targets", "اهداف کمی ۲۹‌گانه"], ["gap", "فاصله تا هدف ۱۴۰۷"], ["explorer", "کاوشگر کاربرگ‌ها"]] },
-  { title: "تحلیل", items: [["agencies", "دستگاه‌های متولی"], ["counties", "شهرستان‌ها"], ["risks", "ریسک‌ها و موانع"]] },
+  { title: "تحلیل", items: [["assess", "ارزیابی اقدام‌ها"], ["scenario", "سناریو و پیش‌بینی ۱۴۰۷"], ["agencies", "دستگاه‌های متولی"], ["counties", "شهرستان‌ها"], ["risks", "ریسک‌ها و موانع"]] },
   { title: "گزارش", items: [["analysis", "تحلیل، محدودیت‌ها و پیشنهادها"], ["guide", "راهنما"]] },
 ];
 const VIEW_NAMES = { ...Object.fromEntries(NAV.flatMap((g) => g.items)), agency: "کارنامهٔ دستگاه" };
@@ -597,31 +612,33 @@ function columns(groups, { height = 170, yLabel = "" } = {}) {
 
 // Line chart over years 1402..1407 (oldest on the left, as in the radars). series [{label, values:{year:v}, color, dash}]
 const YEARS = ["1402", "1403", "1404", "1405", "1406", "1407"];
-function lineChart(series, { height = 200, compact = false, unit = "" } = {}) {
+function lineChart(series, { height = 200, compact = false, unit = "", years = YEARS, mark = "1404" } = {}) {
+  const YS = years;
   const W = compact ? 300 : 620, H = height, top = 12, bottom = compact ? 22 : 28, left = compact ? 6 : 52, right = compact ? 6 : 14;
-  const vals = series.flatMap((s) => YEARS.map((y) => s.values[y]).filter((v) => v != null));
+  const vals = series.flatMap((s) => YS.map((y) => s.values[y]).filter((v) => v != null));
   if (!vals.length) return `<div class="empty">برای این کاربرگ عدد سالانه‌ای ثبت نشده است.</div>`;
   let lo = Math.min(0, ...vals), hi = Math.max(...vals); if (hi === lo) hi = lo + 1;
   const pad = (hi - lo) * 0.08; hi += pad; if (lo < 0) lo -= pad;
-  const sx = (i) => left + (i / (YEARS.length - 1)) * (W - left - right);
+  const sx = (i) => left + (i / (YS.length - 1)) * (W - left - right);
   const sy = (v) => H - bottom - ((v - lo) / (hi - lo)) * (H - top - bottom);
   let out = `<svg class="chart" viewBox="0 0 ${W} ${H}" role="img" aria-label="روند عملکرد و هدف">`;
   if (!compact) {
     const ticks = 4;
     for (let i = 0; i <= ticks; i++) { const v = lo + ((hi - lo) * i) / ticks; const y = sy(v); out += `<line class="gl" x1="${left}" x2="${W - right}" y1="${y}" y2="${y}"/><text x="${left - 8}" y="${y + 4}" direction="ltr" text-anchor="end">${fa(Math.abs(v) >= 100 ? Math.round(v) : +v.toFixed(1))}</text>`; }
   } else out += `<line class="gl" x1="${left}" x2="${W - right}" y1="${H - bottom}" y2="${H - bottom}"/>`;
-  YEARS.forEach((y, i) => { out += `<text x="${sx(i)}" y="${H - 6}" text-anchor="middle"${y === "1404" ? ' style="font-weight:700;fill:var(--text)"' : ""}>${faDigits(y)}</text>`; });
-  out += `<rect x="${sx(2) - 14}" y="${top}" width="28" height="${H - top - bottom}" fill="var(--accent-soft)" opacity=".55"/>`;
+  YS.forEach((y, i) => { out += `<text x="${sx(i)}" y="${H - 6}" text-anchor="middle"${y === mark ? ' style="font-weight:700;fill:var(--text)"' : ""}>${faDigits(y)}</text>`; });
+  if (YS.includes(mark)) out += `<rect x="${sx(YS.indexOf(mark)) - 14}" y="${top}" width="28" height="${H - top - bottom}" fill="var(--accent-soft)" opacity=".55"/>`;
   series.forEach((s) => {
-    const pts = YEARS.map((y, i) => (s.values[y] != null ? [sx(i), sy(s.values[y])] : null));
+    const pts = YS.map((y, i) => (s.values[y] != null ? [sx(i), sy(s.values[y])] : null));
     let d = "", pen = false;
     pts.forEach((p) => { if (!p) { pen = false; return; } d += (pen ? "L" : "M") + p[0].toFixed(1) + "," + p[1].toFixed(1); pen = true; });
     out += `<path d="${d}" fill="none" stroke="${s.color}" stroke-width="2" ${s.dash ? 'stroke-dasharray="5 4"' : ""} stroke-linejoin="round" stroke-linecap="round"/>`;
     pts.forEach((p) => { if (p) out += `<circle cx="${p[0]}" cy="${p[1]}" r="${compact ? 3 : 4}" fill="${s.dash ? "var(--surface)" : s.color}" stroke="${s.color}" stroke-width="2"/>`; });
   });
-  YEARS.forEach((y, i) => {
+  YS.forEach((y, i) => {
     const rows = series.map((s) => [s.label, s.values[y] != null ? fa(s.values[y]) + unit : "–", s.color]);
-    out += `<rect x="${sx(i) - (W - left - right) / 10}" y="0" width="${(W - left - right) / 5}" height="${H}" fill="transparent"${tipAttr("سال " + faDigits(y), rows)}/>`;
+    const cw = (W - left - right) / (YS.length - 1);
+    out += `<rect x="${sx(i) - cw / 2}" y="0" width="${cw}" height="${H}" fill="transparent"${tipAttr("سال " + faDigits(y), rows)}/>`;
   });
   return out + "</svg>";
 }
@@ -985,6 +1002,16 @@ const XLSX = {
     const R = list.filter((s) => s.gap).map((s) => { const g = s.gap; return [s.page, s.title, s.agency, s.unit || "", g.type === "flow" ? "انباشتی" : "سطحی", g.base?.[0] ?? "", n2(g.base?.[1]), g.latest[0], n2(g.latest[1]), g.goalYear, n2(g.goal), n2(g.done), n2(g.total), n2(g.progress), n2(g.pace), n2(g.need), g.ratio == null ? "" : n2(g.ratio * 100), n2(g.projected), g.eta ? Math.ceil(g.eta) : "", GS[g.status].label, gapText(s)]; });
     download(makeXlsx("فاصله تا هدف ۱۴۰۷", H, R), "yazd-paydar-gap-1407.xlsx");
   },
+  actions(list) {
+    const H = ["شماره", "صفحه", "پروژه", "دستگاه متولی", "نوع", "اقدام", "ارتباط با هدف", "نوع اقدام", "اثر بر هدف ۱۴۰۷ (واحد درصد)", "کمینهٔ اثر", "بیشینهٔ اثر", "اطمینان", "دلیل", "برچسب دستی", "یادداشت دستی"];
+    const R = []; list.forEach((s) => ["done", "remaining"].forEach((kind) => s[kind].forEach((t, i) => { const l = label(s, kind, i); if (!l) return; R.push([code(s), s.page, s.title, s.agency, kind === "done" ? "انجام‌شده" : "باقی‌مانده", t, RL[l.rel]?.label || "", ATYPE[l.type] || "", n2(l.impact), n2(l.range?.[0]), n2(l.range?.[1]), CONF[l.conf] || "", l.why || "", l.manual ? "بله" : "", l.note || ""]); })));
+    download(makeXlsx("ارزیابی اقدام‌ها", H, R), "yazd-paydar-actions.xlsx");
+  },
+  scenario(list) {
+    const H = ["شماره", "صفحه", "پروژه", "دستگاه متولی", "وزن پیشنهادی", ...WCRIT.map(([, l]) => l), "مبنای روند", "روند ۱۴۰۵", "روند ۱۴۰۶", "روند ۱۴۰۷", "اصلاحی ۱۴۰۵", "اصلاحی ۱۴۰۶", "اصلاحی ۱۴۰۷", "افزوده ۱۴۰۷", "داوری", "اقدام‌های اصلاحی", "حذف یا جایگزینی"];
+    const R = list.map((s) => { const a = s.assess; return [code(s), s.page, s.title, s.agency, a.w, ...WCRIT.map(([k]) => a.weight[k]), a.base_basis === "judgement" ? "داوری" : "عدد کاربرگ", n2(a.base?.["1405"]), n2(a.base?.["1406"]), n2(a.base?.["1407"]), n2(a.fix?.["1405"]), n2(a.fix?.["1406"]), n2(a.fix?.["1407"]), n2((a.fix?.["1407"] ?? 0) - (a.base?.["1407"] ?? 0)), a.summary || "", (a.recommend || []).map((r, i) => `${i + 1}. ${r.action} (${r.owner}، آغاز ${r.start}، افزوده تا ۱۴۰۷: ${r.gain?.["1407"]})`).join("\n"), (a.drop || []).map((d) => `${(d.kind === "done" ? s.done : s.remaining)[d.i] || ""} ← ${d.replace || "حذف"}`).join("\n")]; });
+    download(makeXlsx("سناریو ۱۴۰۷", H, R), "yazd-paydar-scenario-1407.xlsx");
+  },
   statements(list) {
     const H = ["نوع", "متن", "موضوع‌ها", "صفحه", "عنوان کاربرگ", "دستگاه متولی", "حوزه"];
     const R = []; list.forEach((s) => { s.risks.forEach((x, i) => R.push(["ریسک", x, (s.riskTh[i] || []).map((k) => D.themes.find((t) => t.k === k)?.label).join("، "), s.page, s.title, s.agency, s.area])); s.obstacles.forEach((x, i) => R.push(["مانع", x, (s.obsTh[i] || []).map((k) => D.themes.find((t) => t.k === k)?.label).join("، "), s.page, s.title, s.agency, s.area])); });
@@ -1232,7 +1259,7 @@ function vTargets() {
 }
 
 const COLS = [
-  { key: "page", label: "صفحه", n: true, get: (s) => s.page, show: (s) => fa(s.page, 0) },
+  { key: "page", label: "شماره", n: true, get: (s) => s.page, show: (s) => `${esc(code(s))}<small style="display:block">ص ${fa(s.page, 0)}</small>` },
   { key: "title", label: "عنوان طرح یا پروژه", get: (s) => s.title, show: (s) => `<div class="t">${esc(s.title)}</div><small>${esc(s.area)}${s.unit ? " · " + esc(s.unit) : ""}</small>` },
   { key: "agency", label: "دستگاه متولی", get: (s) => s.agency, show: (s) => esc(s.agency) },
   { key: "ach", label: "تحقق برنامه", n: true, get: (s) => s.ach ?? -1e9, show: (s) => pct(s.ach) + (s.achBasis === "1404" ? "<small> (سال)</small>" : "") },
@@ -1371,6 +1398,7 @@ function gapText(s) {
   const g = s.gap; if (!g) return "";
   const u = s.unit ? " " + s.unit : "";
   const yr = (y) => faDigits(String(y));
+  if (g.corrected) return `روند ساده‌ای که از عددهای چاپ‌شده بیرون می‌آید برای این کاربرگ گمراه‌کننده است و ارزیابی آن را اصلاح کرده است: ${g.note || "مبنای عددی کاربرگ قابل اتکا نیست."} با روند اصلاح‌شده، تا پایان ${yr(g.goalYear)} حدود ${pct(g.base1407)} هدف محقق می‌شود.`;
   if (g.type === "flow") {
     const base = `تا ${yr(g.latest[0])} روی هم ${fa(g.done)}${u} از ${fa(g.total)}${u} هدف کل برنامه (${pct(g.progress)}) انجام شده است.`;
     if (g.status === "reached") return base + " هدف کل برنامه پیش از موعد محقق شده است.";
@@ -1394,7 +1422,7 @@ function vGap() {
   const rows = L.slice().sort((a, b) => order[a.gap.status] - order[b.gap.status] || (a.gap.ratio ?? 9) - (b.gap.ratio ?? 9));
   const elapsed = 40;   // 1402 → 1404 of the 1402 → 1407 programme
   const bar = (s) => { const g = s.gap; const w = Math.max(0, Math.min(150, g.progress)) / 1.5; return `<div class="bar-row click" data-ws="${esc(s.id)}" tabindex="0" role="button"${tipAttr(s.title, [["پیموده‌شده", pct(g.progress)], ["وضعیت", GS[g.status].label], ["سرعت فعلی به لازم", g.ratio == null ? "–" : pct(g.ratio * 100)]])}><div class="bl"><span>${esc(s.title)}</span><em>${esc(s.agency)}</em></div><div class="track"><div class="fill" style="width:${w}%;background:${GS[g.status].color}"></div><div class="ref" style="right:${elapsed / 1.5}%"></div><div class="ref" style="right:${100 / 1.5}%;opacity:.25"></div></div><div class="bv">${pct(g.progress)}</div></div>`; };
-  return `<div class="page-head"><h2>فاصله تا هدف ۱۴۰۷</h2><p>برای هر کاربرگی که هدف عددی ۱۴۰۷ و عملکرد دارد، سرعت پیشرفت تا ۱۴۰۴ با سرعتی سنجیده می‌شود که از این پس برای رسیدن به هدف لازم است. هدف «سطحی» (مثل «از ۵۸۹ به ۸۰۰ شرکت» یا «جذب سالانه…») با آخرین عدد سنجیده می‌شود و هدف «انباشتی» (مثل «برقراری ۲۶۰ هزار نقطه» یا هدف یکسان هر سال) با جمع کار انجام‌شده در برابر جمع هدف‌های سالانه. عددها همان عددهای چاپ‌شدهٔ کاربرگ‌اند و این سنجه برآوردی ساده و خطی است.</p></div>
+  return `<div class="page-head"><h2>فاصله تا هدف ۱۴۰۷</h2><p>برای هر کاربرگی که هدف عددی ۱۴۰۷ و عملکرد دارد، سرعت پیشرفت تا ۱۴۰۴ با سرعتی سنجیده می‌شود که از این پس برای رسیدن به هدف لازم است. هدف «سطحی» (مثل «از ۵۸۹ به ۸۰۰ شرکت» یا «جذب سالانه…») با آخرین عدد سنجیده می‌شود و هدف «انباشتی» (مثل «برقراری ۲۶۰ هزار نقطه» یا هدف یکسان هر سال) با جمع کار انجام‌شده در برابر جمع هدف‌های سالانه. عددها همان عددهای چاپ‌شدهٔ کاربرگ‌اند و این سنجه برآوردی ساده و خطی است. برای ${fa(L0.filter((s) => s.gap.corrected).length, 0)} کاربرگ، این روند ساده گمراه‌کننده بود (مثلاً مقدار سالانه به‌جای سطح خوانده می‌شد یا یک جهش یک‌باره ادامه پیدا می‌کرد) و وضعیت از روند اصلاح‌شده در «ارزیابی اقدام‌ها» آمده است.</p></div>
   <div class="grid kpis">${kpi("دارای هدف و عملکرد", fa(L0.length, 0), `${fa(T.length, 0)} هدف کمی و ${fa(S.length, 0)} کاربرگ بخشی`)}${GAP.slice(0, 4).map((g) => kpi(`${g.icon} ${g.label}`, fa(L0.filter((s) => s.gap.status === g.k).length, 0), `${fa(T.filter((s) => s.gap.status === g.k).length, 0)} مورد از ۲۹ هدف کمی`)).join("")}</div>
   <div class="grid cols-2">
     <div class="panel"><h3>وضعیت مسیر در دو مجموعه</h3><p class="hint">سهم هر وضعیت در هدف‌های کمی و کاربرگ‌های بخشی.</p>${bars([{ label: "هدف‌های کمی", value: 1, max: 1, stack: parts(T), display: fa(T.length, 0) }, { label: "کاربرگ‌های بخشی و فرابخشی", value: 1, max: 1, stack: parts(S), display: fa(S.length, 0) }], { max: 1 })}
@@ -1405,7 +1433,7 @@ function vGap() {
   </div>
   <div class="panel" style="margin-top:14px"><div class="panel-head"><h3>جدول فاصله تا هدف</h3><div class="theme-chips" style="margin:0"><button type="button" data-gapf="" aria-pressed="${!gapFilter}">همه</button>${GAP.map((g) => `<button type="button" data-gapf="${g.k}" aria-pressed="${gapFilter === g.k}">${g.label}</button>`).join("")}<button type="button" class="xl-btn" data-xlsx="gap">دریافت اکسل</button></div></div>
     <div class="tbl-wrap" style="margin-top:10px"><table><thead><tr><th>صفحه</th><th>عنوان</th><th>نوع هدف</th><th>آخرین عملکرد</th><th>هدف</th><th>پیموده‌شده</th><th>سرعت فعلی در سال</th><th>سرعت لازم در سال</th><th>فعلی به لازم</th><th>وضعیت</th></tr></thead>
-    <tbody>${rows.map((s) => { const g = s.gap; return `<tr data-ws="${esc(s.id)}" tabindex="0"><td class="n">${fa(s.page, 0)}</td><td><div class="t">${esc(s.title)}</div><small>${esc(s.agency)}${s.unit ? " · " + esc(s.unit) : ""}</small></td><td>${g.type === "flow" ? "انباشتی" : "سطحی"}</td><td class="n">${fa(g.latest[1])}<small> (${faDigits(String(g.latest[0]))})</small></td><td class="n">${g.type === "flow" ? fa(g.total) : fa(g.goal)}<small> (${faDigits(String(g.goalYear))})</small></td><td class="n">${pct(g.progress)}</td><td class="n">${g.pace == null ? "–" : fa(g.pace)}</td><td class="n">${g.need == null ? "–" : fa(g.need)}</td><td class="n">${g.ratio == null ? "–" : pct(g.ratio * 100)}</td><td>${gpill(g.status)}</td></tr>`; }).join("")}</tbody></table></div></div>`;
+    <tbody>${rows.map((s) => { const g = s.gap; return `<tr data-ws="${esc(s.id)}" tabindex="0"><td class="n">${fa(s.page, 0)}</td><td><div class="t">${esc(s.title)}</div><small>${esc(s.agency)}${s.unit ? " · " + esc(s.unit) : ""}</small></td><td>${g.type === "flow" ? "انباشتی" : "سطحی"}</td><td class="n">${fa(g.latest[1])}<small> (${faDigits(String(g.latest[0]))})</small></td><td class="n">${g.type === "flow" ? fa(g.total) : fa(g.goal)}<small> (${faDigits(String(g.goalYear))})</small></td><td class="n">${pct(g.progress)}</td><td class="n">${g.pace == null ? "–" : fa(g.pace)}</td><td class="n">${g.need == null ? "–" : fa(g.need)}</td><td class="n">${g.corrected ? `<small>اصلاح‌شده؛ ۱۴۰۷: ${pct(g.base1407)}</small>` : g.ratio == null ? "–" : pct(g.ratio * 100)}</td><td>${gpill(g.status)}</td></tr>`; }).join("")}</tbody></table></div></div>`;
 }
 
 function vGuide() {
@@ -1413,7 +1441,7 @@ function vGuide() {
   const li = (a) => `<ul class="plain">${a.map((x) => `<li>${x}</li>`).join("")}</ul>`;
   const go = (v, t) => `<a href="#${v}">${t}</a>`;
   const ex = (q) => `<button type="button" class="chip" data-guide-q="${esc(q)}">${esc(q)}</button>`;
-  const toc = [["what", "این رادار چیست"], ["pages", "بخش‌ها"], ["measures", "سنجه‌ها و وضعیت‌ها"], ["gap", "فاصله تا هدف ۱۴۰۷"], ["filters", "فیلترها"], ["search", "جست‌وجو"], ["outputs", "اکسل، چاپ و پیوند"], ["data", "منبع داده و محدودیت‌ها"], ["keys", "میان‌برها"], ["versions", "نسخه‌ها"]];
+  const toc = [["what", "این رادار چیست"], ["pages", "بخش‌ها"], ["measures", "سنجه‌ها و وضعیت‌ها"], ["gap", "فاصله تا هدف ۱۴۰۷"], ["assess", "ارزیابی اقدام‌ها"], ["scen", "سناریو و وزن"], ["filters", "فیلترها"], ["search", "جست‌وجو"], ["outputs", "اکسل، چاپ و پیوند"], ["data", "منبع داده و محدودیت‌ها"], ["keys", "میان‌برها"], ["versions", "نسخه‌ها"]];
   return `<div class="page-head"><h2>راهنمای رادار یزد پایدار</h2><p>این صفحه می‌گوید هر بخش چه نشان می‌دهد، هر عدد چگونه به دست آمده و با جست‌وجو، فیلترها و خروجی‌ها چه می‌توان کرد.</p></div>
   <div class="guide-toc">${toc.map(([k, t]) => `<a href="#guide" data-gto="g-${k}">${t}</a>`).join("")}</div>
   <div class="grid cols-2">
@@ -1423,6 +1451,8 @@ function vGuide() {
     `${go("targets", "اهداف کمی ۲۹‌گانه")}: کارت هر هدف در حوزهٔ خودش، با نوار تحقق و نمودار کوچک عملکرد و هدف.`,
     `${go("gap", "فاصله تا هدف ۱۴۰۷")}: سنجش سرعت پیشرفت در برابر سرعت لازم و فهرست هدف‌های در خطر.`,
     `${go("explorer", "کاوشگر کاربرگ‌ها")}: جدول همهٔ کاربرگ‌ها که با سرستون‌ها مرتب می‌شود. با زدن هر ردیف، کاربرگ کامل باز می‌شود.`,
+    `${go("assess", "ارزیابی اقدام‌ها")}: برچسب ارتباط، نوع و اثر هر اقدام، کارایی اقدام‌های هر دستگاه و فهرست اقدام‌های بی‌ارتباط یا خلاف هدف.`,
+    `${go("scenario", "سناریو و پیش‌بینی ۱۴۰۷")}: تحقق هدف‌ها در پایان هر سال با روند فعلی و با اقدامات اصلاحی، با وزن برابر یا وزن پیشنهادی.`,
     `${go("agencies", "دستگاه‌های متولی")}: مقایسهٔ دستگاه‌ها و کارنامهٔ یک‌صفحه‌ای هر دستگاه.`,
     `${go("counties", "شهرستان‌ها")}: نقشهٔ استان، طرح‌های محلی و ماتریس حوزه در برابر شهرستان.`,
     `${go("risks", "ریسک‌ها و موانع")}: موضوع‌بندی جمله‌های ریسک و مانع و فهرست کامل آن‌ها.`,
@@ -1434,14 +1464,175 @@ function vGuide() {
     ${li(["<b>هدف سطحی</b>، مانند «از ۵۸۹ به ۸۰۰ شرکت» یا «جذب سالانه…»: با آخرین عدد سنجیده می‌شود. «پیموده‌شده» یعنی چه سهمی از فاصلهٔ سال پایه تا هدف طی شده است.", "<b>هدف انباشتی</b>، مانند «برقراری ۲۶۰ هزار نقطه» یا هدفی که هر سال یکسان است: جمع کار انجام‌شده با جمع هدف‌های سالانه سنجیده می‌شود.", "جهت هدف از متن عنوان گرفته می‌شود: «کاهش» یعنی هدف رو به پایین است و بقیه رو به بالا."])}
     <div class="tbl-wrap" style="margin-top:8px"><table class="numtable"><thead><tr><th>وضعیت مسیر</th><th>معنی</th></tr></thead><tbody>${GAP.map((g) => `<tr><td>${gpill(g.k)}</td><td style="white-space:normal;text-align:right">${esc(g.long.split(": ")[1] || g.long)}</td></tr>`).join("")}</tbody></table></div>
     <p class="note">این برآورد ساده و خطی است و فرض می‌کند روند تا امروز ادامه پیدا کند. برای کاربرگ‌هایی که فقط یک عدد عملکرد دارند، سرعت قابل سنجش نیست.</p>`)}
+  ${sec("assess", "ارزیابی اقدام‌ها", `<p>هر اقدام انجام‌شده و باقی‌مانده، با یک دستورکار سخت‌گیرانه و یکسان برای همهٔ کاربرگ‌ها، سه برچسب گرفته است:</p>${li(["<b>ارتباط با هدف:</b> مستقیم (خودِ شاخص را تغییر می‌دهد)، زمینه‌ساز (پیش‌نیاز با رابطهٔ علّی روشن)، ضعیف (همایش، مطالعه، تفاهم‌نامه و مانند آن)، بی‌ارتباط، یا خلاف هدف.", "<b>نوع اقدام:</b> سرمایه‌گذاری، ارائهٔ خدمت، مقررات، تأمین مالی، مطالعه، جلسه، آموزش، ترویج یا پایش.", "<b>اثر:</b> چند واحد درصد از هدف ۱۴۰۷ را جابه‌جا می‌کند؛ صفر یا حتی منفی هم ممکن است. هر جا متن اقدام عددی دارد (مثلاً «اتصال ۱۰ هزار نقطه» در برابر هدف ۲۶۰ هزار)، اثر از همان عدد حساب شده است. کنار هر برچسب، بازهٔ محتمل و میزان اطمینان هم آمده است."])}<p>این داوری ماشینی است و فقط بر متن گزارش تکیه دارد، نه بر بازدید میدانی. برای همین هر برچسب را می‌توانید در پنجرهٔ کاربرگ با زدن روی آن دستی عوض کنید. برچسب دستی در همین مرورگر می‌ماند و در صفحهٔ «${go("assess", "ارزیابی اقدام‌ها")}» می‌توانید فایلش را بگیرید یا وارد کنید.</p>`)}
+  ${sec("scen", "سناریو و وزن", `${li(["<b>روند فعلی:</b> اگر سرعت تا ۱۴۰۴ ادامه یابد، در پایان ۱۴۰۵، ۱۴۰۶ و ۱۴۰۷ چند درصد از هدف برنامه به دست می‌آید. این عدد با فرمول و از روی عددهای خود کاربرگ حساب شده است؛ فقط جایی که کاربرگ عدد ندارد یا روندش آشکارا نادرست است، با داوری برآورد شده و این در جدول نوشته شده است.", "<b>اقدامات اصلاحی:</b> برای هر پروژه دو تا پنج اقدام عملی پیشنهاد شده، با دستگاه مسئول، سال آغاز، هزینهٔ تقریبی و افزودهٔ برآوردی تا هر سال. اقدام‌هایی که باید حذف یا جایگزین شوند هم با جایگزینشان آمده‌اند.", "<b>میانگین‌ها:</b> هر پروژه در میانگین حداکثر ۱۰۰٪ به حساب می‌آید تا یک پروژهٔ پیش‌افتاده کمبود بقیه را نپوشاند.", `<b>وزن پیشنهادی:</b> هر پروژه در شش معیار از ۱ تا ۵ نمره گرفته است (${WCRIT.map(([, l]) => l).join("، ")}). وزن نسبی یعنی جمع نمره‌ها تقسیم بر میانگین همه. در صفحهٔ «${go("scenario", "سناریو و پیش‌بینی")}» می‌توانید میان «وزن برابر» و «وزن پیشنهادی» جابه‌جا شوید.`])}<p class="note">پیش‌بینی‌ها خطی‌اند و پیشنهادها برآوردی کارشناسی‌اند؛ برای تصمیم، آن‌ها را با دستگاه متولی و دادهٔ تازه بسنجید.</p>`)}
   ${sec("filters", "فیلترها", li(["ردیف فیلتر بالای صفحه همهٔ بخش‌ها را با هم محدود می‌کند: مجموعه (همه، ۲۹ هدف یا ۱۳۱ کاربرگ)، حوزه، دستگاه متولی، شهرستان، وضعیت تحقق و منبع مالی.", "هر فهرست انتخاب، کادر جست‌وجو دارد و چند گزینه را با هم می‌پذیرد. شمار کاربرگ‌های هر گزینه کنار آن آمده است.", "روی نوار یک حوزه یا دستگاه، یا روی یک شهرستان در نقشه بزنید تا داشبورد به همان مورد محدود شود.", "فیلترهای فعال زیر ردیف فیلتر دیده می‌شوند و با «×» برداشته می‌شوند. «پاک کردن همهٔ فیلترها» همه را برمی‌دارد.", "مرورگر فیلترها و پوسته را به یاد می‌سپارد و دفعهٔ بعد همان‌ها را نشان می‌دهد."]))}
   ${sec("search", "جست‌وجو", `${li(["کادر جست‌وجو در عنوان‌ها، دستگاه‌ها، شهرستان‌ها، اقدام‌ها، ریسک‌ها، موانع، ملاحظات و متن کامل گزارش می‌گردد. نتیجه‌ها در سه گروه می‌آیند و با زدن هر نتیجه، کاربرگ یا همان بند گزارش باز می‌شود.", "غلط تایپی، «ی» و «ک» عربی، نیم‌فاصله، جمع و مفرد (مانند «مدارس» و «مدرسه») و صفحه‌کلید انگلیسی را خود جست‌وجو درست می‌کند.", "هم‌معنی‌ها و کوته‌نوشت‌ها هم گشته می‌شوند؛ مانند «توریست» و «گردشگر»، «AI» و «هوش مصنوعی»، یا «آبفا» و «آب و فاضلاب».", "عبارت دقیق را در گیومه بنویسید. پیش از واژه‌ای که نمی‌خواهید «-» بگذارید. برای رفتن به یک صفحه، «ص» و شمارهٔ صفحه را بنویسید."])}<p>نمونه‌ها (بزنید تا جست‌وجو شود):</p><div class="sr-ex" style="padding:0">${["تحریم", "دانشبنیان", "توریست", "مدارس", "jpvdl", '"آب شرب"', "تحریم -ارز", "ص ۴۵"].map(ex).join("")}</div>`)}
   ${sec("outputs", "اکسل، چاپ و پیوند", li(["<b>دریافت اکسل:</b> در کاوشگر، فاصله تا هدف، ریسک‌ها و کارنامهٔ دستگاه‌ها. فایل راست‌به‌چپ است، سطر عنوانش ثابت می‌ماند و ستون‌ها فیلتر دارند. در هر بخش، همان کاربرگ‌هایی که با فیلترها روی صفحه‌اند در فایل می‌آیند.", "<b>چاپ یا ذخیرهٔ پی‌دی‌اف:</b> در کارنامهٔ هر دستگاه. منو و فیلترها در چاپ پنهان می‌شوند و صفحه برای برگهٔ A4 آماده می‌شود.", "<b>پیوند:</b> دکمهٔ «پیوند» در بالای صفحه نشانی همین نما را با همهٔ فیلترهایش کپی می‌کند. هر کس آن را باز کند، همین را می‌بیند. هر کاربرگ هم نشانی جداگانه‌ای دارد که با باز کردنش در نوار نشانی دیده می‌شود."]))}
   ${sec("data", "منبع داده و محدودیت‌ها", li([`منبع: ${esc(D.meta.source)}؛ ${esc(D.meta.publisher)}، ${esc(D.meta.date)}.`, "کاربرگ‌ها از روی تصویر صفحه‌های گزارش خوانده شده‌اند و همهٔ ۱۶۰ کاربرگ یک بار دیگر خانه‌به‌خانه با گزارش مقایسه شده‌اند.", "موضوع‌بندی ریسک‌ها و موانع ماشینی است و با واژه‌های کلیدی انجام شده؛ جای داوری کارشناس را نمی‌گیرد.", "برای دو کاربرگ (صفحه‌های ۲۰۷ و ۲۰۸)، پیوست گزارش شهرستانی نام نبرده است.", `مرز شهرستان‌ها: ${esc(D.map.attribution)}`]))}
   ${sec("keys", "میان‌برها", li(["<b>/</b> رفتن به کادر جست‌وجو", "<b>↑ و ↓</b> جابه‌جایی میان نتیجه‌های جست‌وجو، و <b>Enter</b> برای باز کردن نتیجه", "<b>Esc</b> بستن کاربرگ، فهرست یا منو", "دکمهٔ پوسته در بالای صفحه میان پوستهٔ سیستم، روشن و تیره می‌چرخد.", "دکمهٔ «جمع کردن منو» پایین منو، منو را به ستونی از نمادها تبدیل می‌کند تا جای بیشتری برای داشبورد بماند. نام هر بخش با نگه‌داشتن نشانگر روی نمادش دیده می‌شود."]))}
-  ${sec("versions", "نسخه‌ها", `<p>شمارهٔ نسخه پایین هر صفحه آمده است. هر تغییر منتشرشده، این شماره را یک پله بالا می‌برد.</p>${li(["<b>۱٫۱۴:</b> لوگوی رادار و پویانمایی ورود. دکمهٔ جمع کردن منو به پایین منو رفت و متن پایین منو هم تراز دوطرفه شد.", "<b>۱٫۱۳:</b> نمودار «درصد تحقق در برابر ریسک» چهار بخش نام‌دار، پویانمایی و راهنمای اندازه گرفت و برچسب‌های همهٔ نمودارها در جای درست نشستند.", "<b>۱٫۱۲:</b> منو در صفحه‌های پهن هم جمع می‌شود و انتخاب در مرورگر می‌ماند.", "<b>۱٫۱۱:</b> صفحهٔ راهنما اضافه شد.", "<b>۱٫۱۰:</b> متن‌های بلند گزارش در صفحه‌های پهن دوستونه شدند.", "<b>۱٫۹:</b> فاصله تا هدف ۱۴۰۷، کارنامهٔ دستگاه‌ها، فایل اکسل، پیوند با فیلتر، نقشهٔ واقعی استان، بازبینی کامل داده‌ها.", "<b>۱٫۸:</b> نمایش شمارهٔ نسخه.", "<b>پیش از ۱٫۸:</b> نخستین نسخهٔ هفت‌بخشی، جست‌وجوی فازی، فهرست‌های انتخاب جست‌وجوپذیر، تراز دوطرفهٔ متن‌ها و منوی سمت راست در همهٔ اندازه‌های صفحه."])}`)}
+  ${sec("versions", "نسخه‌ها", `<p>شمارهٔ نسخه پایین هر صفحه آمده است. هر تغییر منتشرشده، این شماره را یک پله بالا می‌برد.</p>${li(["<b>۲٫۰:</b> ارزیابی همهٔ اقدام‌ها (ارتباط، نوع و اثر هر اقدام، با امکان برچسب دستی)، اقدام‌های اصلاحی و جایگزین، سناریوهای ۱۴۰۵ تا ۱۴۰۷ با روند فعلی و با اقدامات اصلاحی، وزن پیشنهادی پروژه‌ها و شمارهٔ رسمی هر کاربرگ.", "<b>۱٫۱۴:</b> لوگوی رادار و پویانمایی ورود. دکمهٔ جمع کردن منو به پایین منو رفت و متن پایین منو هم تراز دوطرفه شد.", "<b>۱٫۱۳:</b> نمودار «درصد تحقق در برابر ریسک» چهار بخش نام‌دار، پویانمایی و راهنمای اندازه گرفت و برچسب‌های همهٔ نمودارها در جای درست نشستند.", "<b>۱٫۱۲:</b> منو در صفحه‌های پهن هم جمع می‌شود و انتخاب در مرورگر می‌ماند.", "<b>۱٫۱۱:</b> صفحهٔ راهنما اضافه شد.", "<b>۱٫۱۰:</b> متن‌های بلند گزارش در صفحه‌های پهن دوستونه شدند.", "<b>۱٫۹:</b> فاصله تا هدف ۱۴۰۷، کارنامهٔ دستگاه‌ها، فایل اکسل، پیوند با فیلتر، نقشهٔ واقعی استان، بازبینی کامل داده‌ها.", "<b>۱٫۸:</b> نمایش شمارهٔ نسخه.", "<b>پیش از ۱٫۸:</b> نخستین نسخهٔ هفت‌بخشی، جست‌وجوی فازی، فهرست‌های انتخاب جست‌وجوپذیر، تراز دوطرفهٔ متن‌ها و منوی سمت راست در همهٔ اندازه‌های صفحه."])}`)}
   </div>`;
 }
+
+/* ================= assessment: labelled actions, corrective actions, scenarios, weights ================= */
+// From source/assessment.json (an expert reading of each worksheet's text; no field data). Every action carries a
+// relevance label and an estimated impact in percentage points of its 1407 goal. A reader can override any label;
+// overrides live in this browser and can be exported and imported as a file.
+const REL = [
+  { k: "direct", label: "مستقیم", long: "مستقیم: خودِ شاخص هدف را تغییر می‌دهد", color: "var(--st-good)" },
+  { k: "enabling", label: "زمینه‌ساز", long: "زمینه‌ساز: پیش‌نیاز لازم با رابطهٔ علّی روشن", color: "var(--viz-1)" },
+  { k: "weak", label: "ضعیف", long: "ضعیف: رابطهٔ محتمل ولی سست (همایش، مطالعه، تفاهم‌نامه…)", color: "var(--st-warn)" },
+  { k: "none", label: "بی‌ارتباط", long: "بی‌ارتباط: اثری بر شاخص هدف ندارد", color: "var(--st-none)" },
+  { k: "counter", label: "خلاف هدف", long: "خلاف هدف: به هدف یا به پایداری آسیب می‌زند", color: "var(--st-critical)" },
+];
+const RL = Object.fromEntries(REL.map((r) => [r.k, r]));
+const ATYPE = { investment: "سرمایه‌گذاری و ساخت", operation: "ارائهٔ خدمت", regulation: "مقررات و مجوز", finance: "تأمین مالی", planning: "مطالعه و برنامه‌ریزی", coordination: "جلسه و هماهنگی", capacity: "آموزش و نیروی انسانی", promotion: "ترویج و رویداد", monitoring: "پایش و گزارش" };
+const CONF = { low: "اطمینان کم", mid: "اطمینان متوسط", high: "اطمینان زیاد" };
+const COST = { low: "هزینهٔ کم", mid: "هزینهٔ متوسط", high: "هزینهٔ زیاد" };
+const WCRIT = [["econ", "اقتصاد"], ["water_env", "آب و محیط زیست"], ["social", "اجتماعی"], ["reach", "گسترهٔ اثر"], ["lever", "پیشران دیگر طرح‌ها"], ["urgency", "فوریت"]];
+let LABELS = store.get("yp-labels", {});
+const lkey = (s, kind, i) => `${s.page}|${kind}|${i}`;
+function label(s, kind, i) {   // the reader's label where there is one, else the assessment's
+  const m = s.assess?.[kind]?.find((x) => x.i === i) || null;
+  const u = LABELS[lkey(s, kind, i)];
+  return u ? { ...(m || {}), ...u, manual: true, machine: m } : m;
+}
+// A signed number kept left-to-right inside Persian text (an isolate), so the sign stays in front of the digits.
+const sp = (v) => (v == null || Number.isNaN(v) ? "–" : "\u2066" + (v > 0 ? "+" : v < 0 ? "−" : "") + fa(Math.abs(v)) + "\u2069");
+const relChip = (l) => l ? `<span class="rchip" style="--c:${RL[l.rel]?.color || "var(--st-none)"}"><i></i>${esc(RL[l.rel]?.label || l.rel)} · ${sp(l.impact)}${l.manual ? " ✎" : ""}</span>` : "";
+let scenarioW = store.get("yp-weight", "equal");   // "equal" | "proposed"
+const clamp01 = (v) => Math.max(0, Math.min(100, v));
+function aggregate(list, key, year, weighted) {   // average % of the 1407 goal reached (each project counted up to 100)
+  let a = 0, w = 0;
+  for (const s of list) { const v = s.assess?.[key]?.[year]; if (v == null) continue; const ww = weighted ? s.assess.w : 1; a += clamp01(v) * ww; w += ww; }
+  return w ? a / w : null;
+}
+const reached = (list, key, year) => list.filter((s) => (s.assess?.[key]?.[year] ?? -1) >= 100).length;
+
+function actionStats(list) {
+  const rows = [];
+  for (const s of list) for (const kind of ["done", "remaining"]) s[kind].forEach((t, i) => { const l = label(s, kind, i); if (l) rows.push({ s, kind, i, t, l }); });
+  return rows;
+}
+
+function vAssess() {
+  const L = applyFilters(SHEETS).filter((s) => s.assess);
+  if (!L.length) return emptyAll();
+  const R = actionStats(L), D0 = R.filter((r) => r.kind === "done"), R0 = R.filter((r) => r.kind === "remaining");
+  const parts = (rows) => REL.map((r) => ({ v: rows.filter((x) => x.l.rel === r.k).length, color: r.color, label: r.label }));
+  const share = (rows, ks) => rows.length ? rows.filter((x) => ks.includes(x.l.rel)).length / rows.length * 100 : null;
+  const manual = Object.keys(LABELS).length;
+  const types = Object.keys(ATYPE).map((k) => { const g = R.filter((x) => x.l.type === k); return { label: ATYPE[k], key: k, value: g.length, display: fa(g.length, 0), small: `میانگین اثر ${sp(g.length ? sum(g.map((x) => x.l.impact || 0)) / g.length : null)}`, stack: REL.map((r) => ({ v: g.filter((x) => x.l.rel === r.k).length, color: r.color, label: r.label })) }; }).filter((r) => r.value).sort((a, b) => b.value - a.value);
+  const ags = [...new Set(L.map((s) => s.agency))].map((a) => { const g = D0.filter((x) => x.s.agency === a); return { a, n: g.length, eff: share(g, ["direct", "enabling"]), imp: sum(g.map((x) => x.l.impact || 0)), counter: g.filter((x) => x.l.rel === "counter").length, none: g.filter((x) => x.l.rel === "none").length }; }).filter((x) => x.n).sort((a, b) => (b.eff ?? -1) - (a.eff ?? -1));
+  const shown = R.filter((x) => assessRel.has(x.l.rel)).sort((a, b) => (a.l.impact ?? 0) - (b.l.impact ?? 0));
+  return `<div class="page-head card-head"><div><h2>ارزیابی اقدام‌ها</h2><p>هر اقدام انجام‌شده و باقی‌ماندهٔ ${fa(L.length, 0)} کاربرگ برچسب خورده است: چه اندازه به شاخص هدف همان کاربرگ مربوط است، از چه نوعی است و چند واحد درصد از هدف ۱۴۰۷ را جابه‌جا می‌کند. این داوری سخت‌گیرانه و ماشینی است و فقط بر متن گزارش تکیه دارد، نه بر بازدید میدانی؛ اطمینان هر برچسب کنارش آمده است. روی برچسب هر اقدام در کاربرگ بزنید تا آن را دستی عوض کنید.</p></div>
+    <div class="card-actions"><button type="button" class="icon-btn xl-btn" data-xlsx="actions">دریافت اکسل همهٔ برچسب‌ها</button></div></div>
+  <div class="grid kpis">
+    ${kpi("اقدام برچسب‌خورده", fa(R.length, 0), `${fa(D0.length, 0)} انجام‌شده و ${fa(R0.length, 0)} باقی‌مانده`)}
+    ${kpi("مستقیم", pct(share(R, ["direct"])), "خودِ شاخص هدف را تغییر می‌دهند")}
+    ${kpi("زمینه‌ساز", pct(share(R, ["enabling"])), "پیش‌نیاز روشن برای هدف")}
+    ${kpi("ضعیف یا بی‌ارتباط", pct(share(R, ["weak", "none"])), `${fa(R.filter((x) => x.l.rel === "none").length, 0)} اقدام بی‌ارتباط`)}
+    ${kpi("خلاف هدف", fa(R.filter((x) => x.l.rel === "counter").length, 0), "اقدامی که به هدف آسیب می‌زند")}
+    ${kpi("برچسب دستی شما", fa(manual, 0), "در همین مرورگر ذخیره شده است")}
+  </div>
+  <div class="grid cols-2">
+    <div class="panel"><h3>ارتباط اقدام‌ها با هدف</h3><p class="hint">سهم هر برچسب در اقدام‌های انجام‌شده و باقی‌مانده.</p>${bars([{ label: "انجام‌شده", value: 1, max: 1, stack: parts(D0), display: fa(D0.length, 0) }, { label: "باقی‌مانده", value: 1, max: 1, stack: parts(R0), display: fa(R0.length, 0) }], { max: 1 })}<div class="legend">${REL.map((r) => `<span><i class="sw" style="background:${r.color}"></i>${r.long}</span>`).join("")}</div></div>
+    <div class="panel"><h3>نوع اقدام‌ها</h3><p class="hint">شمار هر نوع و ترکیب ارتباطش با هدف. جلسه، مطالعه و ترویج کم‌اثرترین‌اند مگر به سرمایه‌گذاری بزرگی راه باز کنند.</p>${bars(types)}</div>
+    <div class="panel span-2"><h3>کارایی اقدام‌های دستگاه‌ها</h3><p class="hint">برای اقدام‌های انجام‌شده: چه سهمی مستقیم یا زمینه‌ساز بوده و جمع اثرشان چند واحد درصد از هدف‌ها بوده است.</p>
+      <div class="tbl-wrap"><table><thead><tr><th>دستگاه</th><th>اقدام انجام‌شده</th><th>مستقیم یا زمینه‌ساز</th><th>جمع اثر (واحد درصد)</th><th>بی‌ارتباط</th><th>خلاف هدف</th></tr></thead><tbody>${ags.map((x) => `<tr style="cursor:default"><td>${esc(x.a)}</td><td class="n">${fa(x.n, 0)}</td><td class="n">${pct(x.eff)}</td><td class="n">${sp(x.imp)}</td><td class="n">${fa(x.none, 0)}</td><td class="n">${fa(x.counter, 0)}</td></tr>`).join("")}</tbody></table></div></div>
+  </div>
+  <div class="panel" style="margin-top:14px"><div class="panel-head"><h3 id="alist">اقدام‌ها (${fa(shown.length, 0)})</h3><div class="theme-chips" style="margin:0">${REL.map((r) => `<button type="button" data-arel="${r.k}" aria-pressed="${assessRel.has(r.k)}">${r.label}</button>`).join("")}</div></div>
+    <p class="hint">کم‌اثرترین‌ها بالاتر. با دکمه‌ها برچسب‌های دیگر را هم ببینید.</p>
+    <div class="statements">${shown.slice(0, stmtLimit).map((x) => `<div class="stmt"><span class="kind" style="background:color-mix(in srgb, ${RL[x.l.rel].color} 22%, transparent)">${x.kind === "done" ? "انجام‌شده" : "باقی‌مانده"}</span><div><p>${esc(x.t)}</p><p class="note">${relChip(x.l)} ${esc(ATYPE[x.l.type] || "")} · ${esc(CONF[x.l.conf] || "")} — ${esc(x.l.note || x.l.why || "")}</p><a data-ws="${esc(x.s.id)}" tabindex="0" role="button">${esc(code(x.s))} · ${esc(x.s.title)}</a></div></div>`).join("")}</div>
+    ${shown.length > stmtLimit ? `<p class="note"><button type="button" class="link-btn" data-more="1">نمایش ${fa(Math.min(60, shown.length - stmtLimit), 0)} اقدام دیگر</button></p>` : ""}</div>
+  <div class="panel" style="margin-top:14px"><h3>برچسب‌های دستی</h3><p class="hint">برچسب‌هایی که شما عوض کرده‌اید فقط در همین مرورگر می‌ماند. برای نگه‌داشتن یا فرستادن آن‌ها به همکاران، فایلشان را بگیرید و در مرورگر دیگر وارد کنید.</p>
+    <div class="card-actions"><button type="button" class="icon-btn" data-lab="export">دریافت فایل برچسب‌های دستی (${fa(manual, 0)})</button><label class="icon-btn" for="lab-in" style="cursor:pointer">واردکردن فایل برچسب‌ها</label><input type="file" id="lab-in" accept="application/json,.json" hidden><button type="button" class="icon-btn" data-lab="clear">پاک کردن همهٔ برچسب‌های دستی</button></div></div>`;
+}
+let assessRel = new Set(["counter", "none"]);
+
+function vScenario() {
+  const L = applyFilters(SHEETS).filter((s) => s.assess);
+  if (!L.length) return emptyAll();
+  const W = scenarioW === "proposed";
+  const Y = ["1405", "1406", "1407"];
+  const cur = (list) => { let a = 0, w = 0; for (const s of list) { const v = s.gap?.progress; if (v == null) continue; const ww = W ? s.assess.w : 1; a += clamp01(v) * ww; w += ww; } return w ? a / w : null; };
+  const series = [
+    { label: "با روند فعلی", values: { 1404: cur(L), ...Object.fromEntries(Y.map((y) => [y, aggregate(L, "base", y, W)])) }, color: "var(--st-critical)" },
+    { label: "با اقدامات اصلاحی", values: { 1404: cur(L), ...Object.fromEntries(Y.map((y) => [y, aggregate(L, "fix", y, W)])) }, color: "var(--st-good)" },
+  ];
+  const T = L.filter((s) => s.set === "t");
+  const areas = [...new Set(L.map((s) => s.area))].map((a) => { const g = L.filter((s) => s.area === a); const b = aggregate(g, "base", "1407", W), f = aggregate(g, "fix", "1407", W); return { label: a, key: a, value: f ?? 0, display: pct(f), small: `روند فعلی ${pct(b)}`, stack: [{ v: b ?? 0, color: "var(--st-critical)", label: "روند فعلی" }, { v: Math.max(0, (f ?? 0) - (b ?? 0)), color: "var(--st-good)", label: "افزوده با اقدامات اصلاحی" }] }; }).sort((a, b) => b.value - a.value);
+  const rows = L.slice().sort((a, b) => ((b.assess.fix?.["1407"] ?? 0) - (b.assess.base?.["1407"] ?? 0)) * (W ? b.assess.w : 1) - ((a.assess.fix?.["1407"] ?? 0) - (a.assess.base?.["1407"] ?? 0)) * (W ? a.assess.w : 1));
+  const wTop = L.slice().sort((a, b) => b.assess.w - a.assess.w).slice(0, 15);
+  const yr = (y) => faDigits(y);
+  return `<div class="page-head card-head"><div><h2>سناریو و پیش‌بینی تا ۱۴۰۷</h2><p>دو سناریو برای هر پروژه: «روند فعلی»، یعنی اگر سرعت تا امروز ادامه یابد (از روی عددهای خود کاربرگ و با فرمول؛ جایی که عدد نبود، با داوری کارشناسی)، و «اقدامات اصلاحی»، یعنی اگر اقدام‌های پیشنهادی همان پروژه انجام شود. عدد هر سال، درصدِ رسیدن به هدف برنامه (۱۴۰۷) در پایان آن سال است. در میانگین‌ها، هر پروژه حداکثر ۱۰۰٪ به حساب می‌آید تا یک پروژهٔ پیش‌افتاده کمبود بقیه را نپوشاند.</p></div>
+    <div class="card-actions"><div class="seg" role="group" aria-label="وزن پروژه‌ها"><button type="button" data-wmode="equal" aria-pressed="${!W}">وزن برابر</button><button type="button" data-wmode="proposed" aria-pressed="${W}">وزن پیشنهادی</button></div><button type="button" class="icon-btn xl-btn" data-xlsx="scenario">دریافت اکسل</button></div></div>
+  <div class="grid kpis">
+    ${Y.map((y) => kpi(`پایان ${yr(y)}`, `${pct(aggregate(L, "base", y, W))} ← ${pct(aggregate(L, "fix", y, W))}`, `روند فعلی ← با اقدامات اصلاحی`)).join("")}
+    ${kpi("پروژهٔ محقق تا ۱۴۰۷", `${fa(reached(L, "base", "1407"), 0)} ← ${fa(reached(L, "fix", "1407"), 0)}`, `از ${fa(L.length, 0)} پروژه`)}
+    ${kpi("هدف کمی محقق تا ۱۴۰۷", `${fa(reached(T, "base", "1407"), 0)} ← ${fa(reached(T, "fix", "1407"), 0)}`, `از ${fa(T.length, 0)} هدف کمی`)}
+  </div>
+  <div class="grid cols-2">
+    <div class="panel"><h3>میانگین تحقق هدف‌های برنامه (${W ? "وزن پیشنهادی" : "وزن برابر"})</h3><p class="hint">نقطهٔ ۱۴۰۴ وضع امروز است (پروژه‌های دارای عدد). خط قرمز ادامهٔ روند فعلی و خط سبز با اقدامات اصلاحی است.</p>${lineChart(series, { years: ["1404", "1405", "1406", "1407"], mark: "1404", unit: "٪", height: 230 })}<div class="legend">${series.map((x) => `<span><i class="sw line" style="background:${x.color}"></i>${x.label}</span>`).join("")}</div></div>
+    <div class="panel"><h3>تحقق ۱۴۰۷ به تفکیک حوزه</h3><p class="hint">قرمز با روند فعلی، سبز افزودهٔ اقدامات اصلاحی.</p>${bars(areas, { max: 100, onClick: "area" })}</div>
+    <div class="panel span-2"><h3>وزن پیشنهادی پروژه‌ها</h3><p class="hint">هر پروژه در شش معیار از ۱ تا ۵ نمره گرفته است: ${WCRIT.map(([, l]) => l).join("، ")}. وزن نسبی = جمع نمره‌ها تقسیم بر میانگین همه؛ یعنی وزن ۱ یک پروژهٔ میانه است و وزن ۲ دو برابر آن به حساب می‌آید. پانزده پروژهٔ پروزن:</p>
+      ${bars(wTop.map((s) => ({ label: s.title, sub: code(s) + " · " + s.agency, key: s.id, value: s.assess.w, display: fa(s.assess.w), color: "var(--sand)", tip: WCRIT.map(([k, l]) => [l, fa(s.assess.weight[k], 0)]) })), {})}</div>
+  </div>
+  <div class="panel" style="margin-top:14px"><h3>جدول پروژه‌ها</h3><p class="hint">به ترتیب بیشترین افزوده با اقدامات اصلاحی${W ? " (ضرب در وزن)" : ""}. «مبنا» نشان می‌دهد روند فعلی از عدد کاربرگ آمده یا از داوری.</p>
+    <div class="tbl-wrap"><table><thead><tr><th>شماره</th><th>پروژه</th><th>وزن</th><th>مبنا</th>${Y.map((y) => `<th>روند ${yr(y)}</th>`).join("")}${Y.map((y) => `<th>اصلاحی ${yr(y)}</th>`).join("")}<th>افزوده ۱۴۰۷</th></tr></thead>
+    <tbody>${rows.map((s) => { const a = s.assess; return `<tr data-ws="${esc(s.id)}" tabindex="0"><td class="n">${esc(code(s))}</td><td><div class="t">${esc(s.title)}</div><small>${esc(s.agency)}</small></td><td class="n">${fa(a.w)}</td><td>${a.base_basis === "judgement" ? "داوری" : "عدد"}</td>${Y.map((y) => `<td class="n">${pct(a.base?.[y])}</td>`).join("")}${Y.map((y) => `<td class="n">${pct(a.fix?.[y])}</td>`).join("")}<td class="n">${sp((a.fix?.["1407"] ?? 0) - (a.base?.["1407"] ?? 0))}</td></tr>`; }).join("")}</tbody></table></div></div>`;
+}
+const code = (s) => (s.set === "t" ? `هدف ${fa(s.no, 0)}` : `کاربرگ ${fa(s.no, 0)}`);
+
+// Worksheet drawer: the assessment panel, and the labelled action lists with an inline editor.
+function assessPanel(s) {
+  const a = s.assess; if (!a) return "";
+  const D0 = s.done.map((_, i) => label(s, "done", i)).filter(Boolean), R0 = s.remaining.map((_, i) => label(s, "remaining", i)).filter(Boolean);
+  const ser = [{ label: "روند فعلی", values: { 1404: s.gap?.progress ?? null, ...a.base }, color: "var(--st-critical)" }, { label: "با اقدامات اصلاحی", values: { 1404: s.gap?.progress ?? null, ...a.fix }, color: "var(--st-good)" }];
+  const dropText = (d) => { const arr = d.kind === "done" ? s.done : s.remaining; return arr[d.i] ?? ""; };
+  return `<div class="panel assess-box"><div class="panel-head"><h3>ارزیابی و پیشنهاد</h3><span class="tag">وزن پیشنهادی ${fa(a.w)}</span></div>
+    <p class="gap-text">${esc(a.summary || "")}</p>
+    <div class="grid kpis" style="grid-template-columns:repeat(auto-fit,minmax(130px,1fr));margin:8px 0">${kpi("اثر اقدامات انجام‌شده", sp(sum(D0.map((x) => x.impact || 0))), "واحد درصد از هدف ۱۴۰۷")}${kpi("اثر باقی‌مانده‌ها", sp(sum(R0.map((x) => x.impact || 0))), "اگر همه انجام شوند")}${kpi("۱۴۰۷ با روند فعلی", pct(a.base?.["1407"]), a.base_basis === "judgement" ? "برآورد با داوری" : "از عدد کاربرگ")}${kpi("۱۴۰۷ با اقدامات اصلاحی", pct(a.fix?.["1407"]), `افزوده ${sp((a.fix?.["1407"] ?? 0) - (a.base?.["1407"] ?? 0))}`)}</div>
+    ${lineChart(ser, { years: ["1404", "1405", "1406", "1407"], mark: "1404", unit: "٪", height: 170 })}<div class="legend">${ser.map((x) => `<span><i class="sw line" style="background:${x.color}"></i>${x.label}</span>`).join("")}</div>
+    ${a.reconcile ? `<p class="note">${esc(a.reconcile)}</p>` : ""}${a.base_note ? `<p class="note">${esc(a.base_note)}</p>` : ""}
+    ${(a.recommend || []).length ? `<h4 class="sub-h">اقدام‌های اصلاحی پیشنهادی</h4><ol class="rec">${a.recommend.map((r) => `<li><b>${esc(r.action)}</b><div class="m"><span class="tag">${esc(r.owner || "")}</span><span class="tag">آغاز ${faDigits(String(r.start || ""))}</span><span class="tag">${esc(COST[r.cost] || "")}</span><span class="tag">افزوده تا ۱۴۰۷: ${sp(r.gain?.["1407"])} واحد درصد</span><span class="tag">${esc(CONF[r.conf] || "")}</span></div><p class="note">${esc(r.why || "")}</p></li>`).join("")}</ol>` : ""}
+    ${(a.drop || []).length ? `<h4 class="sub-h">حذف یا جایگزینی</h4><ul class="drop">${a.drop.map((d) => `<li><s>${esc(dropText(d))}</s><p class="note">${esc(d.reason || "")}</p>${d.replace ? `<p><b>به‌جای آن:</b> ${esc(d.replace)}</p>` : ""}</li>`).join("")}</ul>` : ""}
+    <div class="chips-row" style="margin:10px 0 0">${WCRIT.map(([k, l]) => `<span class="tag">${l}: ${fa(a.weight[k], 0)} از ۵</span>`).join("")}</div>${a.w_note ? `<p class="note">${esc(a.w_note)}</p>` : ""}
+  </div>`;
+}
+function labelledList(title, s, kind) {
+  const all = s[kind + "All"] || [];
+  if (!all.length) return "";
+  let i = -1;
+  const items = all.map((x) => {
+    if (x.startsWith("§")) return `<li class="sub">${esc(x.slice(1))}</li>`;
+    i++; const l = label(s, kind, i);
+    return `<li data-li="${lkey(s, kind, i)}">${esc(x)} ${l ? `<button type="button" class="rbtn" data-lbl="${lkey(s, kind, i)}" title="${esc((l.why || "") + (l.note ? " — " + l.note : ""))}" aria-label="برچسب این اقدام؛ برای ویرایش بزنید">${relChip(l)}</button>` : ""}</li>`;
+  }).join("");
+  return `<div class="sec"><h3>${esc(title)} <span class="n">${fa(all.filter((x) => !x.startsWith("§")).length, 0)} بند</span></h3><ul>${items}</ul></div>`;
+}
+function openLabelEditor(btn) {
+  document.querySelectorAll(".lbl-ed").forEach((e) => e.remove());
+  const [pg, kind, si] = btn.dataset.lbl.split("|"); const s = SHEETS.find((x) => x.page === +pg); const i = +si;
+  const l = label(s, kind, i) || {};
+  const ed = document.createElement("div"); ed.className = "lbl-ed";
+  ed.innerHTML = `<div class="seg" role="group" aria-label="ارتباط با هدف">${REL.map((r) => `<button type="button" data-er="${r.k}" aria-pressed="${l.rel === r.k}">${r.label}</button>`).join("")}</div>
+    <label>اثر بر هدف ۱۴۰۷ (واحد درصد، می‌تواند منفی باشد) <input type="number" step="0.1" value="${l.impact ?? 0}" data-ei></label>
+    <label>یادداشت <input type="text" value="${esc(l.note || "")}" data-en placeholder="دلیل تغییر"></label>
+    ${l.machine || !l.manual ? `<p class="note">برچسب ماشینی: ${esc(RL[(l.machine || l).rel]?.label || "")} · ${sp((l.machine || l).impact)} — ${esc((l.machine || l).why || "")}</p>` : ""}
+    <div class="card-actions"><button type="button" class="icon-btn xl-btn" data-es>ذخیره</button>${l.manual ? `<button type="button" class="icon-btn" data-ex>بازگشت به برچسب ماشینی</button>` : ""}<button type="button" class="icon-btn" data-ec>بستن</button></div>`;
+  let rel = l.rel;
+  ed.addEventListener("click", (e) => {
+    const r = e.target.closest("[data-er]"); if (r) { rel = r.dataset.er; ed.querySelectorAll("[data-er]").forEach((b) => b.setAttribute("aria-pressed", String(b === r))); return; }
+    if (e.target.closest("[data-es]")) { LABELS[btn.dataset.lbl] = { rel, impact: +ed.querySelector("[data-ei]").value || 0, note: ed.querySelector("[data-en]").value.trim(), t: Date.now() }; store.set("yp-labels", LABELS); refreshDrawer(s); toast("برچسب دستی ذخیره شد."); return; }
+    if (e.target.closest("[data-ex]")) { delete LABELS[btn.dataset.lbl]; store.set("yp-labels", LABELS); refreshDrawer(s); toast("برچسب ماشینی برگشت."); return; }
+    if (e.target.closest("[data-ec]")) ed.remove();
+  });
+  btn.closest("li").after(ed);
+  ed.querySelector("[data-er]")?.focus();
+}
+function refreshDrawer(s) { const y = drawer.scrollTop; openSheet(s.id, true); drawer.scrollTop = y; }
 
 let agencyIdx = 0;
 const AGENCIES = () => [...new Set(SHEETS.map((s) => s.agency))].sort((a, b) => a.localeCompare(b, "fa"));
@@ -1477,7 +1668,7 @@ function vAgencyCard() {
   </div>`;
 }
 
-const VIEWS = { overview: vOverview, targets: vTargets, gap: vGap, agency: vAgencyCard, guide: vGuide, explorer: vExplorer, agencies: vAgencies, counties: vCounties, risks: vRisks, analysis: vAnalysis };
+const VIEWS = { overview: vOverview, targets: vTargets, gap: vGap, agency: vAgencyCard, guide: vGuide, assess: vAssess, scenario: vScenario, explorer: vExplorer, agencies: vAgencies, counties: vCounties, risks: vRisks, analysis: vAnalysis };
 function renderView() {
   document.getElementById("page-title").textContent = VIEW_NAMES[view];
   document.title = "رادار یزد پایدار";
@@ -1494,6 +1685,14 @@ document.getElementById("view").addEventListener("click", (e) => {
   const so = t.closest("[data-sort]"); if (so) { const k = so.dataset.sort; sortState = { key: k, dir: sortState.key === k ? -sortState.dir : (COLS.find((c) => c.key === k).n ? -1 : 1) }; store.set("yp-sort", sortState); renderView(); return; }
   const cty = t.closest("[data-county]"); if (cty) { const c = cty.dataset.county; F.county.has(c) ? F.county.delete(c) : (F.county.clear(), F.county.add(c)); changed(); return; }
   const me = t.closest("[data-metric]"); if (me) { mapMetric = me.dataset.metric; renderView(); return; }
+  const ar = t.closest("[data-arel]"); if (ar) { const k = ar.dataset.arel; assessRel.has(k) ? assessRel.delete(k) : assessRel.add(k); stmtLimit = 60; renderView(); document.getElementById("alist")?.scrollIntoView({ block: "start" }); return; }
+  const wm = t.closest("[data-wmode]"); if (wm) { scenarioW = wm.dataset.wmode; store.set("yp-weight", scenarioW); renderView(); return; }
+  const lab = t.closest("[data-lab]");
+  if (lab) {
+    if (lab.dataset.lab === "export") download(new Blob([JSON.stringify({ app: "yazd-paydar", version: APP_VERSION.n, exported: new Date().toISOString(), labels: LABELS }, null, 1)], { type: "application/json" }), "yazd-paydar-labels.json");
+    else if (lab.dataset.lab === "clear") { const n = Object.keys(LABELS).length; if (n && lab.dataset.sure !== "1") { lab.dataset.sure = "1"; lab.textContent = `برای پاک کردن ${fa(n, 0)} برچسب دوباره بزنید`; return; } LABELS = {}; store.set("yp-labels", LABELS); renderView(); toast("برچسب‌های دستی پاک شد."); }
+    return;
+  }
   const gq = t.closest("[data-guide-q]"); if (gq) { setQuery(gq.dataset.guideQ); return; }
   const gt = t.closest("[data-gto]"); if (gt) { e.preventDefault(); document.getElementById(gt.dataset.gto)?.scrollIntoView({ behavior: "smooth", block: "start" }); return; }
   const gf = t.closest("[data-gapf]"); if (gf) { gapFilter = gf.dataset.gapf || null; renderView(); return; }
@@ -1502,6 +1701,8 @@ document.getElementById("view").addEventListener("click", (e) => {
     const k = xl.dataset.xlsx, L = applyFilters(SHEETS);
     if (k === "gap") XLSX.gap(gapFilter ? L.filter((s) => s.gap?.status === gapFilter) : L);
     else if (k === "risks") XLSX.statements(L);
+    else if (k === "actions") XLSX.actions(L.filter((s) => s.assess));
+    else if (k === "scenario") XLSX.scenario(L.filter((s) => s.assess));
     else if (k === "agency") { const st = agencyStats()[agencyIdx]; XLSX.sheets(st.g, "کارنامه " + st.a, `yazd-paydar-agency-${agencyIdx + 1}.xlsx`); }
     else { const col = COLS.find((c) => c.key === sortState.key) || COLS[0]; XLSX.sheets(L.slice().sort((a, b) => { const x = col.get(a), y = col.get(b); return (x < y ? -1 : x > y ? 1 : 0) * sortState.dir; }), "کاربرگ‌ها"); }
     return;
@@ -1511,6 +1712,14 @@ document.getElementById("view").addEventListener("click", (e) => {
   if (t.closest("[data-more]")) { const y = scrollY; stmtLimit += 60; renderView(); scrollTo({ top: y }); return; }
   const thk = t.closest("[data-theme-k]"); if (thk) { riskTheme = thk.dataset.themeK || null; stmtLimit = 60; renderView(); document.getElementById("stmts")?.scrollIntoView({ behavior: "smooth", block: "start" }); return; }
   if (t.closest("[data-clear-all]")) { F.set = "all"; F.q = ""; PICKERS.forEach((p) => F[p.key].clear()); changed(); }
+});
+document.getElementById("view").addEventListener("change", (e) => {
+  if (e.target.id !== "lab-in" || !e.target.files?.[0]) return;
+  e.target.files[0].text().then((txt) => {
+    const j = JSON.parse(txt); const L = j.labels || j; let n = 0;
+    for (const [k, v] of Object.entries(L)) if (/^\d+\|(done|remaining)\|\d+$/.test(k) && v && RL[v.rel]) { LABELS[k] = { rel: v.rel, impact: +v.impact || 0, note: String(v.note || ""), t: v.t || Date.now() }; n++; }
+    store.set("yp-labels", LABELS); renderView(); toast(`${fa(n, 0)} برچسب دستی وارد شد.`);
+  }).catch(() => toast("این فایل برچسب‌های رادار نیست."));
 });
 document.getElementById("view").addEventListener("keydown", (e) => { if ((e.key === "Enter" || e.key === " ") && e.target.matches("[role=button],[data-ws],[data-county]")) { e.preventDefault(); e.target.click(); } });
 
@@ -1537,14 +1746,15 @@ function openSheet(id, fromHash) {
   const sec = (label, arr) => arr && arr.length ? `<div class="sec"><h3>${esc(label)} <span class="n">${fa(arr.filter((x) => !x.startsWith("§")).length, 0)} بند</span></h3><ul>${arr.map((x) => x.startsWith("§") ? `<li class="sub">${esc(x.slice(1))}</li>` : `<li>${esc(x)}</li>`).join("")}</ul></div>` : "";
   const an = s.analysis;
   drawer.innerHTML = `
-    <div class="drawer-head"><div><div class="eyebrow">${s.set === "t" ? "کاربرگ هدف کمی" : "کاربرگ " + esc(s.scope || "بخشی")} · صفحهٔ ${fa(s.page, 0)} گزارش</div><h2 id="dr-title">${esc(s.title)}</h2></div>
+    <div class="drawer-head"><div><div class="eyebrow">${s.set === "t" ? `هدف کمی ${fa(s.no, 0)} از ۲۹` : `کاربرگ ${esc(s.scope || "بخشی")} ${fa(s.no, 0)} از ۱۳۱`} · صفحهٔ ${fa(s.page, 0)} گزارش</div><h2 id="dr-title">${esc(s.title)}</h2></div>
       <button class="icon-btn" type="button" id="dr-close" aria-label="بستن"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div>
     <div class="chips-row">${pill(s.status)}<span class="tag">${esc(s.area)}</span><span class="tag">${esc(s.agency)}</span>${s.unit ? `<span class="tag">واحد: ${esc(s.unit)}</span>` : ""}${s.quant ? '<span class="tag">کمی</span>' : ""}${s.qual ? '<span class="tag">کیفی</span>' : ""}${s.project ? '<span class="tag">طرح</span>' : ""}${s.activity ? '<span class="tag">فعالیت</span>' : ""}<span class="tag">${esc(FUNDS.find((f) => f.k === s.fund)?.label || "")}</span></div>
     <div class="grid kpis" style="grid-template-columns:repeat(auto-fit,minmax(140px,1fr))">${kpi("درصد تحقق هدف ۱۴۰۴", pct(s.ach1404))}${kpi("درصد تحقق هدف برنامه", pct(s.achProg))}${kpi("اقدام انجام‌شده", fa(s.done.length, 0), `${fa(s.remaining.length, 0)} باقی‌مانده`)}${kpi("ریسک و مانع", fa(s.risks.length + s.obstacles.length, 0))}</div>
     ${flagText(s).map((t) => `<p class="flag">⚠ ${t}</p>`).join("")}
+    ${assessPanel(s)}
     ${s.gap ? `<div class="panel gap-box"><div class="panel-head"><h3>فاصله تا هدف ${faDigits(String(s.gap.goalYear))}</h3>${gpill(s.gap.status)}</div><p class="gap-text">${esc(gapText(s))}</p></div>` : ""}
     ${inds.map((ind) => { const ser = seriesOf(s, ind); return `<div class="panel" style="margin-top:10px"><h3>${ind ? esc(ind) : "روند عملکرد و هدف"}</h3><p class="hint">سال‌های برنامه، ۱۴۰۲ (پایه) تا ۱۴۰۷؛ ستون رنگی سال ۱۴۰۴ است.</p>${lineChart(ser, { height: 210 })}<div class="legend">${ser.map((x) => `<span><i class="sw line" style="background:${x.color}"></i>${esc(x.label)}</span>`).join("")}</div>${numTable(ind)}</div>`; }).join("")}
-    ${sec("اقدامات انجام‌شده", s.doneAll)}${sec("اقدامات باقی‌مانده", s.remainingAll)}${sec("ریسک‌ها", s.risksAll)}${sec("موانع", s.obstaclesAll)}${sec("علل موفقیت", s.successAll)}${sec("ملاحظات", s.notesAll)}
+    ${labelledList("اقدامات انجام‌شده", s, "done")}${labelledList("اقدامات باقی‌مانده", s, "remaining")}${sec("ریسک‌ها", s.risksAll)}${sec("موانع", s.obstaclesAll)}${sec("علل موفقیت", s.successAll)}${sec("ملاحظات", s.notesAll)}
     ${(s.other || []).map((o) => sec(o.label, o.items)).join("")}
     ${s.footnotes?.length ? `<div class="sec"><h3>پانویس‌ها</h3><ul>${s.footnotes.map((x) => `<li class="note">${esc(x)}</li>`).join("")}</ul></div>` : ""}
     ${an ? `<div class="sec"><h3>تبیین گزارش (بخش ۷)</h3><div class="prose" style="font-size:13.5px">${esc(an.text).split(/\n+/).map((p) => `<p>${p}</p>`).join("")}</div></div>` : ""}
@@ -1560,7 +1770,11 @@ function closeDrawer() {
   lastFocus?.focus?.();
 }
 scrim.addEventListener("click", closeDrawer);
-drawer.addEventListener("click", (e) => { if (e.target.closest("#dr-close")) closeDrawer(); });
+drawer.addEventListener("click", (e) => {
+  if (e.target.closest("#dr-close")) { closeDrawer(); return; }
+  const lb = e.target.closest("[data-lbl]"); if (lb) { openLabelEditor(lb); return; }
+  const w = e.target.closest("[data-ws]"); if (w && w.closest(".drawer")) openSheet(w.dataset.ws);
+});
 
 /* ================= nav, theme, routing ================= */
 function renderNav() {
