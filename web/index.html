@@ -155,6 +155,11 @@ body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-a
 .kpi { background: var(--surface); border: 1px solid var(--border); border-radius: 14px; padding: 14px 16px; display: flex; flex-direction: column; gap: 2px; min-width: 0; }
 .kpi > span:first-child { font-size: 12.5px; font-weight: 600; color: var(--muted); }
 .kpi b { font-size: 27px; font-weight: 800; line-height: 1.35; overflow-wrap: anywhere; }
+.target-outlook { margin-bottom: 14px; }
+.target-outlook .grid { margin-block: 10px; }
+.target-outlook small { display: block; color: var(--muted); }
+.target-outlook summary { cursor: pointer; color: var(--accent); }
+.target-outlook details { margin-top: 8px; }
 .scenario-values { margin: 4px 0; }
 .scenario-values div { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; }
 .scenario-values dt { color: var(--muted); font-size: 12px; }
@@ -480,7 +485,7 @@ function hideSplash(now) {
 document.getElementById("splash")?.addEventListener("click", () => hideSplash(true));
 addEventListener("keydown", (e) => { if (document.getElementById("splash") && !document.getElementById("splash").classList.contains("done")) hideSplash(true); }, { once: true });
 // Release number and date, shown at the foot of every page. Raise it with every change that is published.
-const APP_VERSION = { n: "2.3", date: "۱۴۰۵/۰۹/۱۰" };
+const APP_VERSION = { n: "2.4", date: "۱۴۰۵/۰۹/۱۰" };
 /* ================= helpers ================= */
 const NF = new Intl.NumberFormat("fa-IR", { maximumFractionDigits: 1 });
 const weightFormat = new Intl.NumberFormat("fa-IR", { maximumFractionDigits: 3 });
@@ -1652,7 +1657,7 @@ function vGuide() {
   ${sec("outputs", "اکسل، چاپ و پیوند", li(["<b>دریافت اکسل:</b> در کاوشگر، فاصله تا هدف، ریسک‌ها و کارنامهٔ دستگاه‌ها. فایل راست‌به‌چپ است، سطر عنوانش ثابت می‌ماند و ستون‌ها فیلتر دارند. در هر بخش، همان کاربرگ‌هایی که با فیلترها روی صفحه‌اند در فایل می‌آیند.", "<b>چاپ یا ذخیرهٔ پی‌دی‌اف:</b> در کارنامهٔ هر دستگاه. منو و فیلترها در چاپ پنهان می‌شوند و صفحه برای برگهٔ A4 آماده می‌شود.", "<b>پیوند:</b> دکمهٔ «پیوند» در بالای صفحه نشانی همین نما را با همهٔ فیلترهایش کپی می‌کند. هر کس آن را باز کند، همین را می‌بیند. هر کاربرگ هم نشانی جداگانه‌ای دارد که با باز کردنش در نوار نشانی دیده می‌شود."]))}
   ${sec("data", "منبع داده و محدودیت‌ها", li([`منبع: ${esc(D.meta.source)}؛ ${esc(D.meta.publisher)}، ${esc(D.meta.date)}.`, "کاربرگ‌ها از روی تصویر صفحه‌های گزارش خوانده شده‌اند و همهٔ ۱۶۰ کاربرگ یک بار دیگر خانه‌به‌خانه با گزارش مقایسه شده‌اند.", "موضوع‌بندی ریسک‌ها و موانع ماشینی است و با واژه‌های کلیدی انجام شده؛ جای داوری کارشناس را نمی‌گیرد.", "برای دو کاربرگ (صفحه‌های ۲۰۷ و ۲۰۸)، پیوست گزارش شهرستانی نام نبرده است.", `مرز شهرستان‌ها: ${esc(D.map.attribution)}`]))}
   ${sec("keys", "میان‌برها", li(["<b>/</b> رفتن به کادر جست‌وجو", "<b>↑ و ↓</b> جابه‌جایی میان نتیجه‌های جست‌وجو، و <b>Enter</b> برای باز کردن نتیجه", "<b>Esc</b> بستن کاربرگ، فهرست یا منو", "دکمهٔ پوسته در بالای صفحه میان پوستهٔ سیستم، روشن و تیره می‌چرخد.", "دکمهٔ «جمع کردن منو» پایین منو، منو را به ستونی از نمادها تبدیل می‌کند تا جای بیشتری برای داشبورد بماند. نام هر بخش با نگه‌داشتن نشانگر روی نمادش دیده می‌شود."]))}
-  ${sec("versions", "نسخه‌ها", `<p>شمارهٔ نسخه پایین هر صفحه آمده است. هر تغییر منتشرشده، این شماره را یک پله بالا می‌برد.</p>${li(["<b>۲٫۳</b> نمایش جداگانهٔ روند فعلی و اقدامات اصلاحی در کارت‌های سناریو و افزایش زمان پویانمایی آغازین.", "<b>۲٫۲</b> ارزیابی مستقل کدکس برای ارتباط و اثر اقدام‌ها و وزن کاربرگ‌ها.", "<b>۲٫۱</b> مرتب‌سازی و فیلتر ستونی در همهٔ جدول‌ها.", "<b>۲٫۰:</b> ارزیابی همهٔ اقدام‌ها (ارتباط، نوع و اثر هر اقدام، با امکان برچسب دستی)، اقدام‌های اصلاحی و جایگزین، سناریوهای ۱۴۰۵ تا ۱۴۰۷ با روند فعلی و با اقدامات اصلاحی، وزن پیشنهادی پروژه‌ها و شمارهٔ رسمی هر کاربرگ.", "<b>۱٫۱۴:</b> لوگوی رادار و پویانمایی ورود. دکمهٔ جمع کردن منو به پایین منو رفت و متن پایین منو هم تراز دوطرفه شد.", "<b>۱٫۱۳:</b> نمودار «درصد تحقق در برابر ریسک» چهار بخش نام‌دار، پویانمایی و راهنمای اندازه گرفت و برچسب‌های همهٔ نمودارها در جای درست نشستند.", "<b>۱٫۱۲:</b> منو در صفحه‌های پهن هم جمع می‌شود و انتخاب در مرورگر می‌ماند.", "<b>۱٫۱۱:</b> صفحهٔ راهنما اضافه شد.", "<b>۱٫۱۰:</b> متن‌های بلند گزارش در صفحه‌های پهن دوستونه شدند.", "<b>۱٫۹:</b> فاصله تا هدف ۱۴۰۷، کارنامهٔ دستگاه‌ها، فایل اکسل، پیوند با فیلتر، نقشهٔ واقعی استان، بازبینی کامل داده‌ها.", "<b>۱٫۸:</b> نمایش شمارهٔ نسخه.", "<b>پیش از ۱٫۸:</b> نخستین نسخهٔ هفت‌بخشی، جست‌وجوی فازی، فهرست‌های انتخاب جست‌وجوپذیر، تراز دوطرفهٔ متن‌ها و منوی سمت راست در همهٔ اندازه‌های صفحه."])}`)}
+  ${sec("versions", "نسخه‌ها", `<p>شمارهٔ نسخه پایین هر صفحه آمده است. هر تغییر منتشرشده، این شماره را یک پله بالا می‌برد.</p>${li(["<b>۲٫۴</b> شمار و فهرست اهداف کمی با تحقق پیش‌بینی‌شدهٔ بیش از ۹۰٪ تا پایان ۱۴۰۷.", "<b>۲٫۳</b> نمایش جداگانهٔ روند فعلی و اقدامات اصلاحی در کارت‌های سناریو و افزایش زمان پویانمایی آغازین.", "<b>۲٫۲</b> ارزیابی مستقل کدکس برای ارتباط و اثر اقدام‌ها و وزن کاربرگ‌ها.", "<b>۲٫۱</b> مرتب‌سازی و فیلتر ستونی در همهٔ جدول‌ها.", "<b>۲٫۰:</b> ارزیابی همهٔ اقدام‌ها (ارتباط، نوع و اثر هر اقدام، با امکان برچسب دستی)، اقدام‌های اصلاحی و جایگزین، سناریوهای ۱۴۰۵ تا ۱۴۰۷ با روند فعلی و با اقدامات اصلاحی، وزن پیشنهادی پروژه‌ها و شمارهٔ رسمی هر کاربرگ.", "<b>۱٫۱۴:</b> لوگوی رادار و پویانمایی ورود. دکمهٔ جمع کردن منو به پایین منو رفت و متن پایین منو هم تراز دوطرفه شد.", "<b>۱٫۱۳:</b> نمودار «درصد تحقق در برابر ریسک» چهار بخش نام‌دار، پویانمایی و راهنمای اندازه گرفت و برچسب‌های همهٔ نمودارها در جای درست نشستند.", "<b>۱٫۱۲:</b> منو در صفحه‌های پهن هم جمع می‌شود و انتخاب در مرورگر می‌ماند.", "<b>۱٫۱۱:</b> صفحهٔ راهنما اضافه شد.", "<b>۱٫۱۰:</b> متن‌های بلند گزارش در صفحه‌های پهن دوستونه شدند.", "<b>۱٫۹:</b> فاصله تا هدف ۱۴۰۷، کارنامهٔ دستگاه‌ها، فایل اکسل، پیوند با فیلتر، نقشهٔ واقعی استان، بازبینی کامل داده‌ها.", "<b>۱٫۸:</b> نمایش شمارهٔ نسخه.", "<b>پیش از ۱٫۸:</b> نخستین نسخهٔ هفت‌بخشی، جست‌وجوی فازی، فهرست‌های انتخاب جست‌وجوپذیر، تراز دوطرفهٔ متن‌ها و منوی سمت راست در همهٔ اندازه‌های صفحه."])}`)}
   </div>`;
 }
 
@@ -1744,6 +1749,24 @@ function scenarioCard(title, current, corrected, detail) {
     <dl class="scenario-values"><div><dt>با روند فعلی</dt><dd>${current}</dd></div>
     <div><dt>با اقدامات اصلاحی</dt><dd>${corrected}</dd></div></dl><small>${detail}</small></div>`;
 }
+function targetOutlook(targets) {
+  if (!targets.length) return '<div class="panel"><h3>اهداف کمی تا پایان ۱۴۰۷</h3><p class="hint">در انتخاب فعلی هدف کمی وجود ندارد.</p></div>';
+  const above90 = (s, scenario) => s.assess[scenario]?.["1407"] > 90;
+  const aboveEither = targets.filter((s) => above90(s, "base") || above90(s, "fix"));
+  const improved = targets.filter((s) => {
+    const current = s.assess.base?.["1407"], corrected = s.assess.fix?.["1407"];
+    return current != null && corrected != null && corrected > current;
+  });
+  const below = improved.filter((s) => !above90(s, "fix")).length;
+  return `<section class="panel target-outlook"><h3>پیش‌بینی برای ${fa(targets.length, 0)} هدف کمی تا پایان ۱۴۰۷</h3>
+    <div class="grid cols-2">
+      ${scenarioCard("بیش از ۹۰٪ تحقق", fa(targets.filter((s) => above90(s, "base")).length, 0), fa(targets.filter((s) => above90(s, "fix")).length, 0), "تعداد هدف‌ها، شامل هدف‌های کاملاً محقق")}
+      ${scenarioCard("تحقق کامل", fa(reached(targets, "base", "1407"), 0), fa(reached(targets, "fix", "1407"), 0), "تعداد هدف‌ها با تحقق ۱۰۰٪ یا بیشتر")}
+    </div>
+    <p>با اجرای اقدامات اصلاحی، درصد تحقق پیش‌بینی‌شده برای ${fa(improved.length, 0)} هدف بالاتر می‌رود.${below ? ` از این تعداد، ${fa(below, 0)} هدف با وجود بهبود، در سطح ۹۰٪ یا پایین‌تر می‌مانند.` : ""}</p>
+    ${aboveEither.length ? `<details><summary>کدام هدف‌ها از ۹۰٪ می‌گذرند؟</summary><ul>${aboveEither.map((s) => `<li><a href="#ws-${s.page}" data-ws="${esc(s.id)}">${esc(s.title)}</a><small>با روند فعلی ${pct(s.assess.base?.["1407"])} · با اقدامات اصلاحی ${pct(s.assess.fix?.["1407"])}</small></li>`).join("")}</ul></details>` : ""}
+    </section>`;
+}
 function vScenario() {
   const L = applyFilters(SHEETS).filter((s) => s.assess);
   if (!L.length) return emptyAll();
@@ -1764,8 +1787,8 @@ function vScenario() {
   <div class="grid kpis">
     ${Y.map((y) => scenarioCard(`پایان ${yr(y)}`, pct(aggregate(L, "base", y, W)), pct(aggregate(L, "fix", y, W)), "میانگین تحقق هدف‌ها")).join("")}
     ${scenarioCard("پیش‌بینی تحقق کامل پروژه‌ها تا پایان ۱۴۰۷", fa(reached(L, "base", "1407"), 0), fa(reached(L, "fix", "1407"), 0), `از ${fa(L.length, 0)} پروژه`)}
-    ${scenarioCard("پیش‌بینی تحقق کامل اهداف کمی تا پایان ۱۴۰۷", fa(reached(T, "base", "1407"), 0), fa(reached(T, "fix", "1407"), 0), `از ${fa(T.length, 0)} هدف کمی`)}
   </div>
+  ${targetOutlook(T)}
   <div class="grid cols-2">
     <div class="panel"><h3>میانگین تحقق هدف‌های برنامه (${W ? "وزن پیشنهادی" : "وزن برابر"})</h3><p class="hint">نقطهٔ ۱۴۰۴ وضع امروز است (پروژه‌های دارای عدد). خط قرمز ادامهٔ روند فعلی و خط سبز با اقدامات اصلاحی است.</p>${lineChart(series, { years: ["1404", "1405", "1406", "1407"], mark: "1404", unit: "٪", height: 230 })}<div class="legend">${series.map((x) => `<span><i class="sw line" style="background:${x.color}"></i>${x.label}</span>`).join("")}</div></div>
     <div class="panel"><h3>تحقق ۱۴۰۷ به تفکیک حوزه</h3><p class="hint">قرمز با روند فعلی، سبز افزودهٔ اقدامات اصلاحی.</p>${bars(areas, { max: 100, onClick: "area" })}</div>
