@@ -302,6 +302,13 @@ details[open] summary { margin-bottom: 6px; }
   * { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
   @page { size: A4; margin: 12mm; }
 }
+.guide p { margin: 8px 0; font-size: 13.5px; line-height: 2; text-align: justify; text-align-last: right; }
+.guide ul.plain { margin-top: 8px; }
+.guide a { color: var(--accent); font-weight: 700; text-decoration: none; }
+.guide { scroll-margin-top: 70px; }
+.guide-toc { display: flex; flex-wrap: wrap; gap: 6px; margin: 0 0 14px; }
+.guide-toc a { padding: 3px 12px; border-radius: 999px; border: 1px solid var(--border); background: var(--surface); color: var(--text); text-decoration: none; font-size: 12.5px; font-weight: 600; }
+.guide-toc a:hover { border-color: var(--accent); color: var(--accent); }
 .loading { padding: 80px 0; text-align: center; color: var(--muted); }
 .flag { margin: 0 0 10px; padding: 8px 12px; border-radius: 10px; background: color-mix(in srgb, var(--st-warn) 18%, transparent); font-size: 12.5px; line-height: 1.8; }
 .note { font-size: 12px; color: var(--muted); line-height: 1.8; }
@@ -375,7 +382,7 @@ details[open] summary { margin-bottom: 6px; }
 <script>
 "use strict";
 // Release number and date, shown at the foot of every page. Raise it with every change that is published.
-const APP_VERSION = { n: "1.10", date: "۱۴۰۵/۰۹/۰۹" };
+const APP_VERSION = { n: "1.11", date: "۱۴۰۵/۰۹/۰۹" };
 /* ================= helpers ================= */
 const NF = new Intl.NumberFormat("fa-IR", { maximumFractionDigits: 1 });
 const NF0 = new Intl.NumberFormat("fa-IR", { maximumFractionDigits: 0 });
@@ -416,6 +423,7 @@ const ICONS = {
   explorer: '<path d="M3 5h18M3 12h18M3 19h18"/><path d="M7 5v14"/>',
   agencies: '<path d="M3 21h18M5 21V8l7-5 7 5v13"/><path d="M9 21v-6h6v6"/>',
   gap: '<path d="M4 20 20 4"/><path d="M14 4h6v6"/><circle cx="6" cy="18" r="2"/>',
+  guide: '<circle cx="12" cy="12" r="9"/><path d="M9.5 9a2.5 2.5 0 1 1 3.5 2.3c-.6.3-1 .9-1 1.6V14"/><path d="M12 17.5v.5"/>',
   counties: '<path d="M9 4 3 6v14l6-2 6 2 6-2V4l-6 2-6-2z"/><path d="M9 4v14M15 6v14"/>',
   risks: '<path d="M12 3 2 20h20L12 3z"/><path d="M12 10v4M12 17.5v.5"/>',
   analysis: '<path d="M5 3h10l4 4v14H5z"/><path d="M9 12h6M9 16h6M9 8h3"/>',
@@ -423,7 +431,7 @@ const ICONS = {
 const NAV = [
   { title: "داشبوردها", items: [["overview", "نمای کلی"], ["targets", "اهداف کمی ۲۹‌گانه"], ["gap", "فاصله تا هدف ۱۴۰۷"], ["explorer", "کاوشگر کاربرگ‌ها"]] },
   { title: "تحلیل", items: [["agencies", "دستگاه‌های متولی"], ["counties", "شهرستان‌ها"], ["risks", "ریسک‌ها و موانع"]] },
-  { title: "گزارش", items: [["analysis", "تحلیل، محدودیت‌ها و پیشنهادها"]] },
+  { title: "گزارش", items: [["analysis", "تحلیل، محدودیت‌ها و پیشنهادها"], ["guide", "راهنما"]] },
 ];
 const VIEW_NAMES = { ...Object.fromEntries(NAV.flatMap((g) => g.items)), agency: "کارنامهٔ دستگاه" };
 
@@ -1295,6 +1303,41 @@ function vGap() {
     <tbody>${rows.map((s) => { const g = s.gap; return `<tr data-ws="${esc(s.id)}" tabindex="0"><td class="n">${fa(s.page, 0)}</td><td><div class="t">${esc(s.title)}</div><small>${esc(s.agency)}${s.unit ? " · " + esc(s.unit) : ""}</small></td><td>${g.type === "flow" ? "انباشتی" : "سطحی"}</td><td class="n">${fa(g.latest[1])}<small> (${faDigits(String(g.latest[0]))})</small></td><td class="n">${g.type === "flow" ? fa(g.total) : fa(g.goal)}<small> (${faDigits(String(g.goalYear))})</small></td><td class="n">${pct(g.progress)}</td><td class="n">${g.pace == null ? "–" : fa(g.pace)}</td><td class="n">${g.need == null ? "–" : fa(g.need)}</td><td class="n">${g.ratio == null ? "–" : pct(g.ratio * 100)}</td><td>${gpill(g.status)}</td></tr>`; }).join("")}</tbody></table></div></div>`;
 }
 
+function vGuide() {
+  const sec = (id, title, body) => `<div class="panel guide" id="g-${id}"><h3>${title}</h3>${body}</div>`;
+  const li = (a) => `<ul class="plain">${a.map((x) => `<li>${x}</li>`).join("")}</ul>`;
+  const go = (v, t) => `<a href="#${v}">${t}</a>`;
+  const ex = (q) => `<button type="button" class="chip" data-guide-q="${esc(q)}">${esc(q)}</button>`;
+  const toc = [["what", "این رادار چیست"], ["pages", "بخش‌ها"], ["measures", "سنجه‌ها و وضعیت‌ها"], ["gap", "فاصله تا هدف ۱۴۰۷"], ["filters", "فیلترها"], ["search", "جست‌وجو"], ["outputs", "اکسل، چاپ و پیوند"], ["data", "منبع داده و محدودیت‌ها"], ["keys", "میان‌برها"], ["versions", "نسخه‌ها"]];
+  return `<div class="page-head"><h2>راهنمای رادار یزد پایدار</h2><p>این صفحه می‌گوید هر بخش چه نشان می‌دهد، هر عدد چگونه به دست آمده و با جست‌وجو، فیلترها و خروجی‌ها چه می‌توان کرد.</p></div>
+  <div class="guide-toc">${toc.map(([k, t]) => `<a href="#guide" data-gto="g-${k}">${t}</a>`).join("")}</div>
+  <div class="grid cols-2">
+  ${sec("what", "این رادار چیست", `<p>رادار یزد پایدار، «گزارش تحلیلی وضعیت تحقق خروجی‌ها و اهداف کمی برنامهٔ راهبردی توسعهٔ پایدار استان یزد در سال ۱۴۰۴» را که سازمان مدیریت و برنامه‌ریزی استان در مهر ۱۴۰۵ منتشر کرده، به داشبوردی تحلیلی و جست‌وجوپذیر تبدیل کرده است. همهٔ ۱۶۰ کاربرگ گزارش، یعنی ۲۹ کاربرگ هدف کمی و ۱۳۱ کاربرگ بخشی و فرابخشی، با عددهای سال‌به‌سال، اقدام‌ها، ریسک‌ها، موانع و ملاحظاتشان در آن آمده است.</p><p>عددها همان عددهای چاپ‌شدهٔ گزارش‌اند و رادار آن‌ها را تغییر نمی‌دهد. هر جا عددی با خودش نخواند، روی کاربرگ هشدار می‌آید و در بخش «کیفیت داده» فهرست می‌شود.</p>`)}
+  ${sec("pages", "بخش‌ها", li([
+    `${go("overview", "نمای کلی")}: شاخص‌های اصلی، توزیع درصد تحقق، تحقق هر حوزه، رابطهٔ تحقق با ریسک، پرتکرارترین ریسک‌ها، و پیشروترین و عقب‌مانده‌ترین کاربرگ‌ها.`,
+    `${go("targets", "اهداف کمی ۲۹‌گانه")}: کارت هر هدف در حوزهٔ خودش، با نوار تحقق و نمودار کوچک عملکرد و هدف.`,
+    `${go("gap", "فاصله تا هدف ۱۴۰۷")}: سنجش سرعت پیشرفت در برابر سرعت لازم و فهرست هدف‌های در خطر.`,
+    `${go("explorer", "کاوشگر کاربرگ‌ها")}: جدول همهٔ کاربرگ‌ها که با سرستون‌ها مرتب می‌شود. با زدن هر ردیف، کاربرگ کامل باز می‌شود.`,
+    `${go("agencies", "دستگاه‌های متولی")}: مقایسهٔ دستگاه‌ها و کارنامهٔ یک‌صفحه‌ای هر دستگاه.`,
+    `${go("counties", "شهرستان‌ها")}: نقشهٔ استان، طرح‌های محلی و ماتریس حوزه در برابر شهرستان.`,
+    `${go("risks", "ریسک‌ها و موانع")}: موضوع‌بندی جمله‌های ریسک و مانع و فهرست کامل آن‌ها.`,
+    `${go("analysis", "تحلیل، محدودیت‌ها و پیشنهادها")}: متن‌های تحلیلی خود گزارش و بخش «کیفیت داده».`]))}
+  ${sec("measures", "سنجه‌ها و وضعیت‌ها", `<p><b>درصد تحقق</b> سنجهٔ اصلی خود گزارش است، یعنی «درصد تحقق هدف برنامه»: عملکرد تجمعی سال‌های آغاز برنامه تقسیم بر هدف همان سال‌ها. اگر کاربرگی این عدد را نداشته باشد، «درصد تحقق هدف سال ۱۴۰۴» جای آن را می‌گیرد. خانه‌های علامت‌دار مانند «+۱۰۲» نرخ تغییرند و درصد تحقق به شمار نمی‌آیند.</p>
+    <div class="tbl-wrap"><table class="numtable"><thead><tr><th>وضعیت تحقق</th><th>درصد تحقق</th></tr></thead><tbody>${STATUS.map((x, i) => `<tr><td>${pill(x.k)}</td><td>${["۱۰۰٪ و بیشتر", "۷۰ تا ۱۰۰٪", "۳۰ تا ۷۰٪", "کمتر از ۳۰٪", "عدد ندارد"][i]}</td></tr>`).join("")}</tbody></table></div>
+    <p class="note">«میانه» یعنی عدد وسط وقتی همه از کم به زیاد چیده شوند. چون چند درصد تحقق بسیار بزرگ (مانند ۴۵۰٪) میانگین را بی‌معنا می‌کنند، رادار از میانه استفاده می‌کند و درصدهای بالای ۲۰۰ را در محاسبه ۲۰۰ می‌گیرد.</p>`)}
+  ${sec("gap", "فاصله تا هدف ۱۴۰۷", `<p>برای هر کاربرگی که هدف عددی ۱۴۰۷ و دست‌کم یک عدد عملکرد تا ۱۴۰۴ دارد، دو سرعت مقایسه می‌شود: سرعت پیشرفت تا امروز، و سرعتی که از این پس برای رسیدن به هدف لازم است.</p>
+    ${li(["<b>هدف سطحی</b>، مانند «از ۵۸۹ به ۸۰۰ شرکت» یا «جذب سالانه…»: با آخرین عدد سنجیده می‌شود. «پیموده‌شده» یعنی چه سهمی از فاصلهٔ سال پایه تا هدف طی شده است.", "<b>هدف انباشتی</b>، مانند «برقراری ۲۶۰ هزار نقطه» یا هدفی که هر سال یکسان است: جمع کار انجام‌شده با جمع هدف‌های سالانه سنجیده می‌شود.", "جهت هدف از متن عنوان گرفته می‌شود: «کاهش» یعنی هدف رو به پایین است و بقیه رو به بالا."])}
+    <div class="tbl-wrap" style="margin-top:8px"><table class="numtable"><thead><tr><th>وضعیت مسیر</th><th>معنی</th></tr></thead><tbody>${GAP.map((g) => `<tr><td>${gpill(g.k)}</td><td style="white-space:normal;text-align:right">${esc(g.long.split(": ")[1] || g.long)}</td></tr>`).join("")}</tbody></table></div>
+    <p class="note">این برآورد ساده و خطی است و فرض می‌کند روند تا امروز ادامه پیدا کند. برای کاربرگ‌هایی که فقط یک عدد عملکرد دارند، سرعت قابل سنجش نیست.</p>`)}
+  ${sec("filters", "فیلترها", li(["ردیف فیلتر بالای صفحه همهٔ بخش‌ها را با هم محدود می‌کند: مجموعه (همه، ۲۹ هدف یا ۱۳۱ کاربرگ)، حوزه، دستگاه متولی، شهرستان، وضعیت تحقق و منبع مالی.", "هر فهرست انتخاب، کادر جست‌وجو دارد و چند گزینه را با هم می‌پذیرد. شمار کاربرگ‌های هر گزینه کنار آن آمده است.", "روی نوار یک حوزه یا دستگاه، یا روی یک شهرستان در نقشه بزنید تا داشبورد به همان مورد محدود شود.", "فیلترهای فعال زیر ردیف فیلتر دیده می‌شوند و با «×» برداشته می‌شوند. «پاک کردن همهٔ فیلترها» همه را برمی‌دارد.", "مرورگر فیلترها و پوسته را به یاد می‌سپارد و دفعهٔ بعد همان‌ها را نشان می‌دهد."]))}
+  ${sec("search", "جست‌وجو", `${li(["کادر جست‌وجو در عنوان‌ها، دستگاه‌ها، شهرستان‌ها، اقدام‌ها، ریسک‌ها، موانع، ملاحظات و متن کامل گزارش می‌گردد. نتیجه‌ها در سه گروه می‌آیند و با زدن هر نتیجه، کاربرگ یا همان بند گزارش باز می‌شود.", "غلط تایپی، «ی» و «ک» عربی، نیم‌فاصله، جمع و مفرد (مانند «مدارس» و «مدرسه») و صفحه‌کلید انگلیسی را خود جست‌وجو درست می‌کند.", "هم‌معنی‌ها و کوته‌نوشت‌ها هم گشته می‌شوند؛ مانند «توریست» و «گردشگر»، «AI» و «هوش مصنوعی»، یا «آبفا» و «آب و فاضلاب».", "عبارت دقیق را در گیومه بنویسید. پیش از واژه‌ای که نمی‌خواهید «-» بگذارید. برای رفتن به یک صفحه، «ص» و شمارهٔ صفحه را بنویسید."])}<p>نمونه‌ها (بزنید تا جست‌وجو شود):</p><div class="sr-ex" style="padding:0">${["تحریم", "دانشبنیان", "توریست", "مدارس", "jpvdl", '"آب شرب"', "تحریم -ارز", "ص ۴۵"].map(ex).join("")}</div>`)}
+  ${sec("outputs", "اکسل، چاپ و پیوند", li(["<b>دریافت اکسل:</b> در کاوشگر، فاصله تا هدف، ریسک‌ها و کارنامهٔ دستگاه‌ها. فایل راست‌به‌چپ است، سطر عنوانش ثابت می‌ماند و ستون‌ها فیلتر دارند. در هر بخش، همان کاربرگ‌هایی که با فیلترها روی صفحه‌اند در فایل می‌آیند.", "<b>چاپ یا ذخیرهٔ پی‌دی‌اف:</b> در کارنامهٔ هر دستگاه. منو و فیلترها در چاپ پنهان می‌شوند و صفحه برای برگهٔ A4 آماده می‌شود.", "<b>پیوند:</b> دکمهٔ «پیوند» در بالای صفحه نشانی همین نما را با همهٔ فیلترهایش کپی می‌کند. هر کس آن را باز کند، همین را می‌بیند. هر کاربرگ هم نشانی جداگانه‌ای دارد که با باز کردنش در نوار نشانی دیده می‌شود."]))}
+  ${sec("data", "منبع داده و محدودیت‌ها", li([`منبع: ${esc(D.meta.source)}؛ ${esc(D.meta.publisher)}، ${esc(D.meta.date)}.`, "کاربرگ‌ها از روی تصویر صفحه‌های گزارش خوانده شده‌اند و همهٔ ۱۶۰ کاربرگ یک بار دیگر خانه‌به‌خانه با گزارش مقایسه شده‌اند.", "موضوع‌بندی ریسک‌ها و موانع ماشینی است و با واژه‌های کلیدی انجام شده؛ جای داوری کارشناس را نمی‌گیرد.", "برای دو کاربرگ (صفحه‌های ۲۰۷ و ۲۰۸)، پیوست گزارش شهرستانی نام نبرده است.", `مرز شهرستان‌ها: ${esc(D.map.attribution)}`]))}
+  ${sec("keys", "میان‌برها", li(["<b>/</b> رفتن به کادر جست‌وجو", "<b>↑ و ↓</b> جابه‌جایی میان نتیجه‌های جست‌وجو، و <b>Enter</b> برای باز کردن نتیجه", "<b>Esc</b> بستن کاربرگ، فهرست یا منو", "دکمهٔ پوسته در بالای صفحه میان پوستهٔ سیستم، روشن و تیره می‌چرخد."]))}
+  ${sec("versions", "نسخه‌ها", `<p>شمارهٔ نسخه پایین هر صفحه آمده است. هر تغییر منتشرشده، این شماره را یک پله بالا می‌برد.</p>${li(["<b>۱٫۱۱:</b> صفحهٔ راهنما اضافه شد.", "<b>۱٫۱۰:</b> متن‌های بلند گزارش در صفحه‌های پهن دوستونه شدند.", "<b>۱٫۹:</b> فاصله تا هدف ۱۴۰۷، کارنامهٔ دستگاه‌ها، فایل اکسل، پیوند با فیلتر، نقشهٔ واقعی استان، بازبینی کامل داده‌ها.", "<b>۱٫۸:</b> نمایش شمارهٔ نسخه.", "<b>پیش از ۱٫۸:</b> نخستین نسخهٔ هفت‌بخشی، جست‌وجوی فازی، فهرست‌های انتخاب جست‌وجوپذیر، تراز دوطرفهٔ متن‌ها و منوی سمت راست در همهٔ اندازه‌های صفحه."])}`)}
+  </div>`;
+}
+
 let agencyIdx = 0;
 const AGENCIES = () => [...new Set(SHEETS.map((s) => s.agency))].sort((a, b) => a.localeCompare(b, "fa"));
 function agencyStats() {
@@ -1329,7 +1372,7 @@ function vAgencyCard() {
   </div>`;
 }
 
-const VIEWS = { overview: vOverview, targets: vTargets, gap: vGap, agency: vAgencyCard, explorer: vExplorer, agencies: vAgencies, counties: vCounties, risks: vRisks, analysis: vAnalysis };
+const VIEWS = { overview: vOverview, targets: vTargets, gap: vGap, agency: vAgencyCard, guide: vGuide, explorer: vExplorer, agencies: vAgencies, counties: vCounties, risks: vRisks, analysis: vAnalysis };
 function renderView() {
   document.getElementById("page-title").textContent = VIEW_NAMES[view];
   document.title = "رادار یزد پایدار";
@@ -1346,6 +1389,8 @@ document.getElementById("view").addEventListener("click", (e) => {
   const so = t.closest("[data-sort]"); if (so) { const k = so.dataset.sort; sortState = { key: k, dir: sortState.key === k ? -sortState.dir : (COLS.find((c) => c.key === k).n ? -1 : 1) }; store.set("yp-sort", sortState); renderView(); return; }
   const cty = t.closest("[data-county]"); if (cty) { const c = cty.dataset.county; F.county.has(c) ? F.county.delete(c) : (F.county.clear(), F.county.add(c)); changed(); return; }
   const me = t.closest("[data-metric]"); if (me) { mapMetric = me.dataset.metric; renderView(); return; }
+  const gq = t.closest("[data-guide-q]"); if (gq) { setQuery(gq.dataset.guideQ); return; }
+  const gt = t.closest("[data-gto]"); if (gt) { e.preventDefault(); document.getElementById(gt.dataset.gto)?.scrollIntoView({ behavior: "smooth", block: "start" }); return; }
   const gf = t.closest("[data-gapf]"); if (gf) { gapFilter = gf.dataset.gapf || null; renderView(); return; }
   const xl = t.closest("[data-xlsx]");
   if (xl) {

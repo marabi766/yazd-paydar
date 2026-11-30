@@ -9,7 +9,7 @@ const srv = http.createServer((req, res) => {
   const f = path.join(ROOT, decodeURIComponent(req.url.split('?')[0]).replace(/^\/+/, '') || 'index.html');
   fs.readFile(f, (e, b) => { if (e) { res.writeHead(404); res.end(); return; } res.writeHead(200, { 'Content-Type': TYPES[path.extname(f)] || 'application/octet-stream' }); res.end(b); });
 });
-const VIEWS = ['overview', 'targets', 'gap', 'explorer', 'agencies', 'ag-0', 'counties', 'risks', 'analysis'];
+const VIEWS = ['overview', 'targets', 'gap', 'explorer', 'agencies', 'ag-0', 'counties', 'risks', 'analysis', 'guide'];
 const issues = [];
 const note = (m) => { issues.push(m); };
 
