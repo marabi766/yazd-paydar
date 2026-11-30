@@ -17,6 +17,11 @@ async function audit(page, label) {
   return page.evaluate((label) => {
     const out = [];
     const de = document.documentElement;
+    for (const th of document.querySelectorAll('#view thead th, #drawer:not([hidden]) thead th')) {
+      if (!th.querySelector('button[data-sort]') || !th.querySelector('button.column-filter[aria-label]')) {
+        out.push(`${label}: missing column controls for ${th.textContent}`);
+      }
+    }
     if (de.scrollWidth > de.clientWidth + 1) out.push(`${label}: page scrolls sideways (${de.scrollWidth} > ${de.clientWidth})`);
     for (const el of document.querySelectorAll('#view *, .filters *, .nav *, .drawer:not([hidden]) *')) {
       const cs = getComputedStyle(el);
@@ -80,9 +85,44 @@ srv.listen(0, async () => {
   await p.goto(url + '#explorer'); await p.waitForSelector('tbody tr');
   await p.click('th button[data-sort="ach"]'); await p.waitForTimeout(150);
   const firstAch = await p.textContent('tbody tr td:nth-child(4)');
+  const table = p.locator('#view table');
+  const shownIds = () => table.locator('tbody tr[data-ws]:not([hidden])').evaluateAll(rows => rows.map(row => row.dataset.ws));
+  const popup = p.locator('.column-pop:popover-open');
+  const filter = async (key, name, value) => {
+    await table.locator(`th[data-field="${key}"] .column-filter`).click();
+    await popup.locator(`input[name="${name}"]`).fill(value);
+    await popup.locator('[type="submit"]').click();
+  };
+  await filter('ach', 'min', '۱۰۰');
+  await filter('done', 'min', '١');
+  const expected = await p.evaluate(() => SHEETS.filter(s => s.ach >= 100 && s.done.length > 0).sort((a, b) => b.ach - a.ach).map(s => s.id));
+  const actual = await shownIds();
+  // Rows tied on achievement can retain their previous order.
+  if (!actual.length || actual.length !== expected.length || actual.some(id => !expected.includes(id))) note('combined numeric column filters selected the wrong worksheets');
+  const ach = await table.locator('tbody tr:not([hidden]) td:nth-child(4)').evaluateAll(cells => cells.map(td => Number(td.dataset.value)));
+  if (ach.some((v, i) => i && v > ach[i - 1])) note('achievement sort is not numeric');
+  const exported = await p.evaluate(() => {
+    const original = XLSX.sheets;
+    let ids;
+    try {
+      XLSX.sheets = list => { ids = list.map(s => s.id); };
+      document.querySelector('[data-xlsx="sheets"]').click();
+    } finally { XLSX.sheets = original; }
+    return ids;
+  });
+  if (JSON.stringify(exported) !== JSON.stringify(actual)) note('Excel rows differ from the filtered table');
+  await filter('title', 'query', 'xyz-no-match');
+  if ((await shownIds()).length || !(await p.isVisible('.table-feedback [role=status]'))) note('empty table filter did not report zero matches');
+  await p.click('.table-feedback button');
+  if ((await shownIds()).length !== 160) note('clearing column filters did not restore all worksheets');
   await p.click('tbody tr'); await p.waitForTimeout(200);
   if (await p.$eval('#drawer', (d) => d.hidden)) note('interact: table row did not open the drawer');
   if (!/^#ws-\d+$/.test(await p.evaluate(() => location.hash))) note('interact: drawer did not set #ws- hash');
+  const drawerTable = p.locator('#drawer table').first();
+  await drawerTable.locator('th .column-filter').first().click();
+  await popup.locator('[name="query"]').fill('عملکرد');
+  await popup.locator('[type="submit"]').click();
+  if (!(await drawerTable.locator('tbody tr:visible').count()) || (await drawerTable.locator('tbody tr:visible td:first-child').allTextContents()).some(t => !t.includes('عملکرد'))) note('worksheet column filter selected the wrong rows');
   await p.keyboard.press('Escape'); await p.waitForTimeout(150);
   if (!(await p.$eval('#drawer', (d) => d.hidden))) note('interact: Escape did not close the drawer');
   await p.click('#theme-btn'); const t1 = await p.evaluate(() => document.documentElement.dataset.theme);

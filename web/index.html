@@ -233,8 +233,21 @@ table { border-collapse: collapse; width: 100%; font-size: 12.5px; }
 th, td { padding: 8px 10px; text-align: right; border-bottom: 1px solid var(--border); vertical-align: top; }
 th { font-size: 11.5px; color: var(--muted); font-weight: 700; background: var(--surface-2); position: sticky; top: 0; white-space: nowrap; }
 th button { border: 0; background: none; font-weight: 700; color: inherit; padding: 0; font-size: inherit; }
-th[aria-sort] button::after { content: " ▾"; }
-th[aria-sort="ascending"] button::after { content: " ▴"; }
+th[aria-sort] [data-sort]::after { content: " ▾"; }
+th[aria-sort="ascending"] [data-sort]::after { content: " ▴"; }
+th button { cursor: pointer; }
+.column-filter { color: var(--muted); margin-inline-end: 4px; padding: 3px; vertical-align: middle; }
+.column-filter svg { display: block; width: 14px; height: 14px; }
+.column-filter.active, .column-filter[aria-expanded="true"] { color: var(--accent); background: var(--accent-soft); border-radius: 4px; }
+.column-pop { position: fixed; inset: auto; margin: 0; width: min(280px, calc(100vw - 16px)); max-height: calc(100dvh - 16px); overflow: auto; padding: 10px; background: var(--surface); color: var(--text); box-shadow: var(--shadow-float); border: 1px solid var(--border); border-radius: 12px; font-size: 13px; }
+.column-pop header, .column-pop footer, .column-pop label { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+.column-pop header, .column-pop label { margin-bottom: 8px; }
+.column-pop label input { flex: 1; min-width: 0; border: 1px solid var(--border); border-radius: 8px; background: var(--surface-2); color: var(--text); padding: 5px 8px; text-align: center; font: inherit; }
+.column-pop footer { border-top: 1px solid var(--border); margin-top: 8px; padding-top: 8px; }
+.column-pop button { font: inherit; cursor: pointer; background: none; color: inherit; border: 0; }
+.column-pop .apply { border-radius: 8px; background: var(--accent); color: var(--accent-ink); padding: 4px 12px; font-weight: bold; }
+.table-feedback { display: flex; align-items: center; gap: 12px; margin-block: 4px; }
+@media print { .column-filter, .table-feedback { display: none; } }
 td.n { text-align: left; direction: ltr; white-space: nowrap; }
 tbody tr { cursor: pointer; }
 tbody tr:hover td { background: var(--surface-2); }
@@ -465,7 +478,7 @@ function hideSplash(now) {
 document.getElementById("splash")?.addEventListener("click", () => hideSplash(true));
 addEventListener("keydown", (e) => { if (document.getElementById("splash") && !document.getElementById("splash").classList.contains("done")) hideSplash(true); }, { once: true });
 // Release number and date, shown at the foot of every page. Raise it with every change that is published.
-const APP_VERSION = { n: "2.0", date: "۱۴۰۵/۰۹/۰۹" };
+const APP_VERSION = { n: "2.1", date: "۱۴۰۵/۰۹/۱۰" };
 /* ================= helpers ================= */
 const NF = new Intl.NumberFormat("fa-IR", { maximumFractionDigits: 1 });
 const NF0 = new Intl.NumberFormat("fa-IR", { maximumFractionDigits: 0 });
@@ -1258,12 +1271,179 @@ function vTargets() {
     </button>`; }).join("")}</div>`).join("")}`;
 }
 
+// Column filters apply to this table after the dashboard filters. Key by header so
+// a changing matrix (e.g. the most frequent risks) keeps each filter on its own topic.
+const tableStates = new Map();
+const tableCollator = new Intl.Collator("fa", { numeric: true, sensitivity: "base" });
+const tableText = (value) => nz(value).replace(/[\u061c\u200e\u200f\u2066-\u2069]/g, "")
+  .replace(/[٬,](?=\d{3}(?:\D|$))/g, "").replace(/٫/g, ".").replace(/−/g, "-").trim();
+function tableNumber(text) {
+  const match = /^([+-]?(?:\d+(?:\.\d+)?|\.\d+))\s*[%٪]?$/.exec(text);
+  return match ? Number(match[1]) : null;
+}
+function columnMatch(cell, filter) {
+  if (filter.text && !cell.text.includes(tableText(filter.text))) return false;
+  if (filter.min != null && (cell.number == null || cell.number < filter.min)) return false;
+  if (filter.max != null && (cell.number == null || cell.number > filter.max)) return false;
+  return true;
+}
+let columnPopup;
+function openColumnFilter(trigger, label, numeric, textual, saved, commit) {
+  if (columnPopup) columnPopup.hidePopover();
+  const pop = document.createElement("form");
+  pop.className = "column-pop";
+  pop.popover = "auto";
+  pop.setAttribute("role", "dialog");
+  pop.setAttribute("aria-label", "فیلتر " + label);
+  pop.innerHTML = `<header><strong>فیلتر «${esc(label)}»</strong><button type="button" aria-label="بستن">×</button></header>
+    ${numeric ? '<label>از <input name="min" dir="ltr" placeholder="کمینه"></label><label>تا <input name="max" dir="ltr" placeholder="بیشینه"></label>' : ""}
+    ${textual ? '<label>متن <input name="query" type="search" placeholder="بخشی از متن ستون"></label>' : ""}
+    ${numeric ? '<small>هر کدام را می‌شود خالی گذاشت؛ منفی با علامت منها.</small>' : ""}
+    <footer><button type="button" data-clear-column>پاک کردن</button><button class="apply" type="submit">تأیید</button></footer>`;
+  document.body.append(pop);
+  const fields = pop.elements;
+  if (numeric) { fields.min.value = saved?.min ?? ""; fields.max.value = saved?.max ?? ""; }
+  if (textual) fields.query.value = saved?.text || "";
+  const stop = new AbortController();
+  const close = () => { pop.hidePopover(); trigger.focus({ preventScroll: true }); };
+  const position = () => {
+    const box = trigger.getBoundingClientRect();
+    pop.style.left = Math.max(8, Math.min(innerWidth - pop.offsetWidth - 8, box.right - pop.offsetWidth)) + "px";
+    const below = box.bottom + 5;
+    pop.style.top = Math.max(8, Math.min(innerHeight - pop.offsetHeight - 8, below + pop.offsetHeight <= innerHeight ? below : box.top - pop.offsetHeight - 5)) + "px";
+  };
+  pop.querySelector("header button").onclick = close;
+  pop.querySelector("[data-clear-column]").onclick = () => { commit(null); close(); };
+  pop.oninput = () => { for (const input of pop.querySelectorAll("input")) input.setCustomValidity(""); };
+  pop.onsubmit = (e) => {
+    e.preventDefault();
+    const next = { text: fields.query?.value.trim() || "" };
+    for (const name of numeric ? ["min", "max"] : []) {
+      const field = fields[name], text = tableText(field.value);
+      next[name] = tableNumber(text);
+      if (text && next[name] == null) { field.setCustomValidity("عدد معتبر وارد کنید."); field.reportValidity(); return; }
+    }
+    if (next.min != null && next.max != null && next.min > next.max) {
+      fields.max.setCustomValidity("بیشینه باید برابر یا بزرگ‌تر از کمینه باشد."); fields.max.reportValidity(); return;
+    }
+    commit(next.text || next.min != null || next.max != null ? next : null);
+    close();
+  };
+  pop.addEventListener("toggle", () => {
+    if (pop.matches(":popover-open")) return;
+    stop.abort(); pop.remove(); trigger.setAttribute("aria-expanded", "false");
+    if (columnPopup === pop) columnPopup = null;
+  });
+  document.addEventListener("keydown", (e) => {
+    if (e.key === "Escape" && pop.matches(":popover-open")) { e.preventDefault(); e.stopImmediatePropagation(); close(); }
+  }, { capture: true, signal: stop.signal });
+  window.addEventListener("resize", position, { signal: stop.signal });
+  window.addEventListener("scroll", position, { capture: true, signal: stop.signal });
+  columnPopup = pop; trigger.setAttribute("aria-expanded", "true");
+  pop.showPopover(); position();
+  pop.querySelector("input").focus({ preventScroll: true });
+}
+function setupTables(root, scope) {
+  root.querySelectorAll("table").forEach((table, index) => {
+    const id = scope + "/" + index, explorer = scope === "explorer";
+    const state = tableStates.get(id) || { filters: new Map(), key: explorer ? sortState?.key : null, dir: explorer ? sortState?.dir : 1 };
+    tableStates.set(id, state);
+    const headers = Array.from(table.tHead.rows[0].cells);
+    const keys = headers.map((th) => th.dataset.field || th.textContent.trim());
+    const body = table.tBodies[0];
+    const records = Array.from(body.rows, (row) => ({
+      row,
+      values: Array.from(row.cells, (td) => {
+        const text = tableText(td.textContent);
+        const value = tableText(td.dataset.value ?? text);
+        return { text, value, number: tableNumber(value), empty: !value || /^[-–—]$/.test(value) };
+      }),
+    }));
+    const feedback = document.createElement("div");
+    feedback.className = "table-feedback hint";
+    feedback.innerHTML = '<span role="status"></span><button type="button" class="link-btn">پاک کردن فیلترهای جدول</button>';
+    table.parentElement.before(feedback);
+    const count = feedback.firstChild, clear = feedback.lastChild;
+    const inputs = [];
+    function apply(reorder) {
+      const col = keys.indexOf(state.key);
+      headers.forEach((th, i) => {
+        if (i === col) th.setAttribute("aria-sort", state.dir === -1 ? "descending" : "ascending");
+        else th.removeAttribute("aria-sort");
+      });
+      if (reorder && col >= 0) {
+        records.sort((a, b) => {
+          const x = a.values[col], y = b.values[col];
+          if (x.empty !== y.empty) return x.empty ? 1 : -1;
+          if ((x.number === null) !== (y.number === null)) return x.number === null ? 1 : -1;
+          const cmp = x.number === null ? tableCollator.compare(x.value, y.value) : x.number - y.number;
+          return cmp * state.dir;
+        });
+        body.append(...records.map((r) => r.row));
+      }
+      const filters = keys.map((k) => state.filters.get(k));
+      inputs.forEach((trigger, i) => trigger.classList.toggle("active", !!filters[i]));
+      let visible = 0;
+      for (const { row, values } of records) {
+        row.hidden = !filters.every((q, i) => !q || columnMatch(values[i], q));
+        if (!row.hidden) visible++;
+      }
+      const filtered = filters.some(Boolean);
+      count.textContent = visible ? fa(visible, 0) + " از " + fa(records.length, 0) + " ردیف" : "هیچ ردیفی با این فیلترها پیدا نشد.";
+      feedback.hidden = !filtered && records.length > 0;
+      clear.hidden = !filtered;
+      if (explorer) root.querySelector('[data-xlsx="sheets"]').textContent = "دریافت اکسل (" + fa(visible, 0) + " کاربرگ)";
+    }
+    headers.forEach((th, i) => {
+      const key = keys[i], label = th.textContent.trim() || "نوع ردیف";
+      const button = document.createElement("button");
+      button.type = "button";
+      button.dataset.sort = key;
+      button.textContent = label;
+      button.setAttribute("aria-label", "مرتب‌سازی بر اساس " + label);
+      button.addEventListener("click", () => {
+        state.dir = state.key === key ? -state.dir : (explorer && COLS[i].n ? -1 : 1);
+        state.key = key;
+        if (explorer) {
+          sortState = { key, dir: state.dir };
+          store.set("yp-sort", sortState);
+        }
+        apply(true);
+      });
+      const trigger = document.createElement("button");
+      trigger.type = "button";
+      trigger.className = "column-filter";
+      trigger.title = "فیلتر ستون " + label;
+      trigger.setAttribute("aria-label", trigger.title);
+      trigger.setAttribute("aria-haspopup", "dialog");
+      trigger.setAttribute("aria-expanded", "false");
+      trigger.innerHTML = '<svg aria-hidden="true" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M2 3h12l-4.5 5.2v4.5L6.5 14V8.2z"/></svg>';
+      const vals = records.map((r) => r.values[i]).filter((v) => !v.empty);
+      const numeric = explorer ? !!COLS[i].n : vals.some((v) => v.number != null) || !!records[0]?.row.cells[i].matches(".n,.num,.c");
+      const textual = !numeric || vals.some((v) => v.number == null);
+      trigger.onclick = () => openColumnFilter(trigger, label, numeric, textual, state.filters.get(key), (next) => {
+        if (next) state.filters.set(key, next);
+        else state.filters.delete(key);
+        apply(false);
+      });
+      inputs.push(trigger);
+      th.replaceChildren(trigger, button);
+    });
+    clear.addEventListener("click", () => {
+      state.filters.clear();
+      apply(false);
+      inputs[0].focus();
+    });
+    apply(true);
+  });
+}
+
 const COLS = [
-  { key: "page", label: "شماره", n: true, get: (s) => s.page, show: (s) => `${esc(code(s))}<small style="display:block">ص ${fa(s.page, 0)}</small>` },
+  { key: "page", label: "شماره", n: true, get: (s) => s.no, show: (s) => `${esc(code(s))}<small style="display:block">ص ${fa(s.page, 0)}</small>` },
   { key: "title", label: "عنوان طرح یا پروژه", get: (s) => s.title, show: (s) => `<div class="t">${esc(s.title)}</div><small>${esc(s.area)}${s.unit ? " · " + esc(s.unit) : ""}</small>` },
   { key: "agency", label: "دستگاه متولی", get: (s) => s.agency, show: (s) => esc(s.agency) },
-  { key: "ach", label: "تحقق برنامه", n: true, get: (s) => s.ach ?? -1e9, show: (s) => pct(s.ach) + (s.achBasis === "1404" ? "<small> (سال)</small>" : "") },
-  { key: "y04", label: "تحقق سال ۱۴۰۴", n: true, get: (s) => s.ach1404 ?? -1e9, show: (s) => pct(s.ach1404) },
+  { key: "ach", label: "تحقق برنامه", n: true, get: (s) => s.ach, show: (s) => pct(s.ach) + (s.achBasis === "1404" ? "<small> (سال)</small>" : "") },
+  { key: "y04", label: "تحقق سال ۱۴۰۴", n: true, get: (s) => s.ach1404, show: (s) => pct(s.ach1404) },
   { key: "done", label: "انجام‌شده", n: true, get: (s) => s.done.length, show: (s) => fa(s.done.length, 0) },
   { key: "rem", label: "باقی‌مانده", n: true, get: (s) => s.remaining.length, show: (s) => fa(s.remaining.length, 0) },
   { key: "risk", label: "ریسک و مانع", n: true, get: (s) => s.risks.length + s.obstacles.length, show: (s) => fa(s.risks.length + s.obstacles.length, 0) },
@@ -1271,11 +1451,9 @@ const COLS = [
 ];
 function vExplorer() {
   const L = applyFilters(SHEETS);
-  const col = COLS.find((c) => c.key === sortState.key) || COLS[0];
-  L.sort((a, b) => { const x = col.get(a), y = col.get(b); return (x < y ? -1 : x > y ? 1 : 0) * sortState.dir; });
-  return `<div class="page-head card-head"><div><h2>کاوشگر کاربرگ‌ها</h2><p>همهٔ ۱۶۰ کاربرگ گزارش در یک جدول. با سرستون‌ها مرتب کنید و با زدن هر ردیف، کاربرگ کامل (عددهای سال‌به‌سال، اقدام‌ها، ریسک‌ها، موانع و ملاحظات) را ببینید.</p></div><div class="card-actions"><button type="button" class="icon-btn xl-btn" data-xlsx="sheets">دریافت اکسل (${fa(L.length, 0)} کاربرگ)</button><button type="button" class="icon-btn" data-copylink="1">کپی پیوند با این فیلترها</button></div></div>
-  <div class="tbl-wrap"><table><thead><tr>${COLS.map((c) => `<th ${c.key === sortState.key ? `aria-sort="${sortState.dir > 0 ? "ascending" : "descending"}"` : ""}><button type="button" data-sort="${c.key}">${c.label}</button></th>`).join("")}</tr></thead>
-  <tbody>${L.map((s) => `<tr data-ws="${esc(s.id)}" tabindex="0">${COLS.map((c) => `<td class="${c.n ? "n" : ""}">${c.show(s)}</td>`).join("")}</tr>`).join("") || `<tr><td colspan="${COLS.length}"><div class="empty">کاربرگی با این فیلترها نیست.</div></td></tr>`}</tbody></table></div>`;
+  return `<div class="page-head card-head"><div><h2>کاوشگر کاربرگ‌ها</h2><p>همهٔ ۱۶۰ کاربرگ گزارش در یک جدول. با زدن سرستون مرتب کنید، با نماد قیف کنار سرستون بازه یا متن را فیلتر کنید و با زدن هر ردیف، کاربرگ کامل (عددهای سال‌به‌سال، اقدام‌ها، ریسک‌ها، موانع و ملاحظات) را ببینید.</p></div><div class="card-actions"><button type="button" class="icon-btn xl-btn" data-xlsx="sheets">دریافت اکسل (${fa(L.length, 0)} کاربرگ)</button><button type="button" class="icon-btn" data-copylink="1">کپی پیوند با فیلترهای سراسری</button></div></div>
+  <div class="tbl-wrap"><table><thead><tr>${COLS.map((c) => `<th data-field="${c.key}">${c.label}</th>`).join("")}</tr></thead>
+  <tbody>${L.map((s) => `<tr data-ws="${esc(s.id)}" tabindex="0">${COLS.map((c) => `<td class="${c.n ? "n" : ""}" data-value="${esc(c.get(s))}">${c.show(s)}</td>`).join("")}</tr>`).join("")}</tbody></table></div>`;
 }
 
 function vAgencies() {
@@ -1332,7 +1510,7 @@ function vCounties() {
   const areas = [...counts(L, (s) => s.area)].sort((a, b) => b[1] - a[1]).map(([a]) => a);
   const cell = (a, c) => L.filter((s) => s.area === a && s.counties.includes(c)).length;
   const maxCell = Math.max(1, ...areas.flatMap((a) => cs.map((c) => cell(a, c))));
-  const heat = `<div class="tbl-wrap"><table class="heat"><thead><tr><th>حوزه / شهرستان</th>${cs.map((c) => `<th>${esc(c)}</th>`).join("")}</tr></thead><tbody>${areas.map((a) => `<tr><td>${esc(a)}</td>${cs.map((c) => { const v = cell(a, c); const k = v ? Math.min(4, Math.floor((v / maxCell) * 4.999)) : -1; return `<td class="c" style="background:${k < 0 ? "transparent" : seq[k]};color:${k >= 3 ? "#fff" : "var(--text)"}" data-county="${esc(c)}"${tipAttr(a + " · " + c, [["کاربرگ", fa(v, 0)]])}>${v ? fa(v, 0) : ""}</td>`; }).join("")}</tr>`).join("")}</tbody></table></div>`;
+  const heat = `<div class="tbl-wrap"><table class="heat"><thead><tr><th>حوزه / شهرستان</th>${cs.map((c) => `<th>${esc(c)}</th>`).join("")}</tr></thead><tbody>${areas.map((a) => `<tr><td>${esc(a)}</td>${cs.map((c) => { const v = cell(a, c); const k = v ? Math.min(4, Math.floor((v / maxCell) * 4.999)) : -1; return `<td class="c" data-value="${v}" style="background:${k < 0 ? "transparent" : seq[k]};color:${k >= 3 ? "#fff" : "var(--text)"}" data-county="${esc(c)}"${tipAttr(a + " · " + c, [["کاربرگ", fa(v, 0)]])}>${v ? fa(v, 0) : ""}</td>`; }).join("")}</tr>`).join("")}</tbody></table></div>`;
   const local = L.filter((s) => s.counties.length && s.counties.length <= 3).sort(by((s) => s.counties.length));
   return `<div class="page-head"><h2>شهرستان‌ها</h2><p>پیوست ۱۳-۲ گزارش برای هر کاربرگ شهرستان‌های دربرگیرنده را آورده است. بیشتر طرح‌ها استانی‌اند و همهٔ شهرستان‌ها را در بر می‌گیرند؛ «ویژهٔ همین شهرستان» طرح‌هایی است که فقط یک شهرستان را نام برده‌اند. روی شهرستان بزنید تا فیلتر شود.</p></div>
   <div class="grid cols-2">
@@ -1355,7 +1533,7 @@ function vRisks() {
   const topT = rows.filter((x) => x.r + x.o).slice(0, 8).map((x) => x.t);
   const cellShare = (a, t) => { const g = L.filter((s) => s.area === a); return g.length ? g.filter((s) => s.themes.includes(t.k)).length / g.length : 0; };
   const seq = ["var(--seq-1)", "var(--seq-2)", "var(--seq-3)", "var(--seq-4)", "var(--seq-5)"];
-  const heat = `<div class="tbl-wrap"><table class="heat"><thead><tr><th>حوزه</th>${topT.map((t) => `<th>${esc(t.label)}</th>`).join("")}</tr></thead><tbody>${areas.map((a) => `<tr><td>${esc(a)}</td>${topT.map((t) => { const v = cellShare(a, t); const k = v ? Math.min(4, Math.floor(v * 4.999)) : -1; return `<td class="c" data-theme-k="${t.k}" style="background:${k < 0 ? "transparent" : seq[k]};color:${k >= 3 ? "#fff" : "var(--text)"}"${tipAttr(a + " · " + t.label, [["سهم کاربرگ‌های حوزه", pct(v * 100)]])}>${v ? fa(Math.round(v * 100), 0) : ""}</td>`; }).join("")}</tr>`).join("")}</tbody></table></div>`;
+  const heat = `<div class="tbl-wrap"><table class="heat"><thead><tr><th>حوزه</th>${topT.map((t) => `<th>${esc(t.label)}</th>`).join("")}</tr></thead><tbody>${areas.map((a) => `<tr><td>${esc(a)}</td>${topT.map((t) => { const v = cellShare(a, t); const k = v ? Math.min(4, Math.floor(v * 4.999)) : -1; return `<td class="c" data-value="${Math.round(v * 100)}" data-theme-k="${t.k}" style="background:${k < 0 ? "transparent" : seq[k]};color:${k >= 3 ? "#fff" : "var(--text)"}"${tipAttr(a + " · " + t.label, [["سهم کاربرگ‌های حوزه", pct(v * 100)]])}>${v ? fa(Math.round(v * 100), 0) : ""}</td>`; }).join("")}</tr>`).join("")}</tbody></table></div>`;
   const stmts = [];
   L.forEach((s) => { s.risks.forEach((x, i) => stmts.push({ s, x, kind: "risk", th: s.riskTh[i] || [] })); s.obstacles.forEach((x, i) => stmts.push({ s, x, kind: "obs", th: s.obsTh[i] || [] })); });
   const shown = stmts.filter((m) => !riskTheme || m.th.includes(riskTheme));
@@ -1433,7 +1611,7 @@ function vGap() {
   </div>
   <div class="panel" style="margin-top:14px"><div class="panel-head"><h3>جدول فاصله تا هدف</h3><div class="theme-chips" style="margin:0"><button type="button" data-gapf="" aria-pressed="${!gapFilter}">همه</button>${GAP.map((g) => `<button type="button" data-gapf="${g.k}" aria-pressed="${gapFilter === g.k}">${g.label}</button>`).join("")}<button type="button" class="xl-btn" data-xlsx="gap">دریافت اکسل</button></div></div>
     <div class="tbl-wrap" style="margin-top:10px"><table><thead><tr><th>صفحه</th><th>عنوان</th><th>نوع هدف</th><th>آخرین عملکرد</th><th>هدف</th><th>پیموده‌شده</th><th>سرعت فعلی در سال</th><th>سرعت لازم در سال</th><th>فعلی به لازم</th><th>وضعیت</th></tr></thead>
-    <tbody>${rows.map((s) => { const g = s.gap; return `<tr data-ws="${esc(s.id)}" tabindex="0"><td class="n">${fa(s.page, 0)}</td><td><div class="t">${esc(s.title)}</div><small>${esc(s.agency)}${s.unit ? " · " + esc(s.unit) : ""}</small></td><td>${g.type === "flow" ? "انباشتی" : "سطحی"}</td><td class="n">${fa(g.latest[1])}<small> (${faDigits(String(g.latest[0]))})</small></td><td class="n">${g.type === "flow" ? fa(g.total) : fa(g.goal)}<small> (${faDigits(String(g.goalYear))})</small></td><td class="n">${pct(g.progress)}</td><td class="n">${g.pace == null ? "–" : fa(g.pace)}</td><td class="n">${g.need == null ? "–" : fa(g.need)}</td><td class="n">${g.corrected ? `<small>اصلاح‌شده؛ ۱۴۰۷: ${pct(g.base1407)}</small>` : g.ratio == null ? "–" : pct(g.ratio * 100)}</td><td>${gpill(g.status)}</td></tr>`; }).join("")}</tbody></table></div></div>`;
+    <tbody>${rows.map((s) => { const g = s.gap; return `<tr data-ws="${esc(s.id)}" tabindex="0"><td class="n">${fa(s.page, 0)}</td><td><div class="t">${esc(s.title)}</div><small>${esc(s.agency)}${s.unit ? " · " + esc(s.unit) : ""}</small></td><td>${g.type === "flow" ? "انباشتی" : "سطحی"}</td><td class="n" data-value="${g.latest[1]}">${fa(g.latest[1])}<small> (${faDigits(String(g.latest[0]))})</small></td><td class="n" data-value="${g.type === "flow" ? g.total : g.goal}">${g.type === "flow" ? fa(g.total) : fa(g.goal)}<small> (${faDigits(String(g.goalYear))})</small></td><td class="n">${pct(g.progress)}</td><td class="n">${g.pace == null ? "–" : fa(g.pace)}</td><td class="n">${g.need == null ? "–" : fa(g.need)}</td><td class="n" data-value="${g.corrected ? g.base1407 : (g.ratio == null ? "" : g.ratio * 100)}">${g.corrected ? `<small>اصلاح‌شده؛ ۱۴۰۷: ${pct(g.base1407)}</small>` : g.ratio == null ? "–" : pct(g.ratio * 100)}</td><td>${gpill(g.status)}</td></tr>`; }).join("")}</tbody></table></div></div>`;
 }
 
 function vGuide() {
@@ -1458,7 +1636,7 @@ function vGuide() {
     `${go("risks", "ریسک‌ها و موانع")}: موضوع‌بندی جمله‌های ریسک و مانع و فهرست کامل آن‌ها.`,
     `${go("analysis", "تحلیل، محدودیت‌ها و پیشنهادها")}: متن‌های تحلیلی خود گزارش و بخش «کیفیت داده».`]))}
   ${sec("measures", "سنجه‌ها و وضعیت‌ها", `<p><b>درصد تحقق</b> سنجهٔ اصلی خود گزارش است، یعنی «درصد تحقق هدف برنامه»: عملکرد تجمعی سال‌های آغاز برنامه تقسیم بر هدف همان سال‌ها. اگر کاربرگی این عدد را نداشته باشد، «درصد تحقق هدف سال ۱۴۰۴» جای آن را می‌گیرد. خانه‌های علامت‌دار مانند «+۱۰۲» نرخ تغییرند و درصد تحقق به شمار نمی‌آیند.</p>
-    <div class="tbl-wrap"><table class="numtable"><thead><tr><th>وضعیت تحقق</th><th>درصد تحقق</th></tr></thead><tbody>${STATUS.map((x, i) => `<tr><td>${pill(x.k)}</td><td>${["۱۰۰٪ و بیشتر", "۷۰ تا ۱۰۰٪", "۳۰ تا ۷۰٪", "کمتر از ۳۰٪", "عدد ندارد"][i]}</td></tr>`).join("")}</tbody></table></div>
+    <div class="tbl-wrap"><table class="numtable"><thead><tr><th>وضعیت تحقق</th><th>درصد تحقق</th></tr></thead><tbody>${STATUS.map((x, i) => `<tr><td>${pill(x.k)}</td><td data-value="${[100,70,30,0,""][i]}">${["۱۰۰٪ و بیشتر", "۷۰ تا ۱۰۰٪", "۳۰ تا ۷۰٪", "کمتر از ۳۰٪", "عدد ندارد"][i]}</td></tr>`).join("")}</tbody></table></div>
     <p class="note">«میانه» یعنی عدد وسط وقتی همه از کم به زیاد چیده شوند. چون چند درصد تحقق بسیار بزرگ (مانند ۴۵۰٪) میانگین را بی‌معنا می‌کنند، رادار از میانه استفاده می‌کند و درصدهای بالای ۲۰۰ را در محاسبه ۲۰۰ می‌گیرد.</p>`)}
   ${sec("gap", "فاصله تا هدف ۱۴۰۷", `<p>برای هر کاربرگی که هدف عددی ۱۴۰۷ و دست‌کم یک عدد عملکرد تا ۱۴۰۴ دارد، دو سرعت مقایسه می‌شود: سرعت پیشرفت تا امروز، و سرعتی که از این پس برای رسیدن به هدف لازم است.</p>
     ${li(["<b>هدف سطحی</b>، مانند «از ۵۸۹ به ۸۰۰ شرکت» یا «جذب سالانه…»: با آخرین عدد سنجیده می‌شود. «پیموده‌شده» یعنی چه سهمی از فاصلهٔ سال پایه تا هدف طی شده است.", "<b>هدف انباشتی</b>، مانند «برقراری ۲۶۰ هزار نقطه» یا هدفی که هر سال یکسان است: جمع کار انجام‌شده با جمع هدف‌های سالانه سنجیده می‌شود.", "جهت هدف از متن عنوان گرفته می‌شود: «کاهش» یعنی هدف رو به پایین است و بقیه رو به بالا."])}
@@ -1466,12 +1644,12 @@ function vGuide() {
     <p class="note">این برآورد ساده و خطی است و فرض می‌کند روند تا امروز ادامه پیدا کند. برای کاربرگ‌هایی که فقط یک عدد عملکرد دارند، سرعت قابل سنجش نیست.</p>`)}
   ${sec("assess", "ارزیابی اقدام‌ها", `<p>هر اقدام انجام‌شده و باقی‌مانده، با یک دستورکار سخت‌گیرانه و یکسان برای همهٔ کاربرگ‌ها، سه برچسب گرفته است:</p>${li(["<b>ارتباط با هدف:</b> مستقیم (خودِ شاخص را تغییر می‌دهد)، زمینه‌ساز (پیش‌نیاز با رابطهٔ علّی روشن)، ضعیف (همایش، مطالعه، تفاهم‌نامه و مانند آن)، بی‌ارتباط، یا خلاف هدف.", "<b>نوع اقدام:</b> سرمایه‌گذاری، ارائهٔ خدمت، مقررات، تأمین مالی، مطالعه، جلسه، آموزش، ترویج یا پایش.", "<b>اثر:</b> چند واحد درصد از هدف ۱۴۰۷ را جابه‌جا می‌کند؛ صفر یا حتی منفی هم ممکن است. هر جا متن اقدام عددی دارد (مثلاً «اتصال ۱۰ هزار نقطه» در برابر هدف ۲۶۰ هزار)، اثر از همان عدد حساب شده است. کنار هر برچسب، بازهٔ محتمل و میزان اطمینان هم آمده است."])}<p>این داوری ماشینی است و فقط بر متن گزارش تکیه دارد، نه بر بازدید میدانی. برای همین هر برچسب را می‌توانید در پنجرهٔ کاربرگ با زدن روی آن دستی عوض کنید. برچسب دستی در همین مرورگر می‌ماند و در صفحهٔ «${go("assess", "ارزیابی اقدام‌ها")}» می‌توانید فایلش را بگیرید یا وارد کنید.</p>`)}
   ${sec("scen", "سناریو و وزن", `${li(["<b>روند فعلی:</b> اگر سرعت تا ۱۴۰۴ ادامه یابد، در پایان ۱۴۰۵، ۱۴۰۶ و ۱۴۰۷ چند درصد از هدف برنامه به دست می‌آید. این عدد با فرمول و از روی عددهای خود کاربرگ حساب شده است؛ فقط جایی که کاربرگ عدد ندارد یا روندش آشکارا نادرست است، با داوری برآورد شده و این در جدول نوشته شده است.", "<b>اقدامات اصلاحی:</b> برای هر پروژه دو تا پنج اقدام عملی پیشنهاد شده، با دستگاه مسئول، سال آغاز، هزینهٔ تقریبی و افزودهٔ برآوردی تا هر سال. اقدام‌هایی که باید حذف یا جایگزین شوند هم با جایگزینشان آمده‌اند.", "<b>میانگین‌ها:</b> هر پروژه در میانگین حداکثر ۱۰۰٪ به حساب می‌آید تا یک پروژهٔ پیش‌افتاده کمبود بقیه را نپوشاند.", `<b>وزن پیشنهادی:</b> هر پروژه در شش معیار از ۱ تا ۵ نمره گرفته است (${WCRIT.map(([, l]) => l).join("، ")}). وزن نسبی یعنی جمع نمره‌ها تقسیم بر میانگین همه. در صفحهٔ «${go("scenario", "سناریو و پیش‌بینی")}» می‌توانید میان «وزن برابر» و «وزن پیشنهادی» جابه‌جا شوید.`])}<p class="note">پیش‌بینی‌ها خطی‌اند و پیشنهادها برآوردی کارشناسی‌اند؛ برای تصمیم، آن‌ها را با دستگاه متولی و دادهٔ تازه بسنجید.</p>`)}
-  ${sec("filters", "فیلترها", li(["ردیف فیلتر بالای صفحه همهٔ بخش‌ها را با هم محدود می‌کند: مجموعه (همه، ۲۹ هدف یا ۱۳۱ کاربرگ)، حوزه، دستگاه متولی، شهرستان، وضعیت تحقق و منبع مالی.", "هر فهرست انتخاب، کادر جست‌وجو دارد و چند گزینه را با هم می‌پذیرد. شمار کاربرگ‌های هر گزینه کنار آن آمده است.", "روی نوار یک حوزه یا دستگاه، یا روی یک شهرستان در نقشه بزنید تا داشبورد به همان مورد محدود شود.", "فیلترهای فعال زیر ردیف فیلتر دیده می‌شوند و با «×» برداشته می‌شوند. «پاک کردن همهٔ فیلترها» همه را برمی‌دارد.", "مرورگر فیلترها و پوسته را به یاد می‌سپارد و دفعهٔ بعد همان‌ها را نشان می‌دهد."]))}
+  ${sec("filters", "فیلترها", li(["ردیف فیلتر بالای صفحه همهٔ بخش‌ها را با هم محدود می‌کند: مجموعه (همه، ۲۹ هدف یا ۱۳۱ کاربرگ)، حوزه، دستگاه متولی، شهرستان، وضعیت تحقق و منبع مالی.", "هر فهرست انتخاب، کادر جست‌وجو دارد و چند گزینه را با هم می‌پذیرد. شمار کاربرگ‌های هر گزینه کنار آن آمده است.", "روی نوار یک حوزه یا دستگاه، یا روی یک شهرستان در نقشه بزنید تا داشبورد به همان مورد محدود شود.", "فیلترهای فعال زیر ردیف فیلتر دیده می‌شوند و با «×» برداشته می‌شوند. «پاک کردن همهٔ فیلترها» همه را برمی‌دارد.", "در هر جدول، با زدن عنوان ستون ترتیب ردیف‌ها عوض می‌شود. روی نماد قیف کنار سرستون بزنید، بازهٔ عددی یا متن دلخواه را وارد کنید و «تأیید» را بزنید. می‌توانید چند ستون را هم‌زمان فیلتر کنید. فیلتر ستونی فقط روی همان جدول اثر دارد.", "مرورگر فیلترهای سراسری و پوسته را به یاد می‌سپارد و دفعهٔ بعد همان‌ها را نشان می‌دهد."]))}
   ${sec("search", "جست‌وجو", `${li(["کادر جست‌وجو در عنوان‌ها، دستگاه‌ها، شهرستان‌ها، اقدام‌ها، ریسک‌ها، موانع، ملاحظات و متن کامل گزارش می‌گردد. نتیجه‌ها در سه گروه می‌آیند و با زدن هر نتیجه، کاربرگ یا همان بند گزارش باز می‌شود.", "غلط تایپی، «ی» و «ک» عربی، نیم‌فاصله، جمع و مفرد (مانند «مدارس» و «مدرسه») و صفحه‌کلید انگلیسی را خود جست‌وجو درست می‌کند.", "هم‌معنی‌ها و کوته‌نوشت‌ها هم گشته می‌شوند؛ مانند «توریست» و «گردشگر»، «AI» و «هوش مصنوعی»، یا «آبفا» و «آب و فاضلاب».", "عبارت دقیق را در گیومه بنویسید. پیش از واژه‌ای که نمی‌خواهید «-» بگذارید. برای رفتن به یک صفحه، «ص» و شمارهٔ صفحه را بنویسید."])}<p>نمونه‌ها (بزنید تا جست‌وجو شود):</p><div class="sr-ex" style="padding:0">${["تحریم", "دانشبنیان", "توریست", "مدارس", "jpvdl", '"آب شرب"', "تحریم -ارز", "ص ۴۵"].map(ex).join("")}</div>`)}
   ${sec("outputs", "اکسل، چاپ و پیوند", li(["<b>دریافت اکسل:</b> در کاوشگر، فاصله تا هدف، ریسک‌ها و کارنامهٔ دستگاه‌ها. فایل راست‌به‌چپ است، سطر عنوانش ثابت می‌ماند و ستون‌ها فیلتر دارند. در هر بخش، همان کاربرگ‌هایی که با فیلترها روی صفحه‌اند در فایل می‌آیند.", "<b>چاپ یا ذخیرهٔ پی‌دی‌اف:</b> در کارنامهٔ هر دستگاه. منو و فیلترها در چاپ پنهان می‌شوند و صفحه برای برگهٔ A4 آماده می‌شود.", "<b>پیوند:</b> دکمهٔ «پیوند» در بالای صفحه نشانی همین نما را با همهٔ فیلترهایش کپی می‌کند. هر کس آن را باز کند، همین را می‌بیند. هر کاربرگ هم نشانی جداگانه‌ای دارد که با باز کردنش در نوار نشانی دیده می‌شود."]))}
   ${sec("data", "منبع داده و محدودیت‌ها", li([`منبع: ${esc(D.meta.source)}؛ ${esc(D.meta.publisher)}، ${esc(D.meta.date)}.`, "کاربرگ‌ها از روی تصویر صفحه‌های گزارش خوانده شده‌اند و همهٔ ۱۶۰ کاربرگ یک بار دیگر خانه‌به‌خانه با گزارش مقایسه شده‌اند.", "موضوع‌بندی ریسک‌ها و موانع ماشینی است و با واژه‌های کلیدی انجام شده؛ جای داوری کارشناس را نمی‌گیرد.", "برای دو کاربرگ (صفحه‌های ۲۰۷ و ۲۰۸)، پیوست گزارش شهرستانی نام نبرده است.", `مرز شهرستان‌ها: ${esc(D.map.attribution)}`]))}
   ${sec("keys", "میان‌برها", li(["<b>/</b> رفتن به کادر جست‌وجو", "<b>↑ و ↓</b> جابه‌جایی میان نتیجه‌های جست‌وجو، و <b>Enter</b> برای باز کردن نتیجه", "<b>Esc</b> بستن کاربرگ، فهرست یا منو", "دکمهٔ پوسته در بالای صفحه میان پوستهٔ سیستم، روشن و تیره می‌چرخد.", "دکمهٔ «جمع کردن منو» پایین منو، منو را به ستونی از نمادها تبدیل می‌کند تا جای بیشتری برای داشبورد بماند. نام هر بخش با نگه‌داشتن نشانگر روی نمادش دیده می‌شود."]))}
-  ${sec("versions", "نسخه‌ها", `<p>شمارهٔ نسخه پایین هر صفحه آمده است. هر تغییر منتشرشده، این شماره را یک پله بالا می‌برد.</p>${li(["<b>۲٫۰:</b> ارزیابی همهٔ اقدام‌ها (ارتباط، نوع و اثر هر اقدام، با امکان برچسب دستی)، اقدام‌های اصلاحی و جایگزین، سناریوهای ۱۴۰۵ تا ۱۴۰۷ با روند فعلی و با اقدامات اصلاحی، وزن پیشنهادی پروژه‌ها و شمارهٔ رسمی هر کاربرگ.", "<b>۱٫۱۴:</b> لوگوی رادار و پویانمایی ورود. دکمهٔ جمع کردن منو به پایین منو رفت و متن پایین منو هم تراز دوطرفه شد.", "<b>۱٫۱۳:</b> نمودار «درصد تحقق در برابر ریسک» چهار بخش نام‌دار، پویانمایی و راهنمای اندازه گرفت و برچسب‌های همهٔ نمودارها در جای درست نشستند.", "<b>۱٫۱۲:</b> منو در صفحه‌های پهن هم جمع می‌شود و انتخاب در مرورگر می‌ماند.", "<b>۱٫۱۱:</b> صفحهٔ راهنما اضافه شد.", "<b>۱٫۱۰:</b> متن‌های بلند گزارش در صفحه‌های پهن دوستونه شدند.", "<b>۱٫۹:</b> فاصله تا هدف ۱۴۰۷، کارنامهٔ دستگاه‌ها، فایل اکسل، پیوند با فیلتر، نقشهٔ واقعی استان، بازبینی کامل داده‌ها.", "<b>۱٫۸:</b> نمایش شمارهٔ نسخه.", "<b>پیش از ۱٫۸:</b> نخستین نسخهٔ هفت‌بخشی، جست‌وجوی فازی، فهرست‌های انتخاب جست‌وجوپذیر، تراز دوطرفهٔ متن‌ها و منوی سمت راست در همهٔ اندازه‌های صفحه."])}`)}
+  ${sec("versions", "نسخه‌ها", `<p>شمارهٔ نسخه پایین هر صفحه آمده است. هر تغییر منتشرشده، این شماره را یک پله بالا می‌برد.</p>${li(["<b>۲٫۱</b> مرتب‌سازی و فیلتر ستونی در همهٔ جدول‌ها.", "<b>۲٫۰:</b> ارزیابی همهٔ اقدام‌ها (ارتباط، نوع و اثر هر اقدام، با امکان برچسب دستی)، اقدام‌های اصلاحی و جایگزین، سناریوهای ۱۴۰۵ تا ۱۴۰۷ با روند فعلی و با اقدامات اصلاحی، وزن پیشنهادی پروژه‌ها و شمارهٔ رسمی هر کاربرگ.", "<b>۱٫۱۴:</b> لوگوی رادار و پویانمایی ورود. دکمهٔ جمع کردن منو به پایین منو رفت و متن پایین منو هم تراز دوطرفه شد.", "<b>۱٫۱۳:</b> نمودار «درصد تحقق در برابر ریسک» چهار بخش نام‌دار، پویانمایی و راهنمای اندازه گرفت و برچسب‌های همهٔ نمودارها در جای درست نشستند.", "<b>۱٫۱۲:</b> منو در صفحه‌های پهن هم جمع می‌شود و انتخاب در مرورگر می‌ماند.", "<b>۱٫۱۱:</b> صفحهٔ راهنما اضافه شد.", "<b>۱٫۱۰:</b> متن‌های بلند گزارش در صفحه‌های پهن دوستونه شدند.", "<b>۱٫۹:</b> فاصله تا هدف ۱۴۰۷، کارنامهٔ دستگاه‌ها، فایل اکسل، پیوند با فیلتر، نقشهٔ واقعی استان، بازبینی کامل داده‌ها.", "<b>۱٫۸:</b> نمایش شمارهٔ نسخه.", "<b>پیش از ۱٫۸:</b> نخستین نسخهٔ هفت‌بخشی، جست‌وجوی فازی، فهرست‌های انتخاب جست‌وجوپذیر، تراز دوطرفهٔ متن‌ها و منوی سمت راست در همهٔ اندازه‌های صفحه."])}`)}
   </div>`;
 }
 
@@ -1539,7 +1717,7 @@ function vAssess() {
   <div class="grid cols-2">
     <div class="panel"><h3>ارتباط اقدام‌ها با هدف</h3><p class="hint">سهم هر برچسب در اقدام‌های انجام‌شده و باقی‌مانده.</p>${bars([{ label: "انجام‌شده", value: 1, max: 1, stack: parts(D0), display: fa(D0.length, 0) }, { label: "باقی‌مانده", value: 1, max: 1, stack: parts(R0), display: fa(R0.length, 0) }], { max: 1 })}<div class="legend">${REL.map((r) => `<span><i class="sw" style="background:${r.color}"></i>${r.long}</span>`).join("")}</div></div>
     <div class="panel"><h3>نوع اقدام‌ها</h3><p class="hint">شمار هر نوع و ترکیب ارتباطش با هدف. جلسه، مطالعه و ترویج کم‌اثرترین‌اند مگر به سرمایه‌گذاری بزرگی راه باز کنند.</p>${bars(types)}</div>
-    <div class="panel span-2"><h3>کارایی اقدام‌های دستگاه‌ها</h3><p class="hint">برای اقدام‌های انجام‌شده: چه سهمی مستقیم یا زمینه‌ساز بوده و جمع اثرشان چند واحد درصد از هدف‌ها بوده است.</p>
+    <div class="panel span-2"><h3>کارایی اقدام‌های دستگاه‌ها</h3><p class="hint">سهم اقدام‌های مستقیم یا زمینه‌ساز از میان اقدام‌های انجام‌شده محاسبه شده است. ستون «جمع اثر» امتیاز اقدام‌ها را روی هدف‌های گوناگون جمع می‌کند. دستگاهی با کاربرگ‌های بیشتر می‌تواند جمع بزرگ‌تری داشته باشد؛ برای مقایسه، اثر هر اقدام را در کاربرگ هدف خودش ببینید.</p>
       <div class="tbl-wrap"><table><thead><tr><th>دستگاه</th><th>اقدام انجام‌شده</th><th>مستقیم یا زمینه‌ساز</th><th>جمع اثر (واحد درصد)</th><th>بی‌ارتباط</th><th>خلاف هدف</th></tr></thead><tbody>${ags.map((x) => `<tr style="cursor:default"><td>${esc(x.a)}</td><td class="n">${fa(x.n, 0)}</td><td class="n">${pct(x.eff)}</td><td class="n">${sp(x.imp)}</td><td class="n">${fa(x.none, 0)}</td><td class="n">${fa(x.counter, 0)}</td></tr>`).join("")}</tbody></table></div></div>
   </div>
   <div class="panel" style="margin-top:14px"><div class="panel-head"><h3 id="alist">اقدام‌ها (${fa(shown.length, 0)})</h3><div class="theme-chips" style="margin:0">${REL.map((r) => `<button type="button" data-arel="${r.k}" aria-pressed="${assessRel.has(r.k)}">${r.label}</button>`).join("")}</div></div>
@@ -1581,7 +1759,7 @@ function vScenario() {
   </div>
   <div class="panel" style="margin-top:14px"><h3>جدول پروژه‌ها</h3><p class="hint">به ترتیب بیشترین افزوده با اقدامات اصلاحی${W ? " (ضرب در وزن)" : ""}. «مبنا» نشان می‌دهد روند فعلی از عدد کاربرگ آمده یا از داوری.</p>
     <div class="tbl-wrap"><table><thead><tr><th>شماره</th><th>پروژه</th><th>وزن</th><th>مبنا</th>${Y.map((y) => `<th>روند ${yr(y)}</th>`).join("")}${Y.map((y) => `<th>اصلاحی ${yr(y)}</th>`).join("")}<th>افزوده ۱۴۰۷</th></tr></thead>
-    <tbody>${rows.map((s) => { const a = s.assess; return `<tr data-ws="${esc(s.id)}" tabindex="0"><td class="n">${esc(code(s))}</td><td><div class="t">${esc(s.title)}</div><small>${esc(s.agency)}</small></td><td class="n">${fa(a.w)}</td><td>${a.base_basis === "judgement" ? "داوری" : "عدد"}</td>${Y.map((y) => `<td class="n">${pct(a.base?.[y])}</td>`).join("")}${Y.map((y) => `<td class="n">${pct(a.fix?.[y])}</td>`).join("")}<td class="n">${sp((a.fix?.["1407"] ?? 0) - (a.base?.["1407"] ?? 0))}</td></tr>`; }).join("")}</tbody></table></div></div>`;
+    <tbody>${rows.map((s) => { const a = s.assess; return `<tr data-ws="${esc(s.id)}" tabindex="0"><td class="n" data-value="${s.no}">${esc(code(s))}</td><td><div class="t">${esc(s.title)}</div><small>${esc(s.agency)}</small></td><td class="n">${fa(a.w)}</td><td>${a.base_basis === "judgement" ? "داوری" : "عدد"}</td>${Y.map((y) => `<td class="n">${pct(a.base?.[y])}</td>`).join("")}${Y.map((y) => `<td class="n">${pct(a.fix?.[y])}</td>`).join("")}<td class="n">${sp((a.fix?.["1407"] ?? 0) - (a.base?.["1407"] ?? 0))}</td></tr>`; }).join("")}</tbody></table></div></div>`;
 }
 const code = (s) => (s.set === "t" ? `هدف ${fa(s.no, 0)}` : `کاربرگ ${fa(s.no, 0)}`);
 
@@ -1670,9 +1848,12 @@ function vAgencyCard() {
 
 const VIEWS = { overview: vOverview, targets: vTargets, gap: vGap, agency: vAgencyCard, guide: vGuide, assess: vAssess, scenario: vScenario, explorer: vExplorer, agencies: vAgencies, counties: vCounties, risks: vRisks, analysis: vAnalysis };
 function renderView() {
+  if (columnPopup?.matches(":popover-open")) columnPopup.hidePopover();
   document.getElementById("page-title").textContent = VIEW_NAMES[view];
   document.title = "رادار یزد پایدار";
-  document.getElementById("view").innerHTML = VIEWS[view]();
+  const root = document.getElementById("view");
+  root.innerHTML = VIEWS[view]();
+  setupTables(root, view === "agency" ? "agency-" + agencyIdx : view);
   const navKey = view === "agency" ? "agencies" : view;
   document.querySelectorAll("#nav a").forEach((a) => { if (a.dataset.view === navKey) a.setAttribute("aria-current", "page"); else a.removeAttribute("aria-current"); });
 }
@@ -1682,7 +1863,6 @@ document.getElementById("view").addEventListener("click", (e) => {
   const ws = t.closest("[data-ws]"); if (ws) { openSheet(ws.dataset.ws); return; }
   const act = t.closest("[data-act]");
   if (act) { const a = act.dataset.act, k = act.dataset.key; if (a === "theme") { riskTheme = k; go("risks", "stmts"); } else setOnly(a, k); return; }
-  const so = t.closest("[data-sort]"); if (so) { const k = so.dataset.sort; sortState = { key: k, dir: sortState.key === k ? -sortState.dir : (COLS.find((c) => c.key === k).n ? -1 : 1) }; store.set("yp-sort", sortState); renderView(); return; }
   const cty = t.closest("[data-county]"); if (cty) { const c = cty.dataset.county; F.county.has(c) ? F.county.delete(c) : (F.county.clear(), F.county.add(c)); changed(); return; }
   const me = t.closest("[data-metric]"); if (me) { mapMetric = me.dataset.metric; renderView(); return; }
   const ar = t.closest("[data-arel]"); if (ar) { const k = ar.dataset.arel; assessRel.has(k) ? assessRel.delete(k) : assessRel.add(k); stmtLimit = 60; renderView(); document.getElementById("alist")?.scrollIntoView({ block: "start" }); return; }
@@ -1699,12 +1879,16 @@ document.getElementById("view").addEventListener("click", (e) => {
   const xl = t.closest("[data-xlsx]");
   if (xl) {
     const k = xl.dataset.xlsx, L = applyFilters(SHEETS);
-    if (k === "gap") XLSX.gap(gapFilter ? L.filter((s) => s.gap?.status === gapFilter) : L);
+    const visibleSheets = () => {
+      const byId = new Map(SHEETS.map((s) => [s.id, s]));
+      return Array.from(document.querySelectorAll("#view tbody tr[data-ws]:not([hidden])"), (row) => byId.get(row.dataset.ws));
+    };
+    if (k === "gap") XLSX.gap(visibleSheets());
     else if (k === "risks") XLSX.statements(L);
     else if (k === "actions") XLSX.actions(L.filter((s) => s.assess));
-    else if (k === "scenario") XLSX.scenario(L.filter((s) => s.assess));
-    else if (k === "agency") { const st = agencyStats()[agencyIdx]; XLSX.sheets(st.g, "کارنامه " + st.a, `yazd-paydar-agency-${agencyIdx + 1}.xlsx`); }
-    else { const col = COLS.find((c) => c.key === sortState.key) || COLS[0]; XLSX.sheets(L.slice().sort((a, b) => { const x = col.get(a), y = col.get(b); return (x < y ? -1 : x > y ? 1 : 0) * sortState.dir; }), "کاربرگ‌ها"); }
+    else if (k === "scenario") XLSX.scenario(visibleSheets());
+    else if (k === "agency") { const st = agencyStats()[agencyIdx]; XLSX.sheets(visibleSheets(), "کارنامه " + st.a, `yazd-paydar-agency-${agencyIdx + 1}.xlsx`); }
+    else XLSX.sheets(visibleSheets(), "کاربرگ‌ها");
     return;
   }
   if (t.closest("[data-print]")) { window.print(); return; }
@@ -1741,7 +1925,7 @@ function openSheet(id, fromHash) {
     const yrs = ["1400", ...YEARS, "1408"].filter((y) => YEARS.includes(y) || rows.some((r) => y in r.raw));
     const achI = ind ? s.achByInd?.[ind] : (Object.keys(s.achByInd || {}).length ? null : s.achRaw);
     const achRow = achI && Object.keys(achI).length ? `<tr><td>درصد تحقق</td>${yrs.map((y) => `<td class="num">${achI[y] == null ? "" : esc(faDigits(achI[y]))}</td>`).join("")}<td class="num">${achI.program == null ? "" : esc(faDigits(achI.program))}</td></tr>` : "";
-    return `<div class="tbl-wrap" style="margin-top:8px"><table class="numtable"><thead><tr><th>${ind ? esc(ind) : ""}</th>${yrs.map((y) => `<th>${faDigits(y)}</th>`).join("")}<th>تجمعی برنامه</th></tr></thead><tbody>${rows.map((r) => `<tr><td>${kindL[r.kind] || esc(r.kind)}</td>${yrs.map((y) => `<td class="num">${r.raw[y] == null ? "" : esc(faDigits(r.raw[y]))}</td>`).join("")}<td class="num">${r.cum == null ? "" : esc(faDigits(r.cum))}</td></tr>`).join("")}${achRow}</tbody></table></div>`;
+    return `<div class="tbl-wrap" style="margin-top:8px"><table class="numtable"><thead><tr><th>${ind ? esc(ind) : "نوع ردیف"}</th>${yrs.map((y) => `<th>${faDigits(y)}</th>`).join("")}<th>تجمعی برنامه</th></tr></thead><tbody>${rows.map((r) => `<tr><td>${kindL[r.kind] || esc(r.kind)}</td>${yrs.map((y) => `<td class="num">${r.raw[y] == null ? "" : esc(faDigits(r.raw[y]))}</td>`).join("")}<td class="num">${r.cum == null ? "" : esc(faDigits(r.cum))}</td></tr>`).join("")}${achRow}</tbody></table></div>`;
   };
   const sec = (label, arr) => arr && arr.length ? `<div class="sec"><h3>${esc(label)} <span class="n">${fa(arr.filter((x) => !x.startsWith("§")).length, 0)} بند</span></h3><ul>${arr.map((x) => x.startsWith("§") ? `<li class="sub">${esc(x.slice(1))}</li>` : `<li>${esc(x)}</li>`).join("")}</ul></div>` : "";
   const an = s.analysis;
@@ -1759,6 +1943,7 @@ function openSheet(id, fromHash) {
     ${s.footnotes?.length ? `<div class="sec"><h3>پانویس‌ها</h3><ul>${s.footnotes.map((x) => `<li class="note">${esc(x)}</li>`).join("")}</ul></div>` : ""}
     ${an ? `<div class="sec"><h3>تبیین گزارش (بخش ۷)</h3><div class="prose" style="font-size:13.5px">${esc(an.text).split(/\n+/).map((p) => `<p>${p}</p>`).join("")}</div></div>` : ""}
     <div class="sec"><h3>شهرستان‌ها</h3><div class="chips-row" style="margin:0">${s.counties.length ? s.counties.map((c) => `<span class="tag">${esc(c)}</span>`).join("") : '<span class="note">در پیوست نیامده است.</span>'}</div></div>`;
+  setupTables(drawer, s.id);
   drawer.hidden = false; scrim.hidden = false; document.body.style.overflow = "hidden";
   drawer.scrollTop = 0;
   document.getElementById("dr-close").focus();
