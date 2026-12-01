@@ -9,7 +9,7 @@ const srv = http.createServer((req, res) => {
   const f = path.join(ROOT, decodeURIComponent(req.url.split('?')[0]).replace(/^\/+/, '') || 'index.html');
   fs.readFile(f, (e, b) => { if (e) { res.writeHead(404); res.end(); return; } res.writeHead(200, { 'Content-Type': TYPES[path.extname(f)] || 'application/octet-stream' }); res.end(b); });
 });
-const VIEWS = ['overview', 'targets', 'gap', 'explorer', 'agencies', 'ag-0', 'counties', 'risks', 'analysis', 'guide', 'assess', 'scenario'];
+const VIEWS = ['overview', 'targets', 'gap', 'explorer', 'agencies', 'ag-0', 'counties', 'risks', 'analysis', 'guide', 'assess', 'scenario', 'review'];
 const issues = [];
 const note = (m) => { issues.push(m); };
 
@@ -83,6 +83,15 @@ srv.listen(0, async () => {
   if (!(await count()).startsWith('۲۹')) note(`interact: set «29» shows ${await count()}`);
   await p.click('[data-set="all"]');
   await p.goto(url + '#explorer'); await p.waitForSelector('tbody tr');
+  await p.goto(url + '#review');
+  await p.waitForSelector('#view tr[data-ws]');
+  if (await p.locator('#view tr[data-ws]').count() !== 45) note('incomplete worksheet review');
+  const land = p.locator('#view tr[data-ws="ws-131"]');
+  if (!(await land.textContent()).includes('۸۰ از ۲۳۰ یعنی ۳۴٫۸٪')) note('missing narrative-based irrigation comparison');
+  await land.click();
+  if (!(await p.locator('#drawer').textContent()).includes('۱۵۰ هکتار باقی‌مانده')) note('missing evidence in worksheet drawer');
+  await p.click('#dr-close');
+  await p.goto(url + '#explorer'); await p.waitForSelector('#view table');
   const agreements = p.locator('#view tr[data-ws="ws-47"]');
   for (const [percent, expected] of [['450', '۹ از ۲ یعنی ۴۵۰٪'], ['180', '۹ از ۵ یعنی ۱۸۰٪']]) {
     if (await agreements.locator('td[data-value="' + percent + '"]').filter({hasText: expected}).count() !== 1)

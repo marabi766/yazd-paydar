@@ -324,8 +324,13 @@ def comparisons(page, rows):
             final = {149: 100, 170: 1, 211: 4, 222: 1}[page]
         elif page in {147, 223, 224, 226, 227, 228, 229, 230, 231, 233, 242, 243, 244}:
             final = max((t[y] for y in PROGRAM_YEARS if t.get(y) is not None), default=None)
+            if page == 242 and ind == "تخت":
+                actual = final_actual = num(perf.get("cum"))
         elif page == 246 and ind == "درصد":
+            actual = final_actual = num(perf["cum"])
+            plan = num(target["cum"])
             final = 100
+            basis = "درصد تکمیل مطالعه بر پایهٔ ستون تجمعی عملکرد و هدف"
         if (page in {41, 49} and not common_target) or page == 54:
             basis = "هدف و عملکرد هم‌واحد برای این ردیف ثبت نشده است."
         if page in {11, 15, 187}:
@@ -335,7 +340,47 @@ def comparisons(page, rows):
         result.sort(key=lambda c: c["indicator"] != "مجموع عملکرد")
     if page == 49:
         result.sort(key=lambda c: c["indicator"] != "صدور گواهینامه")
+    if page in {242, 244, 246}:
+        result.sort(key=lambda c: c["indicator"] != "درصد")
+        result[0]["indicator"] = "پیشرفت مطالعه" if page == 246 else "پیشرفت فیزیکی"
     return result
+
+
+def apply_comparison_review(sheets):
+    """Evidence from the printed action lists and notes, after all worksheets are loaded."""
+    notes = json.loads((SRC / "comparison_review.json").read_text(encoding="utf-8"))
+    by_page = {s["page"]: s for s in sheets}
+    for page, note in notes.items():
+        by_page[int(page)]["comparisonNote"] = note
+
+    def metric(indicator, period, final, basis):
+        return dict(indicator=indicator, period=period, final=final, basis=basis)
+
+    # Same agency, project, sites and actions. Keep the two printed tables intact.
+    by_page[96]["comparisons"] = [dict(by_page[92]["comparisons"][0],
+                                       indicator="تعداد مهمان‌شهرها (جدول صفحهٔ ۹۲)")]
+    by_page[54]["comparisons"].insert(0, metric("سهم کاهش محقق‌شده نسبت به خط پایه",
+        [None, None], [None, None], "نرخ پایه برای محاسبهٔ مقدار کاهش در گزارش نیامده است."))
+    by_page[113]["comparisons"] = [metric("سهم تفکیک در مبدأ توسط مردم و شهرداری (درصد)",
+                                             [2.5, None], [2.5, None], "ملاحظات کاربرگ")]
+    by_page[131]["comparisons"] = [metric("آبیاری فضای سبز با آب جایگزین (هکتار)",
+                                             [30 + 50, None], [30 + 50, 230], "اقدامات انجام‌شده")]
+    progress = by_page[137]["achProg"]
+    by_page[137]["comparisons"] = [metric("آخرین پیشرفت مستند فاز اول (در ۱۴۰۳)",
+                                             [progress, None], [progress, 100], "عملکرد تجمعی چاپ‌شده و شرح بهره‌برداری")]
+    by_page[138]["comparisons"].insert(0, metric("تعداد ایستگاه‌های تکمیل‌شده",
+                                                    [0, None], [0, 6], "عنوان کاربرگ و شرح وضعیت هر شش ایستگاه"))
+    # Count completed milestones. No assumption about their relative cost or duration.
+    for page, complete, planned, terminal in [(195, 4, 4, 7), (197, 0, None, 3),
+                                               (198, 2, 2, 4), (207, 0, 1, 3)]:
+        by_page[page]["comparisons"] = [metric("تعداد فازهای کامل", [complete, planned],
+                                                [complete, terminal], "فهرست فازهای انجام‌شده و باقی‌مانده و جدول زمان‌بندی")]
+    by_page[208]["comparisons"] = [metric("تحقق فاز اول", [by_page[208]["ach1404"] / 100, 1],
+                                           [None, None], "درصد چاپ‌شدهٔ فاز اول؛ وزن این فاز در هدف نهایی معلوم نیست.")]
+    by_page[127]["comparisons"].extend([
+        metric("طول خط لوله‌گذاری‌شده (کیلومتر)", [91, None], [91, 166], "اقدامات انجام‌شده"),
+        metric("حجم مخزن (مترمکعب)", [120000, None], [120000, 160000], "اقدامات انجام‌شده"),
+    ])
 
 
 def status_of(a: float | None) -> str:
@@ -492,6 +537,7 @@ def main() -> int:
                 "flags": flags,
                 "gap": gap_to_1407(w["title"], rows),
             })
+    apply_comparison_review(sheets)
     # Expert assessment (source/assessment.json): labels for every action, corrective actions, scenarios and weights.
     ap = SRC / "assessment.json"
     if ap.exists():

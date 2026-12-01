@@ -488,7 +488,7 @@ function hideSplash(now) {
 document.getElementById("splash")?.addEventListener("click", () => hideSplash(true));
 addEventListener("keydown", (e) => { if (document.getElementById("splash") && !document.getElementById("splash").classList.contains("done")) hideSplash(true); }, { once: true });
 // Release number and date, shown at the foot of every page. Raise it with every change that is published.
-const APP_VERSION = { n: "2.6", date: "۱۴۰۵/۰۹/۱۰" };
+const APP_VERSION = { n: "2.7", date: "۱۴۰۵/۰۹/۱۰" };
 /* ================= helpers ================= */
 const NF = new Intl.NumberFormat("fa-IR", { maximumFractionDigits: 1 });
 const weightFormat = new Intl.NumberFormat("fa-IR", { maximumFractionDigits: 3 });
@@ -525,6 +525,7 @@ let gapFilter = null;
 const pill = (k) => { const s = ST[k] || ST.na; return `<span class="pill"><span class="dot" style="background:${s.color}"></span>${s.icon} ${esc(s.label)}</span>`; };
 
 const ICONS = {
+  review: '<path d="M5 3h10l4 4v14H5z"/><path d="m8 13 3 3 5-6"/>',
   overview: '<rect x="3" y="3" width="7" height="9" rx="1.5"/><rect x="14" y="3" width="7" height="5" rx="1.5"/><rect x="14" y="12" width="7" height="9" rx="1.5"/><rect x="3" y="16" width="7" height="5" rx="1.5"/>',
   targets: '<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.5"/>',
   explorer: '<path d="M3 5h18M3 12h18M3 19h18"/><path d="M7 5v14"/>',
@@ -540,7 +541,7 @@ const ICONS = {
 const NAV = [
   { title: "داشبوردها", items: [["overview", "نمای کلی"], ["targets", "اهداف کمی ۲۹‌گانه"], ["gap", "فاصله تا هدف ۱۴۰۷"], ["explorer", "کاوشگر کاربرگ‌ها"]] },
   { title: "تحلیل", items: [["assess", "ارزیابی اقدام‌ها"], ["scenario", "سناریو و پیش‌بینی ۱۴۰۷"], ["agencies", "دستگاه‌های متولی"], ["counties", "شهرستان‌ها"], ["risks", "ریسک‌ها و موانع"]] },
-  { title: "گزارش", items: [["analysis", "تحلیل، محدودیت‌ها و پیشنهادها"], ["guide", "راهنما"]] },
+  { title: "گزارش", items: [["analysis", "تحلیل، محدودیت‌ها و پیشنهادها"], ["review", "بررسی درصدهای ناقص"], ["guide", "راهنما"]] },
 ];
 const VIEW_NAMES = { ...Object.fromEntries(NAV.flatMap((g) => g.items)), agency: "کارنامهٔ دستگاه" };
 
@@ -1497,6 +1498,12 @@ const COLS = [
   ...comparisonColumns,
   { key: "status", label: "وضعیت", get: (s) => STATUS.findIndex((x) => x.k === s.status), show: (s) => pill(s.status) },
 ];
+function vComparisonReview() {
+  const rows = applyFilters(SHEETS).filter((s) => s.comparisonNote);
+  return `<div class="page-head"><h2>بررسی ۴۵ کاربرگ با درصد ناقص در نسخهٔ ۲٫۶</h2><p>هر ردیف نشان می‌دهد برای شاخص مشخص‌شده کدام نسبت از خود گزارش به دست می‌آید و چه داده‌ای برای نسبت دیگر کم است. با انتخاب ردیف، جدول اصلی و متن کاربرگ را ببینید.</p></div>
+  <div class="tbl-wrap"><table><thead><tr><th>صفحهٔ گزارش</th><th>کاربرگ و شاخص</th>${comparisonColumns.map((c) => `<th>${c.label}</th>`).join("")}<th>نتیجهٔ بررسی جدول و متن گزارش</th></tr></thead>
+  <tbody>${rows.map((s) => `<tr data-ws="${esc(s.id)}" tabindex="0"><td data-value="${s.page}">${fa(s.page, 0)}</td><td>${esc(s.title)}${s.comparisons[0]?.indicator ? `<small style="display:block">${esc(s.comparisons[0].indicator)}</small>` : ""}</td>${comparisonColumns.map((c) => `<td data-value="${esc(c.get(s))}">${comparisonText(s.comparisons[0]?.[c.key])}</td>`).join("")}<td style="min-width:16em;line-height:1.9">${esc(s.comparisonNote)}</td></tr>`).join("")}</tbody></table></div>`;
+}
 function vExplorer() {
   const L = applyFilters(SHEETS);
   return `<div class="page-head card-head"><div><h2>کاوشگر کاربرگ‌ها</h2><p>همهٔ ۱۶۰ کاربرگ گزارش در یک جدول. با زدن سرستون مرتب کنید، با نماد قیف کنار سرستون بازه یا متن را فیلتر کنید و با زدن هر ردیف، کاربرگ کامل (عددهای سال‌به‌سال، اقدام‌ها، ریسک‌ها، موانع و ملاحظات) را ببینید.</p></div><div class="card-actions"><button type="button" class="icon-btn xl-btn" data-xlsx="sheets">دریافت اکسل (${fa(L.length, 0)} کاربرگ)</button><button type="button" class="icon-btn" data-copylink="1">کپی پیوند با فیلترهای سراسری</button></div></div>
@@ -1697,7 +1704,7 @@ function vGuide() {
   ${sec("outputs", "اکسل، چاپ و پیوند", li(["<b>دریافت اکسل:</b> در کاوشگر، فاصله تا هدف، ریسک‌ها و کارنامهٔ دستگاه‌ها. فایل راست‌به‌چپ است، سطر عنوانش ثابت می‌ماند و ستون‌ها فیلتر دارند. در هر بخش، همان کاربرگ‌هایی که با فیلترها روی صفحه‌اند در فایل می‌آیند.", "<b>چاپ یا ذخیرهٔ پی‌دی‌اف:</b> در کارنامهٔ هر دستگاه. منو و فیلترها در چاپ پنهان می‌شوند و صفحه برای برگهٔ A4 آماده می‌شود.", "<b>پیوند:</b> دکمهٔ «پیوند» در بالای صفحه نشانی همین نما را با همهٔ فیلترهایش کپی می‌کند. هر کس آن را باز کند، همین را می‌بیند. هر کاربرگ هم نشانی جداگانه‌ای دارد که با باز کردنش در نوار نشانی دیده می‌شود."]))}
   ${sec("data", "منبع داده و محدودیت‌ها", li([`منبع: ${esc(D.meta.source)}؛ ${esc(D.meta.publisher)}، ${esc(D.meta.date)}.`, "کاربرگ‌ها از روی تصویر صفحه‌های گزارش خوانده شده‌اند و همهٔ ۱۶۰ کاربرگ یک بار دیگر خانه‌به‌خانه با گزارش مقایسه شده‌اند.", "موضوع‌بندی ریسک‌ها و موانع ماشینی است و با واژه‌های کلیدی انجام شده؛ جای داوری کارشناس را نمی‌گیرد.", "برای دو کاربرگ (صفحه‌های ۲۰۷ و ۲۰۸)، پیوست گزارش شهرستانی نام نبرده است.", `مرز شهرستان‌ها: ${esc(D.map.attribution)}`]))}
   ${sec("keys", "میان‌برها", li(["<b>/</b> رفتن به کادر جست‌وجو", "<b>↑ و ↓</b> جابه‌جایی میان نتیجه‌های جست‌وجو، و <b>Enter</b> برای باز کردن نتیجه", "<b>Esc</b> بستن کاربرگ، فهرست یا منو", "دکمهٔ پوسته در بالای صفحه میان پوستهٔ سیستم، روشن و تیره می‌چرخد.", "دکمهٔ «جمع کردن منو» پایین منو، منو را به ستونی از نمادها تبدیل می‌کند تا جای بیشتری برای داشبورد بماند. نام هر بخش با نگه‌داشتن نشانگر روی نمادش دیده می‌شود."]))}
-  ${sec("versions", "نسخه‌ها", `<p>شمارهٔ نسخه پایین هر صفحه آمده است. هر تغییر منتشرشده، این شماره را یک پله بالا می‌برد.</p>${li(["<b>۲٫۶</b> نمایش عملکرد تا پایان ۱۴۰۴ در برابر هدف همان دوره و هدف نهایی ۱۴۰۷، همراه با صورت و مخرج.", "<b>۲٫۵</b> تفکیک کاربرگ‌های رسیده به هدف و نمایش فاصلهٔ کاربرگ‌های زیر هدف در نمای کلی.", "<b>۲٫۴</b> شمار و فهرست اهداف کمی با تحقق پیش‌بینی‌شدهٔ بیش از ۹۰٪ تا پایان ۱۴۰۷.", "<b>۲٫۳</b> نمایش جداگانهٔ روند فعلی و اقدامات اصلاحی در کارت‌های سناریو و افزایش زمان پویانمایی آغازین.", "<b>۲٫۲</b> ارزیابی مستقل کدکس برای ارتباط و اثر اقدام‌ها و وزن کاربرگ‌ها.", "<b>۲٫۱</b> مرتب‌سازی و فیلتر ستونی در همهٔ جدول‌ها.", "<b>۲٫۰:</b> ارزیابی همهٔ اقدام‌ها (ارتباط، نوع و اثر هر اقدام، با امکان برچسب دستی)، اقدام‌های اصلاحی و جایگزین، سناریوهای ۱۴۰۵ تا ۱۴۰۷ با روند فعلی و با اقدامات اصلاحی، وزن پیشنهادی پروژه‌ها و شمارهٔ رسمی هر کاربرگ.", "<b>۱٫۱۴:</b> لوگوی رادار و پویانمایی ورود. دکمهٔ جمع کردن منو به پایین منو رفت و متن پایین منو هم تراز دوطرفه شد.", "<b>۱٫۱۳:</b> نمودار «درصد تحقق در برابر ریسک» چهار بخش نام‌دار، پویانمایی و راهنمای اندازه گرفت و برچسب‌های همهٔ نمودارها در جای درست نشستند.", "<b>۱٫۱۲:</b> منو در صفحه‌های پهن هم جمع می‌شود و انتخاب در مرورگر می‌ماند.", "<b>۱٫۱۱:</b> صفحهٔ راهنما اضافه شد.", "<b>۱٫۱۰:</b> متن‌های بلند گزارش در صفحه‌های پهن دوستونه شدند.", "<b>۱٫۹:</b> فاصله تا هدف ۱۴۰۷، کارنامهٔ دستگاه‌ها، فایل اکسل، پیوند با فیلتر، نقشهٔ واقعی استان، بازبینی کامل داده‌ها.", "<b>۱٫۸:</b> نمایش شمارهٔ نسخه.", "<b>پیش از ۱٫۸:</b> نخستین نسخهٔ هفت‌بخشی، جست‌وجوی فازی، فهرست‌های انتخاب جست‌وجوپذیر، تراز دوطرفهٔ متن‌ها و منوی سمت راست در همهٔ اندازه‌های صفحه."])}`)}
+  ${sec("versions", "نسخه‌ها", `<p>شمارهٔ نسخه پایین هر صفحه آمده است. هر تغییر منتشرشده، این شماره را یک پله بالا می‌برد.</p>${li(["<b>۲٫۷</b> بررسی ۴۵ کاربرگ با درصد ناقص و تکمیل مقایسه‌ها با شواهد خود گزارش.", "<b>۲٫۶</b> نمایش عملکرد تا پایان ۱۴۰۴ در برابر هدف همان دوره و هدف نهایی ۱۴۰۷، همراه با صورت و مخرج.", "<b>۲٫۵</b> تفکیک کاربرگ‌های رسیده به هدف و نمایش فاصلهٔ کاربرگ‌های زیر هدف در نمای کلی.", "<b>۲٫۴</b> شمار و فهرست اهداف کمی با تحقق پیش‌بینی‌شدهٔ بیش از ۹۰٪ تا پایان ۱۴۰۷.", "<b>۲٫۳</b> نمایش جداگانهٔ روند فعلی و اقدامات اصلاحی در کارت‌های سناریو و افزایش زمان پویانمایی آغازین.", "<b>۲٫۲</b> ارزیابی مستقل کدکس برای ارتباط و اثر اقدام‌ها و وزن کاربرگ‌ها.", "<b>۲٫۱</b> مرتب‌سازی و فیلتر ستونی در همهٔ جدول‌ها.", "<b>۲٫۰:</b> ارزیابی همهٔ اقدام‌ها (ارتباط، نوع و اثر هر اقدام، با امکان برچسب دستی)، اقدام‌های اصلاحی و جایگزین، سناریوهای ۱۴۰۵ تا ۱۴۰۷ با روند فعلی و با اقدامات اصلاحی، وزن پیشنهادی پروژه‌ها و شمارهٔ رسمی هر کاربرگ.", "<b>۱٫۱۴:</b> لوگوی رادار و پویانمایی ورود. دکمهٔ جمع کردن منو به پایین منو رفت و متن پایین منو هم تراز دوطرفه شد.", "<b>۱٫۱۳:</b> نمودار «درصد تحقق در برابر ریسک» چهار بخش نام‌دار، پویانمایی و راهنمای اندازه گرفت و برچسب‌های همهٔ نمودارها در جای درست نشستند.", "<b>۱٫۱۲:</b> منو در صفحه‌های پهن هم جمع می‌شود و انتخاب در مرورگر می‌ماند.", "<b>۱٫۱۱:</b> صفحهٔ راهنما اضافه شد.", "<b>۱٫۱۰:</b> متن‌های بلند گزارش در صفحه‌های پهن دوستونه شدند.", "<b>۱٫۹:</b> فاصله تا هدف ۱۴۰۷، کارنامهٔ دستگاه‌ها، فایل اکسل، پیوند با فیلتر، نقشهٔ واقعی استان، بازبینی کامل داده‌ها.", "<b>۱٫۸:</b> نمایش شمارهٔ نسخه.", "<b>پیش از ۱٫۸:</b> نخستین نسخهٔ هفت‌بخشی، جست‌وجوی فازی، فهرست‌های انتخاب جست‌وجوپذیر، تراز دوطرفهٔ متن‌ها و منوی سمت راست در همهٔ اندازه‌های صفحه."])}`)}
   </div>`;
 }
 
@@ -1928,7 +1935,7 @@ function vAgencyCard() {
   </div>`;
 }
 
-const VIEWS = { overview: vOverview, targets: vTargets, gap: vGap, agency: vAgencyCard, guide: vGuide, assess: vAssess, scenario: vScenario, explorer: vExplorer, agencies: vAgencies, counties: vCounties, risks: vRisks, analysis: vAnalysis };
+const VIEWS = { overview: vOverview, targets: vTargets, gap: vGap, agency: vAgencyCard, guide: vGuide, assess: vAssess, scenario: vScenario, explorer: vExplorer, agencies: vAgencies, counties: vCounties, risks: vRisks, analysis: vAnalysis, review: vComparisonReview };
 function renderView() {
   if (columnPopup?.matches(":popover-open")) columnPopup.hidePopover();
   document.getElementById("page-title").textContent = VIEW_NAMES[view];
@@ -2016,7 +2023,7 @@ function openSheet(id, fromHash) {
       <button class="icon-btn" type="button" id="dr-close" aria-label="بستن"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div>
     <div class="chips-row">${pill(s.status)}<span class="tag">${esc(s.area)}</span><span class="tag">${esc(s.agency)}</span>${s.unit ? `<span class="tag">واحد: ${esc(s.unit)}</span>` : ""}${s.quant ? '<span class="tag">کمی</span>' : ""}${s.qual ? '<span class="tag">کیفی</span>' : ""}${s.project ? '<span class="tag">طرح</span>' : ""}${s.activity ? '<span class="tag">فعالیت</span>' : ""}<span class="tag">${esc(FUNDS.find((f) => f.k === s.fund)?.label || "")}</span></div>
     <div class="grid kpis" style="grid-template-columns:repeat(auto-fit,minmax(140px,1fr))">${kpi("تحقق سال ۱۴۰۴ در گزارش", pct(s.ach1404))}${kpi("تحقق تجمعی در گزارش", pct(s.achProg))}${kpi("اقدام انجام‌شده", fa(s.done.length, 0), `${fa(s.remaining.length, 0)} باقی‌مانده`)}${kpi("ریسک و مانع", fa(s.risks.length + s.obstacles.length, 0))}</div>
-    <section class="panel"><h3>عملکرد تا پایان ۱۴۰۴ در مقایسه با دو هدف</h3>${(s.comparisons?.length ? s.comparisons : [null]).map((c) => comparisonBlock(c, true)).join("")}</section>
+    <section class="panel"><h3>عملکرد تا پایان ۱۴۰۴ در مقایسه با دو هدف</h3>${(s.comparisons?.length ? s.comparisons : [null]).map((c) => comparisonBlock(c, true)).join("")}${s.comparisonNote ? `<p><b>مبنای محاسبه و علت خانه‌های خالی</b><br>${esc(s.comparisonNote)}</p>` : ""}</section>
     ${flagText(s).map((t) => `<p class="flag">⚠ ${t}</p>`).join("")}
     ${assessPanel(s)}
     ${s.gap ? `<div class="panel gap-box"><div class="panel-head"><h3>فاصله تا هدف ${faDigits(String(s.gap.goalYear))}</h3>${gpill(s.gap.status)}</div><p class="gap-text">${esc(gapText(s))}</p></div>` : ""}
