@@ -93,6 +93,15 @@ srv.listen(0, async () => {
   await p.click('#dr-close');
   await p.goto(url + '#explorer'); await p.waitForSelector('#view table');
   const agreements = p.locator('#view tr[data-ws="ws-47"]');
+  const impactCheck = await p.evaluate(() => {
+    const actions = actionStats(SHEETS), numeric = actions.filter(x => Number.isFinite(x.l.impact));
+    const qualitative = actions.filter(x => x.l.impact == null);
+    return numeric.length === 88 && qualitative.length === 921 &&
+      qualitative.every(x => !/نامشخص|ثبت نشده/.test(impactDescription(x.l))) &&
+      effectStats(qualitative.map(x => x.l)).count === 0 &&
+      actions.some(x => x.s.page === 195 && x.l.impactBasis && Math.abs(x.l.impact - 100 / 7) < 0.00001);
+  });
+  if (!impactCheck) note('qualitative and numeric action effects do not match the assessed evidence');
   for (const [percent, expected] of [['450', '۹ از ۲ یعنی ۴۵۰٪'], ['180', '۹ از ۵ یعنی ۱۸۰٪']]) {
     if (await agreements.locator('td[data-value="' + percent + '"]').filter({hasText: expected}).count() !== 1)
       note('incorrect agreement comparison for ' + percent);

@@ -488,7 +488,7 @@ function hideSplash(now) {
 document.getElementById("splash")?.addEventListener("click", () => hideSplash(true));
 addEventListener("keydown", (e) => { if (document.getElementById("splash") && !document.getElementById("splash").classList.contains("done")) hideSplash(true); }, { once: true });
 // Release number and date, shown at the foot of every page. Raise it with every change that is published.
-const APP_VERSION = { n: "2.7", date: "۱۴۰۵/۰۹/۱۰" };
+const APP_VERSION = { n: "2.8", date: "۱۴۰۵/۰۹/۱۰" };
 /* ================= helpers ================= */
 const NF = new Intl.NumberFormat("fa-IR", { maximumFractionDigits: 1 });
 const weightFormat = new Intl.NumberFormat("fa-IR", { maximumFractionDigits: 3 });
@@ -1028,8 +1028,8 @@ const XLSX = {
     download(makeXlsx("فاصله تا هدف ۱۴۰۷", H, R), "yazd-paydar-gap-1407.xlsx");
   },
   actions(list) {
-    const H = ["شماره", "صفحه", "پروژه", "دستگاه متولی", "نوع", "اقدام", "ارتباط با هدف", "نوع اقدام", "اثر بر هدف ۱۴۰۷ (واحد درصد)", "توضیح ارزیابی کاربرگ", "برچسب دستی", "یادداشت دستی"];
-    const R = []; list.forEach((s) => ["done", "remaining"].forEach((kind) => s[kind].forEach((t, i) => { const l = label(s, kind, i); if (!l) return; R.push([code(s), s.page, s.title, s.agency, kind === "done" ? "انجام‌شده" : "باقی‌مانده", t, RL[l.rel]?.label || "", ATYPE[l.type] || "", n2(l.impact), s.assess.summary, l.manual ? "بله" : "", l.note || ""]); })));
+    const H = ["شماره", "صفحه", "پروژه", "دستگاه متولی", "نوع", "اقدام", "ارتباط با هدف", "نوع اقدام", "اثر بر هدف ۱۴۰۷ (واحد درصد)", "توضیح ارزیابی کاربرگ", "برچسب دستی", "یادداشت دستی", "توضیح اثر اقدام"];
+    const R = []; list.forEach((s) => ["done", "remaining"].forEach((kind) => s[kind].forEach((t, i) => { const l = label(s, kind, i); if (!l) return; R.push([code(s), s.page, s.title, s.agency, kind === "done" ? "انجام‌شده" : "باقی‌مانده", t, RL[l.rel]?.label || "", ATYPE[l.type] || "", n2(l.impact), s.assess.summary, l.manual ? "بله" : "", l.note || "", (!l.manual && l.impactBasis) || impactDescription(l)]); })));
     download(makeXlsx("ارزیابی اقدام‌ها", H, R), "yazd-paydar-actions.xlsx");
   },
   scenario(list) {
@@ -1704,14 +1704,30 @@ function vGuide() {
   ${sec("outputs", "اکسل، چاپ و پیوند", li(["<b>دریافت اکسل:</b> در کاوشگر، فاصله تا هدف، ریسک‌ها و کارنامهٔ دستگاه‌ها. فایل راست‌به‌چپ است، سطر عنوانش ثابت می‌ماند و ستون‌ها فیلتر دارند. در هر بخش، همان کاربرگ‌هایی که با فیلترها روی صفحه‌اند در فایل می‌آیند.", "<b>چاپ یا ذخیرهٔ پی‌دی‌اف:</b> در کارنامهٔ هر دستگاه. منو و فیلترها در چاپ پنهان می‌شوند و صفحه برای برگهٔ A4 آماده می‌شود.", "<b>پیوند:</b> دکمهٔ «پیوند» در بالای صفحه نشانی همین نما را با همهٔ فیلترهایش کپی می‌کند. هر کس آن را باز کند، همین را می‌بیند. هر کاربرگ هم نشانی جداگانه‌ای دارد که با باز کردنش در نوار نشانی دیده می‌شود."]))}
   ${sec("data", "منبع داده و محدودیت‌ها", li([`منبع: ${esc(D.meta.source)}؛ ${esc(D.meta.publisher)}، ${esc(D.meta.date)}.`, "کاربرگ‌ها از روی تصویر صفحه‌های گزارش خوانده شده‌اند و همهٔ ۱۶۰ کاربرگ یک بار دیگر خانه‌به‌خانه با گزارش مقایسه شده‌اند.", "موضوع‌بندی ریسک‌ها و موانع ماشینی است و با واژه‌های کلیدی انجام شده؛ جای داوری کارشناس را نمی‌گیرد.", "برای دو کاربرگ (صفحه‌های ۲۰۷ و ۲۰۸)، پیوست گزارش شهرستانی نام نبرده است.", `مرز شهرستان‌ها: ${esc(D.map.attribution)}`]))}
   ${sec("keys", "میان‌برها", li(["<b>/</b> رفتن به کادر جست‌وجو", "<b>↑ و ↓</b> جابه‌جایی میان نتیجه‌های جست‌وجو، و <b>Enter</b> برای باز کردن نتیجه", "<b>Esc</b> بستن کاربرگ، فهرست یا منو", "دکمهٔ پوسته در بالای صفحه میان پوستهٔ سیستم، روشن و تیره می‌چرخد.", "دکمهٔ «جمع کردن منو» پایین منو، منو را به ستونی از نمادها تبدیل می‌کند تا جای بیشتری برای داشبورد بماند. نام هر بخش با نگه‌داشتن نشانگر روی نمادش دیده می‌شود."]))}
-  ${sec("versions", "نسخه‌ها", `<p>شمارهٔ نسخه پایین هر صفحه آمده است. هر تغییر منتشرشده، این شماره را یک پله بالا می‌برد.</p>${li(["<b>۲٫۷</b> بررسی ۴۵ کاربرگ با درصد ناقص و تکمیل مقایسه‌ها با شواهد خود گزارش.", "<b>۲٫۶</b> نمایش عملکرد تا پایان ۱۴۰۴ در برابر هدف همان دوره و هدف نهایی ۱۴۰۷، همراه با صورت و مخرج.", "<b>۲٫۵</b> تفکیک کاربرگ‌های رسیده به هدف و نمایش فاصلهٔ کاربرگ‌های زیر هدف در نمای کلی.", "<b>۲٫۴</b> شمار و فهرست اهداف کمی با تحقق پیش‌بینی‌شدهٔ بیش از ۹۰٪ تا پایان ۱۴۰۷.", "<b>۲٫۳</b> نمایش جداگانهٔ روند فعلی و اقدامات اصلاحی در کارت‌های سناریو و افزایش زمان پویانمایی آغازین.", "<b>۲٫۲</b> ارزیابی مستقل کدکس برای ارتباط و اثر اقدام‌ها و وزن کاربرگ‌ها.", "<b>۲٫۱</b> مرتب‌سازی و فیلتر ستونی در همهٔ جدول‌ها.", "<b>۲٫۰:</b> ارزیابی همهٔ اقدام‌ها (ارتباط، نوع و اثر هر اقدام، با امکان برچسب دستی)، اقدام‌های اصلاحی و جایگزین، سناریوهای ۱۴۰۵ تا ۱۴۰۷ با روند فعلی و با اقدامات اصلاحی، وزن پیشنهادی پروژه‌ها و شمارهٔ رسمی هر کاربرگ.", "<b>۱٫۱۴:</b> لوگوی رادار و پویانمایی ورود. دکمهٔ جمع کردن منو به پایین منو رفت و متن پایین منو هم تراز دوطرفه شد.", "<b>۱٫۱۳:</b> نمودار «درصد تحقق در برابر ریسک» چهار بخش نام‌دار، پویانمایی و راهنمای اندازه گرفت و برچسب‌های همهٔ نمودارها در جای درست نشستند.", "<b>۱٫۱۲:</b> منو در صفحه‌های پهن هم جمع می‌شود و انتخاب در مرورگر می‌ماند.", "<b>۱٫۱۱:</b> صفحهٔ راهنما اضافه شد.", "<b>۱٫۱۰:</b> متن‌های بلند گزارش در صفحه‌های پهن دوستونه شدند.", "<b>۱٫۹:</b> فاصله تا هدف ۱۴۰۷، کارنامهٔ دستگاه‌ها، فایل اکسل، پیوند با فیلتر، نقشهٔ واقعی استان، بازبینی کامل داده‌ها.", "<b>۱٫۸:</b> نمایش شمارهٔ نسخه.", "<b>پیش از ۱٫۸:</b> نخستین نسخهٔ هفت‌بخشی، جست‌وجوی فازی، فهرست‌های انتخاب جست‌وجوپذیر، تراز دوطرفهٔ متن‌ها و منوی سمت راست در همهٔ اندازه‌های صفحه."])}`)}
+  ${sec("versions", "نسخه‌ها", `<p>شمارهٔ نسخه پایین هر صفحه آمده است. هر تغییر منتشرشده، این شماره را یک پله بالا می‌برد.</p>${li(["<b>۲٫۸</b> توضیح کیفی اثر اقدام‌ها و محاسبهٔ سهم فازهای قابل شمارش.", "<b>۲٫۷</b> بررسی ۴۵ کاربرگ با درصد ناقص و تکمیل مقایسه‌ها با شواهد خود گزارش.", "<b>۲٫۶</b> نمایش عملکرد تا پایان ۱۴۰۴ در برابر هدف همان دوره و هدف نهایی ۱۴۰۷، همراه با صورت و مخرج.", "<b>۲٫۵</b> تفکیک کاربرگ‌های رسیده به هدف و نمایش فاصلهٔ کاربرگ‌های زیر هدف در نمای کلی.", "<b>۲٫۴</b> شمار و فهرست اهداف کمی با تحقق پیش‌بینی‌شدهٔ بیش از ۹۰٪ تا پایان ۱۴۰۷.", "<b>۲٫۳</b> نمایش جداگانهٔ روند فعلی و اقدامات اصلاحی در کارت‌های سناریو و افزایش زمان پویانمایی آغازین.", "<b>۲٫۲</b> ارزیابی مستقل کدکس برای ارتباط و اثر اقدام‌ها و وزن کاربرگ‌ها.", "<b>۲٫۱</b> مرتب‌سازی و فیلتر ستونی در همهٔ جدول‌ها.", "<b>۲٫۰:</b> ارزیابی همهٔ اقدام‌ها (ارتباط، نوع و اثر هر اقدام، با امکان برچسب دستی)، اقدام‌های اصلاحی و جایگزین، سناریوهای ۱۴۰۵ تا ۱۴۰۷ با روند فعلی و با اقدامات اصلاحی، وزن پیشنهادی پروژه‌ها و شمارهٔ رسمی هر کاربرگ.", "<b>۱٫۱۴:</b> لوگوی رادار و پویانمایی ورود. دکمهٔ جمع کردن منو به پایین منو رفت و متن پایین منو هم تراز دوطرفه شد.", "<b>۱٫۱۳:</b> نمودار «درصد تحقق در برابر ریسک» چهار بخش نام‌دار، پویانمایی و راهنمای اندازه گرفت و برچسب‌های همهٔ نمودارها در جای درست نشستند.", "<b>۱٫۱۲:</b> منو در صفحه‌های پهن هم جمع می‌شود و انتخاب در مرورگر می‌ماند.", "<b>۱٫۱۱:</b> صفحهٔ راهنما اضافه شد.", "<b>۱٫۱۰:</b> متن‌های بلند گزارش در صفحه‌های پهن دوستونه شدند.", "<b>۱٫۹:</b> فاصله تا هدف ۱۴۰۷، کارنامهٔ دستگاه‌ها، فایل اکسل، پیوند با فیلتر، نقشهٔ واقعی استان، بازبینی کامل داده‌ها.", "<b>۱٫۸:</b> نمایش شمارهٔ نسخه.", "<b>پیش از ۱٫۸:</b> نخستین نسخهٔ هفت‌بخشی، جست‌وجوی فازی، فهرست‌های انتخاب جست‌وجوپذیر، تراز دوطرفهٔ متن‌ها و منوی سمت راست در همهٔ اندازه‌های صفحه."])}`)}
   </div>`;
 }
 
 /* ================= assessment: labelled actions, corrective actions, scenarios, weights ================= */
 // Codex assessed action relevance, supported numeric impacts and project weights.
 // The scenario trajectories and corrective recommendations have separate provenance.
-const impactText = (v) => v == null ? "اثر نامشخص" : sp(v);
+const enablingRole = {
+  finance: "تأمین منابع اجرای طرح", regulation: "فراهم‌کردن پیش‌نیاز قانونی",
+  planning: "آماده‌سازی برنامهٔ اجرا", coordination: "هماهنگی میان مجریان",
+  capacity: "تقویت توان اجرایی", monitoring: "فراهم‌کردن اطلاعات برای پیگیری",
+  investment: "فراهم‌کردن زیرساخت اجرا", promotion: "جلب مشارکت در طرح", operation: "پشتیبانی از اجرای طرح",
+};
+function impactDescription(l) {
+  if (Number.isFinite(l.impact)) return sp(l.impact) + " واحد درصد";
+  switch (l.rel) {
+    case "direct": return "اثر مستقیم بر شاخص هدف";
+    case "enabling": return enablingRole[l.type] || "فراهم‌کردن پیش‌نیاز اجرا";
+    case "weak": return "ارتباط محدود با تحقق هدف";
+    case "counter": return "در تعارض با هدف یا پایداری طرح";
+    case "none": return "بدون پیوند مستند با شاخص هدف";
+  }
+  return "ارزیابی کیفی ثبت نشده";
+}
 const REL = [
   { k: "direct", label: "مستقیم", long: "مستقیم: خودِ شاخص هدف را تغییر می‌دهد", color: "var(--st-good)" },
   { k: "enabling", label: "زمینه‌ساز", long: "زمینه‌ساز: پیش‌نیاز لازم با رابطهٔ علّی روشن", color: "var(--viz-1)" },
@@ -1740,7 +1756,7 @@ function effectStats(labels) {
 function effectCoverage(estimated, all) {
   return `${fa(estimated, 0)} از ${fa(all, 0)} اقدام با برآورد عددی`;
 }
-const relChip = (l) => l ? `<span class="rchip" style="--c:${RL[l.rel]?.color || "var(--st-none)"}"><i></i>${esc(RL[l.rel]?.label || l.rel)} · ${impactText(l.impact)}${l.manual ? " ✎" : ""}</span>` : "";
+const relChip = (l) => l ? `<span class="rchip" style="--c:${RL[l.rel]?.color || "var(--st-none)"}"><i></i>${Number.isFinite(l.impact) ? esc(RL[l.rel]?.label || l.rel) + " · " : ""}${esc(impactDescription(l))}${l.manual ? " ✎" : ""}</span>` : "";
 let scenarioW = store.get("yp-weight", "proposed");   // "equal" | "proposed"
 const clamp01 = (v) => Math.max(0, Math.min(100, v));
 function aggregate(list, key, year, weighted) {   // average % of the 1407 goal reached (each project counted up to 100)
@@ -1766,7 +1782,7 @@ function vAssess() {
   const types = Object.keys(ATYPE).map((k) => { const g = R.filter((x) => x.l.type === k); const effects = effectStats(g.map((x) => x.l)); return { label: ATYPE[k], key: k, value: g.length, display: fa(g.length, 0), small: `میانگین اثر ${sp(effects.count ? effects.total / effects.count : null)} · ${effectCoverage(effects.count, g.length)}`, stack: REL.map((r) => ({ v: g.filter((x) => x.l.rel === r.k).length, color: r.color, label: r.label })) }; }).filter((r) => r.value).sort((a, b) => b.value - a.value);
   const ags = [...new Set(L.map((s) => s.agency))].map((a) => { const g = D0.filter((x) => x.s.agency === a); return { a, n: g.length, eff: share(g, ["direct", "enabling"]), effects: effectStats(g.map((x) => x.l)), counter: g.filter((x) => x.l.rel === "counter").length, none: g.filter((x) => x.l.rel === "none").length }; }).filter((x) => x.n).sort((a, b) => (b.eff ?? -1) - (a.eff ?? -1));
   const shown = R.filter((x) => assessRel.has(x.l.rel)).sort((a, b) => (a.l.impact ?? Infinity) - (b.l.impact ?? Infinity));
-  return `<div class="page-head card-head"><div><h2>ارزیابی اقدام‌ها</h2><p>کدکس ارتباط اقدام‌های این ${fa(L.length, 0)} کاربرگ را با شاخص همان کاربرگ ارزیابی کرده است. اثر عددی فقط برای اقدام‌هایی آمده که متن گزارش امکان برآورد سهم آن‌ها از هدف را می‌دهد. روی برچسب هر اقدام در کاربرگ بزنید تا آن را دستی عوض کنید.</p></div>
+  return `<div class="page-head card-head"><div><h2>ارزیابی اقدام‌ها</h2><p>کدکس ارتباط اقدام‌های این ${fa(L.length, 0)} کاربرگ را با شاخص همان کاربرگ ارزیابی کرده است. اگر سهم اقدام از هدف قابل محاسبه باشد، آن را به واحد درصد می‌بینید. در سایر موارد، نقش اقدام با عبارت‌هایی مانند «تأمین منابع اجرای طرح» توضیح داده شده است. روی برچسب هر اقدام در کاربرگ بزنید تا آن را دستی عوض کنید.</p></div>
     <div class="card-actions"><button type="button" class="icon-btn xl-btn" data-xlsx="actions">دریافت اکسل همهٔ برچسب‌ها</button></div></div>
   <div class="grid kpis">
     ${kpi("اقدام برچسب‌خورده", fa(R.length, 0), `${fa(D0.length, 0)} انجام‌شده و ${fa(R0.length, 0)} باقی‌مانده`)}
@@ -1783,8 +1799,8 @@ function vAssess() {
       <div class="tbl-wrap"><table><thead><tr><th>دستگاه</th><th>اقدام انجام‌شده</th><th>مستقیم یا زمینه‌ساز</th><th>جمع اثرهای عدددار (واحد درصد)</th><th>اقدام با اثر عددی</th><th>بی‌ارتباط</th><th>خلاف هدف</th></tr></thead><tbody>${ags.map((x) => `<tr style="cursor:default"><td>${esc(x.a)}</td><td class="n">${fa(x.n, 0)}</td><td class="n">${pct(x.eff)}</td><td class="n">${sp(x.effects.total)}</td><td class="n">${fa(x.effects.count, 0)}</td><td class="n">${fa(x.none, 0)}</td><td class="n">${fa(x.counter, 0)}</td></tr>`).join("")}</tbody></table></div></div>
   </div>
   <div class="panel" style="margin-top:14px"><div class="panel-head"><h3 id="alist">اقدام‌ها (${fa(shown.length, 0)})</h3><div class="theme-chips" style="margin:0">${REL.map((r) => `<button type="button" data-arel="${r.k}" aria-pressed="${assessRel.has(r.k)}">${r.label}</button>`).join("")}</div></div>
-    <p class="hint">اثرهای عددی از کم به زیاد می‌آیند؛ اقدام‌های با اثر نامشخص در پایان فهرست‌اند. با دکمه‌ها برچسب‌های دیگر را هم ببینید.</p>
-    <div class="statements">${shown.slice(0, stmtLimit).map((x) => `<div class="stmt"><span class="kind" style="background:color-mix(in srgb, ${RL[x.l.rel].color} 22%, transparent)">${x.kind === "done" ? "انجام‌شده" : "باقی‌مانده"}</span><div><p>${esc(x.t)}</p><p class="note">${relChip(x.l)} ${esc(ATYPE[x.l.type] || "")}${x.l.note ? " — " + esc(x.l.note) : ""}</p><a data-ws="${esc(x.s.id)}" tabindex="0" role="button">${esc(code(x.s))} · ${esc(x.s.title)}</a></div></div>`).join("")}</div>
+    <p class="hint">ابتدا اقدام‌های دارای سهم عددی از کم به زیاد آمده‌اند. برای بقیه، برچسب نشان می‌دهد اقدام چگونه به هدف مربوط است. با دکمه‌ها برچسب‌های دیگر را هم ببینید.</p>
+    <div class="statements">${shown.slice(0, stmtLimit).map((x) => `<div class="stmt"><span class="kind" style="background:color-mix(in srgb, ${RL[x.l.rel].color} 22%, transparent)">${x.kind === "done" ? "انجام‌شده" : "باقی‌مانده"}</span><div><p>${esc(x.t)}</p><p class="note">${relChip(x.l)} ${esc(ATYPE[x.l.type] || "")}${!x.l.manual && x.l.impactBasis ? " · " + esc(x.l.impactBasis) : ""}${x.l.note ? " — " + esc(x.l.note) : ""}</p><a data-ws="${esc(x.s.id)}" tabindex="0" role="button">${esc(code(x.s))} · ${esc(x.s.title)}</a></div></div>`).join("")}</div>
     ${shown.length > stmtLimit ? `<p class="note"><button type="button" class="link-btn" data-more="1">نمایش ${fa(Math.min(60, shown.length - stmtLimit), 0)} اقدام دیگر</button></p>` : ""}</div>
   <div class="panel" style="margin-top:14px"><h3>برچسب‌های دستی</h3><p class="hint">برچسب‌هایی که شما عوض کرده‌اید فقط در همین مرورگر می‌ماند. برای نگه‌داشتن یا فرستادن آن‌ها به همکاران، فایلشان را بگیرید و در مرورگر دیگر وارد کنید.</p>
     <div class="card-actions"><button type="button" class="icon-btn" data-lab="export">دریافت فایل برچسب‌های دستی (${fa(manual, 0)})</button><label class="icon-btn" for="lab-in" style="cursor:pointer">واردکردن فایل برچسب‌ها</label><input type="file" id="lab-in" accept="application/json,.json" hidden><button type="button" class="icon-btn" data-lab="clear">پاک کردن همهٔ برچسب‌های دستی</button></div></div>`;
@@ -1872,7 +1888,7 @@ function labelledList(title, s, kind) {
   const items = all.map((x) => {
     if (x.startsWith("§")) return `<li class="sub">${esc(x.slice(1))}</li>`;
     i++; const l = label(s, kind, i);
-    return `<li data-li="${lkey(s, kind, i)}">${esc(x)} ${l ? `<button type="button" class="rbtn" data-lbl="${lkey(s, kind, i)}" title="${esc(l.note || "ویرایش ارزیابی اقدام")}" aria-label="برچسب این اقدام؛ برای ویرایش بزنید">${relChip(l)}</button>` : ""}</li>`;
+    return `<li data-li="${lkey(s, kind, i)}">${esc(x)} ${l ? `<button type="button" class="rbtn" data-lbl="${lkey(s, kind, i)}" title="${esc(l.note || (!l.manual && l.impactBasis) || "ویرایش ارزیابی اقدام")}" aria-label="${esc(impactDescription(l))}؛ ویرایش ارزیابی">${relChip(l)}</button>${!l.manual && l.impactBasis ? `<small class="note"> ${esc(l.impactBasis)}</small>` : ""}` : ""}</li>`;
   }).join("");
   return `<div class="sec"><h3>${esc(title)} <span class="n">${fa(all.filter((x) => !x.startsWith("§")).length, 0)} بند</span></h3><ul>${items}</ul></div>`;
 }
@@ -1882,9 +1898,9 @@ function openLabelEditor(btn) {
   const l = label(s, kind, i) || {};
   const ed = document.createElement("div"); ed.className = "lbl-ed";
   ed.innerHTML = `<div class="seg" role="group" aria-label="ارتباط با هدف">${REL.map((r) => `<button type="button" data-er="${r.k}" aria-pressed="${l.rel === r.k}">${r.label}</button>`).join("")}</div>
-    <label>اثر بر هدف ۱۴۰۷ (واحد درصد، می‌تواند منفی باشد) <input type="number" step="any" placeholder="نامشخص" value="${l.impact ?? ""}" data-ei></label>
+    <label>اثر بر هدف ۱۴۰۷ (واحد درصد، می‌تواند منفی باشد) <input type="number" step="any" placeholder="اختیاری" value="${l.impact ?? ""}" data-ei></label>
     <label>یادداشت <input type="text" value="${esc(l.note || "")}" data-en placeholder="دلیل تغییر"></label>
-    ${l.machine || !l.manual ? `<p class="note">برچسب ماشینی: ${esc(RL[(l.machine || l).rel]?.label || "")} · ${impactText((l.machine || l).impact)}</p>` : ""}
+    ${l.machine || !l.manual ? `<p class="note">برچسب ماشینی: ${esc(impactDescription(l.machine || l))} ${esc((l.machine || l).impactBasis || "")}</p>` : ""}
     <div class="card-actions"><button type="button" class="icon-btn xl-btn" data-es>ذخیره</button>${l.manual ? `<button type="button" class="icon-btn" data-ex>بازگشت به برچسب ماشینی</button>` : ""}<button type="button" class="icon-btn" data-ec>بستن</button></div>`;
   let rel = l.rel;
   ed.addEventListener("click", (e) => {
