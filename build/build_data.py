@@ -547,7 +547,7 @@ def main() -> int:
             if not a:
                 continue
             w = a.get("weight") or {}
-            s["assess"] = {k: a.get(k) for k in ("summary", "done", "remaining", "drop", "recommend", "base", "base_basis", "base_note", "fix")}
+            s["assess"] = {k: a.get(k) for k in ("summary", "estimateBasis", "done", "remaining", "drop", "recommend", "base", "base_basis", "base_note", "fix")}
             s["assess"]["weight"] = {k: int(w.get(k) or 1) for k in ("econ", "water_env", "social", "reach", "lever", "urgency")}
         raw = {s["page"]: sum(s["assess"]["weight"].values()) for s in sheets if s.get("assess")}
         mean = sum(raw.values()) / len(raw) if raw else 1

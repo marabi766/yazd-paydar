@@ -7,43 +7,50 @@
     "i": 0,
     "rel": "direct",
     "type": "investment",
-    "impact": null
+    "impact": null,
+    "impactEstimate": 0.4
    },
    {
     "i": 1,
     "rel": "direct",
     "type": "investment",
-    "impact": null
+    "impact": null,
+    "impactEstimate": 0.6
    },
    {
     "i": 2,
     "rel": "enabling",
     "type": "regulation",
-    "impact": null
+    "impact": null,
+    "impactEstimate": 0.3
    },
    {
     "i": 3,
     "rel": "direct",
     "type": "investment",
-    "impact": null
+    "impact": null,
+    "impactEstimate": 0.8
    },
    {
     "i": 4,
     "rel": "direct",
     "type": "investment",
-    "impact": null
+    "impact": null,
+    "impactEstimate": 1.1
    },
    {
     "i": 5,
     "rel": "enabling",
     "type": "regulation",
-    "impact": null
+    "impact": null,
+    "impactEstimate": 0.4
    },
    {
     "i": 6,
     "rel": "enabling",
     "type": "regulation",
-    "impact": null
+    "impact": null,
+    "impactEstimate": 0.2
    }
   ],
   "remaining": [
@@ -51,43 +58,50 @@
     "i": 0,
     "rel": "enabling",
     "type": "planning",
-    "impact": null
+    "impact": null,
+    "impactEstimate": 1.2
    },
    {
     "i": 1,
     "rel": "enabling",
     "type": "investment",
-    "impact": null
+    "impact": null,
+    "impactEstimate": 3
    },
    {
     "i": 2,
     "rel": "weak",
     "type": "coordination",
-    "impact": null
+    "impact": null,
+    "impactEstimate": 0.6
    },
    {
     "i": 3,
     "rel": "weak",
     "type": "planning",
-    "impact": null
+    "impact": null,
+    "impactEstimate": 2
    },
    {
     "i": 4,
     "rel": "weak",
     "type": "planning",
-    "impact": null
+    "impact": null,
+    "impactEstimate": 0.7
    },
    {
     "i": 5,
     "rel": "enabling",
     "type": "planning",
-    "impact": null
+    "impact": null,
+    "impactEstimate": 1.5
    },
    {
     "i": 6,
     "rel": "enabling",
     "type": "promotion",
-    "impact": null
+    "impact": null,
+    "impactEstimate": 2
    }
   ],
   "drop": [
@@ -164,7 +178,8 @@
    "reach": 5,
    "lever": 5,
    "urgency": 4
-  }
+  },
+  "estimateBasis": "فروش واقعی کل استان مبناست. تولید بنگاه فعال سهم بیشتری از مجوز دارد و تداوم انرژی روی چند صنعت اثر می‌گذارد."
  },
  {
   "page": 13,
@@ -174,19 +189,22 @@
     "i": 0,
     "rel": "weak",
     "type": "capacity",
-    "impact": null
+    "impact": null,
+    "impactEstimate": 0.1
    },
    {
     "i": 1,
     "rel": "weak",
     "type": "promotion",
-    "impact": null
+    "impact": null,
+    "impactEstimate": 0.2
    },
    {
     "i": 2,
     "rel": "weak",
     "type": "promotion",
-    "impact": null
+    "impact": null,
+    "impactEstimate": 0.1
    }
   ],
   "remaining": [
@@ -194,37 +212,43 @@
     "i": 0,
     "rel": "enabling",
     "type": "coordination",
-    "impact": null
+    "impact": null,
+    "impactEstimate": 0.4
    },
    {
     "i": 1,
     "rel": "enabling",
     "type": "planning",
-    "impact": null
+    "impact": null,
+    "impactEstimate": 0.6
    },
    {
     "i": 2,
     "rel": "weak",
     "type": "capacity",
-    "impact": null
+    "impact": null,
+    "impactEstimate": 0.5
    },
    {
     "i": 3,
     "rel": "enabling",
     "type": "planning",
-    "impact": null
+    "impact": null,
+    "impactEstimate": 0.8
    },
    {
     "i": 4,
     "rel": "enabling",
     "type": "finance",
-    "impact": null
+    "impact": null,
+    "impactEstimate": 1.4
    },
    {
     "i": 5,
     "rel": "weak",
     "type": "promotion",
-    "impact": null
+    "impact": null,
+    "impactEstimate": 0.4
    }
   ],
   "drop": [
@@ -295,7 +319,8 @@
    "reach": 5,
    "lever": 5,
    "urgency": 4
-  }
+  },
+  "estimateBasis": "اثر از مسیر رشد فروش خدمات سنجیده شده است. مشوق اجراشده و زیرساخت، دامنه‌ای بزرگ‌تر از جلسه و معرفی دارند."
  },
  {
   "page": 15,
@@ -305,13 +330,15 @@
     "i": 0,
     "rel": "direct",
     "type": "finance",
-    "impact": null
+    "impact": null,
+    "impactEstimate": 4
    },
    {
     "i": 1,
     "rel": "enabling",
     "type": "monitoring",
-    "impact": null
+    "impact": null,
+    "impactEstimate": 0.3
    }
   ],
   "remaining": [
@@ -319,31 +346,36 @@
     "i": 0,
     "rel": "weak",
     "type": "monitoring",
-    "impact": null
+    "impact": null,
+    "impactEstimate": 0.3
    },
    {
     "i": 1,
     "rel": "enabling",
     "type": "coordination",
-    "impact": null
+    "impact": null,
+    "impactEstimate": 8
    },
    {
     "i": 2,
     "rel": "enabling",
     "type": "promotion",
-    "impact": null
+    "impact": null,
+    "impactEstimate": 1.5
    },
    {
     "i": 3,
     "rel": "weak",
     "type": "promotion",
-    "impact": null
+    "impact": null,
+    "impactEstimate": 2
    },
    {
     "i": 4,
     "rel": "enabling",
     "type": "finance",
-    "impact": null
+    "impact": null,
+    "impactEstimate": 4
    }
   ],
   "drop": [
@@ -414,7 +446,8 @@
    "reach": 4,
    "lever": 5,
    "urgency": 4
-  }
+  },
+  "estimateBasis": "تنها بخشی از فروش را به مشوق نسبت دادم. اتصال شرکت‌ها به خریداران صنعتی مسیر مستقیم‌تری برای افزایش فروش دارد."
  },
  {
   "page": 17,
@@ -424,91 +457,106 @@
     "i": 0,
     "rel": "enabling",
     "type": "promotion",
-    "impact": null
+    "impact": null,
+    "impactEstimate": 0.6
    },
    {
     "i": 1,
     "rel": "direct",
     "type": "promotion",
-    "impact": null
+    "impact": null,
+    "impactEstimate": 1.5
    },
    {
     "i": 2,
     "rel": "weak",
     "type": "promotion",
-    "impact": null
+    "impact": null,
+    "impactEstimate": 0.1
    },
    {
     "i": 3,
     "rel": "enabling",
     "type": "promotion",
-    "impact": null
+    "impact": null,
+    "impactEstimate": 0.4
    },
    {
     "i": 4,
     "rel": "enabling",
     "type": "coordination",
-    "impact": null
+    "impact": null,
+    "impactEstimate": 0.3
    },
    {
     "i": 5,
     "rel": "enabling",
     "type": "promotion",
-    "impact": null
+    "impact": null,
+    "impactEstimate": 0.4
    },
    {
     "i": 6,
     "rel": "enabling",
     "type": "investment",
-    "impact": null
+    "impact": null,
+    "impactEstimate": 0.2
    },
    {
     "i": 7,
     "rel": "direct",
     "type": "operation",
-    "impact": null
+    "impact": null,
+    "impactEstimate": 0.3
    },
    {
     "i": 8,
     "rel": "enabling",
     "type": "operation",
-    "impact": null
+    "impact": null,
+    "impactEstimate": 0.4
    },
    {
     "i": 9,
     "rel": "enabling",
     "type": "promotion",
-    "impact": null
+    "impact": null,
+    "impactEstimate": 0.3
    },
    {
     "i": 10,
     "rel": "direct",
     "type": "operation",
-    "impact": null
+    "impact": null,
+    "impactEstimate": 0.1
    },
    {
     "i": 11,
     "rel": "enabling",
     "type": "promotion",
-    "impact": null
+    "impact": null,
+    "impactEstimate": 0.1
    },
    {
     "i": 12,
     "rel": "enabling",
     "type": "operation",
-    "impact": null
+    "impact": null,
+    "impactEstimate": 0.6
    },
    {
     "i": 13,
     "rel": "enabling",
     "type": "operation",
-    "impact": null
+    "impact": null,
+    "impactEstimate": 0.8
    },
    {
     "i": 14,
     "rel": "weak",
     "type": "promotion",
-    "impact": null
+    "impact": null,
+    "impactEstimate": 0.2
    }
   ],
   "remaining": [
@@ -516,43 +564,50 @@
     "i": 0,
     "rel": "weak",
     "type": "promotion",
-    "impact": null
+    "impact": null,
+    "impactEstimate": 0.2
    },
    {
     "i": 1,
     "rel": "enabling",
     "type": "promotion",
-    "impact": null
+    "impact": null,
+    "impactEstimate": 0.4
    },
    {
     "i": 2,
     "rel": "weak",
     "type": "promotion",
-    "impact": null
+    "impact": null,
+    "impactEstimate": 0.1
    },
    {
     "i": 3,
     "rel": "enabling",
     "type": "coordination",
-    "impact": null
+    "impact": null,
+    "impactEstimate": 1
    },
    {
     "i": 4,
     "rel": "enabling",
     "type": "regulation",
-    "impact": null
+    "impact": null,
+    "impactEstimate": 4
    },
    {
     "i": 5,
     "rel": "weak",
     "type": "regulation",
-    "impact": null
+    "impact": null,
+    "impactEstimate": 2
    },
    {
     "i": 6,
     "rel": "weak",
     "type": "promotion",
-    "impact": null
+    "impact": null,
+    "impactEstimate": 0.7
    }
   ],
   "drop": [
@@ -629,7 +684,8 @@
    "reach": 4,
    "lever": 4,
    "urgency": 3
-  }
+  },
+  "estimateBasis": "مبنا ورود دو میلیون گردشگر در سال است. تغییر هزینه و امکان سفر را مؤثرتر از معرفی مسیر یا ثبت رویداد گرفتم."
  },
  {
   "page": 20,
@@ -639,97 +695,113 @@
     "i": 0,
     "rel": "weak",
     "type": "promotion",
-    "impact": null
+    "impact": null,
+    "impactEstimate": 0.2
    },
    {
     "i": 1,
     "rel": "enabling",
     "type": "promotion",
-    "impact": null
+    "impact": null,
+    "impactEstimate": 0.4
    },
    {
     "i": 2,
     "rel": "weak",
     "type": "promotion",
-    "impact": null
+    "impact": null,
+    "impactEstimate": 0.2
    },
    {
     "i": 3,
     "rel": "enabling",
     "type": "promotion",
-    "impact": null
+    "impact": null,
+    "impactEstimate": 0.4
    },
    {
     "i": 4,
     "rel": "weak",
     "type": "promotion",
-    "impact": null
+    "impact": null,
+    "impactEstimate": 0.1
    },
    {
     "i": 5,
     "rel": "enabling",
     "type": "operation",
-    "impact": null
+    "impact": null,
+    "impactEstimate": 0.8
    },
    {
     "i": 6,
     "rel": "weak",
     "type": "promotion",
-    "impact": null
+    "impact": null,
+    "impactEstimate": 0.2
    },
    {
     "i": 7,
     "rel": "enabling",
     "type": "promotion",
-    "impact": null
+    "impact": null,
+    "impactEstimate": 0.4
    },
    {
     "i": 8,
     "rel": "weak",
     "type": "promotion",
-    "impact": null
+    "impact": null,
+    "impactEstimate": 0.1
    },
    {
     "i": 9,
     "rel": "enabling",
     "type": "promotion",
-    "impact": null
+    "impact": null,
+    "impactEstimate": 0.3
    },
    {
     "i": 10,
     "rel": "enabling",
     "type": "promotion",
-    "impact": null
+    "impact": null,
+    "impactEstimate": 0.2
    },
    {
     "i": 11,
     "rel": "enabling",
     "type": "coordination",
-    "impact": null
+    "impact": null,
+    "impactEstimate": 0.7
    },
    {
     "i": 12,
     "rel": "weak",
     "type": "coordination",
-    "impact": null
+    "impact": null,
+    "impactEstimate": 0.3
    },
    {
     "i": 13,
     "rel": "weak",
     "type": "promotion",
-    "impact": null
+    "impact": null,
+    "impactEstimate": 0.2
    },
    {
     "i": 14,
     "rel": "weak",
     "type": "promotion",
-    "impact": null
+    "impact": null,
+    "impactEstimate": 0.3
    },
    {
     "i": 15,
     "rel": "weak",
     "type": "promotion",
-    "impact": null
+    "impact": null,
+    "impactEstimate": 0.4
    }
   ],
   "remaining": [
@@ -737,37 +809,43 @@
     "i": 0,
     "rel": "enabling",
     "type": "operation",
-    "impact": null
+    "impact": null,
+    "impactEstimate": 4
    },
    {
     "i": 1,
     "rel": "weak",
     "type": "promotion",
-    "impact": null
+    "impact": null,
+    "impactEstimate": 0.8
    },
    {
     "i": 2,
     "rel": "enabling",
     "type": "promotion",
-    "impact": null
+    "impact": null,
+    "impactEstimate": 0.3
    },
    {
     "i": 3,
     "rel": "weak",
     "type": "promotion",
-    "impact": null
+    "impact": null,
+    "impactEstimate": 0.4
    },
    {
     "i": 4,
     "rel": "enabling",
     "type": "promotion",
-    "impact": null
+    "impact": null,
+    "impactEstimate": 1
    },
    {
     "i": 5,
     "rel": "weak",
     "type": "promotion",
-    "impact": null
+    "impact": null,
+    "impactEstimate": 0.2
    }
   ],
   "drop": [
@@ -838,7 +916,8 @@
    "reach": 4,
    "lever": 4,
    "urgency": 3
-  }
+  },
+  "estimateBasis": "دسترسی پروازی و فروش تور بر ورود گردشگر اثر مستقیم‌تری دارند. برای محتوای تبلیغاتی سهم محدود در نظر گرفته‌ام."
  },
  {
   "page": 23,
@@ -848,19 +927,22 @@
     "i": 0,
     "rel": "enabling",
     "type": "regulation",
-    "impact": null
+    "impact": null,
+    "impactEstimate": 2
    },
    {
     "i": 1,
     "rel": "enabling",
     "type": "regulation",
-    "impact": null
+    "impact": null,
+    "impactEstimate": 6
    },
    {
     "i": 2,
     "rel": "enabling",
     "type": "promotion",
-    "impact": null
+    "impact": null,
+    "impactEstimate": 0.5
    }
   ],
   "remaining": [
@@ -868,19 +950,22 @@
     "i": 0,
     "rel": "weak",
     "type": "planning",
-    "impact": null
+    "impact": null,
+    "impactEstimate": 1
    },
    {
     "i": 1,
     "rel": "enabling",
     "type": "promotion",
-    "impact": null
+    "impact": null,
+    "impactEstimate": 1
    },
    {
     "i": 2,
     "rel": "weak",
     "type": "promotion",
-    "impact": null
+    "impact": null,
+    "impactEstimate": 0.5
    }
   ],
   "drop": [
@@ -938,7 +1023,8 @@
    "reach": 4,
    "lever": 5,
    "urgency": 4
-  }
+  },
+  "estimateBasis": "مجوز با ورود سرمایه فاصله دارد. سهمی محدود برای تبدیل مجوزها به سرمایه‌گذاری واقعی در افق برنامه منظور شده است."
  },
  {
   "page": 24,
@@ -948,7 +1034,8 @@
     "i": 0,
     "rel": "direct",
     "type": "operation",
-    "impact": null
+    "impact": null,
+    "impactEstimate": 21
    }
   ],
   "remaining": [
@@ -962,25 +1049,29 @@
     "i": 1,
     "rel": "enabling",
     "type": "investment",
-    "impact": null
+    "impact": null,
+    "impactEstimate": 4
    },
    {
     "i": 2,
     "rel": "enabling",
     "type": "promotion",
-    "impact": null
+    "impact": null,
+    "impactEstimate": 3
    },
    {
     "i": 3,
     "rel": "enabling",
     "type": "regulation",
-    "impact": null
+    "impact": null,
+    "impactEstimate": 2
    },
    {
     "i": 4,
     "rel": "weak",
     "type": "operation",
-    "impact": null
+    "impact": null,
+    "impactEstimate": 5
    }
   ],
   "drop": [
@@ -1051,7 +1142,8 @@
    "reach": 4,
    "lever": 4,
    "urgency": 3
-  }
+  },
+  "estimateBasis": "افزایش موجودی شرکت‌ها نسبت به پایه مبناست. فضا و بازار می‌توانند جذب را تسهیل کنند و با اثر پذیرش شرکت‌ها هم‌پوشانی دارند."
  },
  {
   "page": 25,
@@ -1061,73 +1153,85 @@
     "i": 0,
     "rel": "weak",
     "type": "capacity",
-    "impact": null
+    "impact": null,
+    "impactEstimate": 0.2
    },
    {
     "i": 1,
     "rel": "weak",
     "type": "capacity",
-    "impact": null
+    "impact": null,
+    "impactEstimate": 0.1
    },
    {
     "i": 2,
     "rel": "weak",
     "type": "capacity",
-    "impact": null
+    "impact": null,
+    "impactEstimate": 0.1
    },
    {
     "i": 3,
     "rel": "weak",
     "type": "capacity",
-    "impact": null
+    "impact": null,
+    "impactEstimate": 0.1
    },
    {
     "i": 4,
     "rel": "weak",
     "type": "capacity",
-    "impact": null
+    "impact": null,
+    "impactEstimate": 0.1
    },
    {
     "i": 5,
     "rel": "enabling",
     "type": "capacity",
-    "impact": null
+    "impact": null,
+    "impactEstimate": 0.2
    },
    {
     "i": 6,
     "rel": "weak",
     "type": "capacity",
-    "impact": null
+    "impact": null,
+    "impactEstimate": 0.2
    },
    {
     "i": 7,
     "rel": "enabling",
     "type": "coordination",
-    "impact": null
+    "impact": null,
+    "impactEstimate": 0.3
    },
    {
     "i": 8,
     "rel": "enabling",
     "type": "operation",
-    "impact": null
+    "impact": null,
+    "impactEstimate": 0.4
    },
    {
     "i": 9,
     "rel": "enabling",
     "type": "coordination",
-    "impact": null
+    "impact": null,
+    "impactEstimate": 0.2
    },
    {
     "i": 10,
     "rel": "enabling",
     "type": "promotion",
-    "impact": null
+    "impact": null,
+    "impactEstimate": 0.6
    },
    {
     "i": 11,
     "rel": "enabling",
     "type": "promotion",
-    "impact": null
+    "impact": null,
+    "impactEstimate": 0.5
    }
   ],
   "remaining": [
@@ -1135,13 +1239,15 @@
     "i": 0,
     "rel": "enabling",
     "type": "regulation",
-    "impact": null
+    "impact": null,
+    "impactEstimate": 5
    },
    {
     "i": 1,
     "rel": "enabling",
     "type": "promotion",
-    "impact": null
+    "impact": null,
+    "impactEstimate": 1.5
    }
   ],
   "drop": [
@@ -1212,7 +1318,8 @@
    "reach": 4,
    "lever": 5,
    "urgency": 4
-  }
+  },
+  "estimateBasis": "سهم هر اقدام از صادرات واقعی برآورد شده است. دسترسی مستقیم به خریدار بیش از آموزش مقدماتی وزن گرفته است."
  },
  {
   "page": 27,
@@ -1222,7 +1329,8 @@
     "i": 0,
     "rel": "weak",
     "type": "promotion",
-    "impact": null
+    "impact": null,
+    "impactEstimate": 0.4
    },
    {
     "i": 1,
@@ -1234,25 +1342,29 @@
     "i": 2,
     "rel": "enabling",
     "type": "investment",
-    "impact": null
+    "impact": null,
+    "impactEstimate": 4
    },
    {
     "i": 3,
     "rel": "direct",
     "type": "investment",
-    "impact": null
+    "impact": null,
+    "impactEstimate": 5
    },
    {
     "i": 4,
     "rel": "enabling",
     "type": "coordination",
-    "impact": null
+    "impact": null,
+    "impactEstimate": 0.8
    },
    {
     "i": 5,
     "rel": "counter",
     "type": "investment",
-    "impact": null
+    "impact": null,
+    "impactEstimate": -3
    }
   ],
   "remaining": [
@@ -1260,7 +1372,8 @@
     "i": 0,
     "rel": "weak",
     "type": "coordination",
-    "impact": null
+    "impact": null,
+    "impactEstimate": 2
    }
   ],
   "drop": [
@@ -1331,7 +1444,8 @@
    "reach": 3,
    "lever": 4,
    "urgency": 3
-  }
+  },
+  "estimateBasis": "مبنای مقیاس یازده معدن است. تجهیز بخشی از معدن سهمی کمتر از هوشمندسازی کامل دارد؛ توقف کار اثر کاهنده دارد."
  },
  {
   "page": 28,
@@ -1341,7 +1455,8 @@
     "i": 0,
     "rel": "direct",
     "type": "operation",
-    "impact": null
+    "impact": null,
+    "impactEstimate": 2.5
    }
   ],
   "remaining": [
@@ -1349,25 +1464,29 @@
     "i": 0,
     "rel": "direct",
     "type": "investment",
-    "impact": null
+    "impact": null,
+    "impactEstimate": 5
    },
    {
     "i": 1,
     "rel": "enabling",
     "type": "planning",
-    "impact": null
+    "impact": null,
+    "impactEstimate": 0.5
    },
    {
     "i": 2,
     "rel": "enabling",
     "type": "planning",
-    "impact": null
+    "impact": null,
+    "impactEstimate": 1
    },
    {
     "i": 3,
     "rel": "weak",
     "type": "planning",
-    "impact": null
+    "impact": null,
+    "impactEstimate": 0.5
    }
   ],
   "drop": [
@@ -1425,7 +1544,8 @@
    "reach": 3,
    "lever": 4,
    "urgency": 4
-  }
+  },
+  "estimateBasis": "هدف بازیافت ۱۰۵۰ میلیون تن است. توسعه ظرفیت عملیاتی از مطالعات امکان‌سنجی سهم بیشتری دارد."
  },
  {
   "page": 30,
@@ -1441,13 +1561,15 @@
     "i": 1,
     "rel": "direct",
     "type": "investment",
-    "impact": null
+    "impact": null,
+    "impactEstimate": 4
    },
    {
     "i": 2,
     "rel": "direct",
     "type": "investment",
-    "impact": null
+    "impact": null,
+    "impactEstimate": 3
    }
   ],
   "remaining": [
@@ -1455,25 +1577,29 @@
     "i": 0,
     "rel": "enabling",
     "type": "investment",
-    "impact": null
+    "impact": null,
+    "impactEstimate": 18
    },
    {
     "i": 1,
     "rel": "enabling",
     "type": "operation",
-    "impact": null
+    "impact": null,
+    "impactEstimate": 1.5
    },
    {
     "i": 2,
     "rel": "enabling",
     "type": "operation",
-    "impact": null
+    "impact": null,
+    "impactEstimate": 2
    },
    {
     "i": 3,
     "rel": "enabling",
     "type": "coordination",
-    "impact": null
+    "impact": null,
+    "impactEstimate": 1
    }
   ],
   "drop": [],
@@ -1537,7 +1663,8 @@
    "reach": 5,
    "lever": 5,
    "urgency": 4
-  }
+  },
+  "estimateBasis": "حجم شبکه فقط در حد تبدیل احتمالی آن به اتصال فعال اعتبار گرفته است. اتمام شبکه چند شهر بیشترین ظرفیت افزایشی را دارد."
  },
  {
   "page": 32,
@@ -1547,7 +1674,8 @@
     "i": 0,
     "rel": "direct",
     "type": "investment",
-    "impact": null
+    "impact": null,
+    "impactEstimate": 32
    }
   ],
   "remaining": [
@@ -1555,13 +1683,15 @@
     "i": 0,
     "rel": "direct",
     "type": "investment",
-    "impact": null
+    "impact": null,
+    "impactEstimate": 16
    },
    {
     "i": 1,
     "rel": "enabling",
     "type": "coordination",
-    "impact": null
+    "impact": null,
+    "impactEstimate": 4
    }
   ],
   "drop": [],
@@ -1612,7 +1742,8 @@
    "reach": 3,
    "lever": 4,
    "urgency": 3
-  }
+  },
+  "estimateBasis": "پنج سایت بخش عمده پوشش ثبت‌شده را توضیح می‌دهند. توسعه سایت فقط با پوشش جمعیت جدید سهم می‌گیرد."
  },
  {
   "page": 33,
@@ -1622,25 +1753,29 @@
     "i": 0,
     "rel": "direct",
     "type": "regulation",
-    "impact": null
+    "impact": null,
+    "impactEstimate": 3
    },
    {
     "i": 1,
     "rel": "direct",
     "type": "regulation",
-    "impact": null
+    "impact": null,
+    "impactEstimate": 8
    },
    {
     "i": 2,
     "rel": "direct",
     "type": "regulation",
-    "impact": null
+    "impact": null,
+    "impactEstimate": 7
    },
    {
     "i": 3,
     "rel": "direct",
     "type": "regulation",
-    "impact": null
+    "impact": null,
+    "impactEstimate": 6
    }
   ],
   "remaining": [],
@@ -1705,7 +1840,8 @@
    "reach": 5,
    "lever": 5,
    "urgency": 5
-  }
+  },
+  "estimateBasis": "سهم از پیشگیری از صدور مجوز ناسازگار برآورد شده است. تعداد مخالفت‌ها به‌تنهایی میزان کاهش را تعیین نمی‌کند."
  },
  {
   "page": 35,
@@ -1715,13 +1851,15 @@
     "i": 0,
     "rel": "enabling",
     "type": "planning",
-    "impact": null
+    "impact": null,
+    "impactEstimate": 0.3
    },
    {
     "i": 1,
     "rel": "direct",
     "type": "operation",
-    "impact": null
+    "impact": null,
+    "impactEstimate": 1
    }
   ],
   "remaining": [
@@ -1729,49 +1867,57 @@
     "i": 0,
     "rel": "enabling",
     "type": "capacity",
-    "impact": null
+    "impact": null,
+    "impactEstimate": 0.6
    },
    {
     "i": 1,
     "rel": "enabling",
     "type": "planning",
-    "impact": null
+    "impact": null,
+    "impactEstimate": 0.2
    },
    {
     "i": 2,
     "rel": "weak",
     "type": "monitoring",
-    "impact": null
+    "impact": null,
+    "impactEstimate": 0.2
    },
    {
     "i": 3,
     "rel": "direct",
     "type": "regulation",
-    "impact": null
+    "impact": null,
+    "impactEstimate": 2
    },
    {
     "i": 4,
     "rel": "enabling",
     "type": "planning",
-    "impact": null
+    "impact": null,
+    "impactEstimate": 0.3
    },
    {
     "i": 5,
     "rel": "direct",
     "type": "regulation",
-    "impact": null
+    "impact": null,
+    "impactEstimate": 1
    },
    {
     "i": 6,
     "rel": "weak",
     "type": "investment",
-    "impact": null
+    "impact": null,
+    "impactEstimate": 1
    },
    {
     "i": 7,
     "rel": "direct",
     "type": "investment",
-    "impact": null
+    "impact": null,
+    "impactEstimate": 1.5
    }
   ],
   "drop": [
@@ -1842,7 +1988,8 @@
    "reach": 5,
    "lever": 4,
    "urgency": 5
-  }
+  },
+  "estimateBasis": "دامنه عرصه تثبیت‌شده و دوام مداخله مبناست. اقدام میدانی سهم بیشتری از تهیه نقشه دارد."
  },
  {
   "page": 37,
@@ -1852,13 +1999,15 @@
     "i": 0,
     "rel": "enabling",
     "type": "regulation",
-    "impact": null
+    "impact": null,
+    "impactEstimate": 1
    },
    {
     "i": 1,
     "rel": "direct",
     "type": "regulation",
-    "impact": null
+    "impact": null,
+    "impactEstimate": 0.5
    }
   ],
   "remaining": [
@@ -1866,61 +2015,71 @@
     "i": 0,
     "rel": "enabling",
     "type": "monitoring",
-    "impact": null
+    "impact": null,
+    "impactEstimate": 0.3
    },
    {
     "i": 1,
     "rel": "direct",
     "type": "regulation",
-    "impact": null
+    "impact": null,
+    "impactEstimate": 2
    },
    {
     "i": 2,
     "rel": "direct",
     "type": "regulation",
-    "impact": null
+    "impact": null,
+    "impactEstimate": 2
    },
    {
     "i": 3,
     "rel": "enabling",
     "type": "regulation",
-    "impact": null
+    "impact": null,
+    "impactEstimate": 1
    },
    {
     "i": 4,
     "rel": "direct",
     "type": "investment",
-    "impact": null
+    "impact": null,
+    "impactEstimate": 8
    },
    {
     "i": 5,
     "rel": "enabling",
     "type": "operation",
-    "impact": null
+    "impact": null,
+    "impactEstimate": 2
    },
    {
     "i": 6,
     "rel": "direct",
     "type": "investment",
-    "impact": null
+    "impact": null,
+    "impactEstimate": 4
    },
    {
     "i": 7,
     "rel": "direct",
     "type": "investment",
-    "impact": null
+    "impact": null,
+    "impactEstimate": 6
    },
    {
     "i": 8,
     "rel": "enabling",
     "type": "monitoring",
-    "impact": null
+    "impact": null,
+    "impactEstimate": 0.4
    },
    {
     "i": 9,
     "rel": "enabling",
     "type": "monitoring",
-    "impact": null
+    "impact": null,
+    "impactEstimate": 0.3
    }
   ],
   "drop": [
@@ -1984,7 +2143,8 @@
    "reach": 5,
    "lever": 5,
    "urgency": 5
-  }
+  },
+  "estimateBasis": "اثر بر مساحت دشت دچار فرونشست تا ۱۴۰۷ با لحاظ تأخیر پاسخ آبخوان برآورد شده است."
  },
  {
   "page": 39,
@@ -1994,25 +2154,29 @@
     "i": 0,
     "rel": "enabling",
     "type": "investment",
-    "impact": null
+    "impact": null,
+    "impactEstimate": 5
    },
    {
     "i": 1,
     "rel": "direct",
     "type": "regulation",
-    "impact": null
+    "impact": null,
+    "impactEstimate": 0.8
    },
    {
     "i": 2,
     "rel": "direct",
     "type": "investment",
-    "impact": null
+    "impact": null,
+    "impactEstimate": 1
    },
    {
     "i": 3,
     "rel": "enabling",
     "type": "monitoring",
-    "impact": null
+    "impact": null,
+    "impactEstimate": 0.3
    }
   ],
   "remaining": [
@@ -2020,7 +2184,8 @@
     "i": 0,
     "rel": "enabling",
     "type": "investment",
-    "impact": null
+    "impact": null,
+    "impactEstimate": 0.5
    },
    {
     "i": 1,
@@ -2032,13 +2197,15 @@
     "i": 2,
     "rel": "enabling",
     "type": "investment",
-    "impact": null
+    "impact": null,
+    "impactEstimate": 3
    },
    {
     "i": 3,
     "rel": "direct",
     "type": "investment",
-    "impact": null
+    "impact": null,
+    "impactEstimate": 5
    }
   ],
   "drop": [],
@@ -2102,7 +2269,8 @@
    "reach": 5,
    "lever": 5,
    "urgency": 5
-  }
+  },
+  "estimateBasis": "نصب کنتور فقط با محدودیت واقعی برداشت مؤثر است. جایگزینی منابع آب می‌تواند مستقیماً حجم برداشت را کاهش دهد."
  },
  {
   "page": 41,
@@ -2112,19 +2280,22 @@
     "i": 0,
     "rel": "enabling",
     "type": "operation",
-    "impact": null
+    "impact": null,
+    "impactEstimate": 2
    },
    {
     "i": 1,
     "rel": "enabling",
     "type": "regulation",
-    "impact": null
+    "impact": null,
+    "impactEstimate": 3
    },
    {
     "i": 2,
     "rel": "enabling",
     "type": "finance",
-    "impact": null
+    "impact": null,
+    "impactEstimate": 1
    }
   ],
   "remaining": [
@@ -2132,19 +2303,22 @@
     "i": 0,
     "rel": "enabling",
     "type": "operation",
-    "impact": null
+    "impact": null,
+    "impactEstimate": 5
    },
    {
     "i": 1,
     "rel": "enabling",
     "type": "finance",
-    "impact": null
+    "impact": null,
+    "impactEstimate": 7
    },
    {
     "i": 2,
     "rel": "enabling",
     "type": "investment",
-    "impact": null
+    "impact": null,
+    "impactEstimate": 1.5
    },
    {
     "i": 3,
@@ -2156,31 +2330,36 @@
     "i": 4,
     "rel": "enabling",
     "type": "regulation",
-    "impact": null
+    "impact": null,
+    "impactEstimate": 2
    },
    {
     "i": 5,
     "rel": "enabling",
     "type": "finance",
-    "impact": null
+    "impact": null,
+    "impactEstimate": 2
    },
    {
     "i": 6,
     "rel": "weak",
     "type": "investment",
-    "impact": null
+    "impact": null,
+    "impactEstimate": 0.2
    },
    {
     "i": 7,
     "rel": "enabling",
     "type": "finance",
-    "impact": null
+    "impact": null,
+    "impactEstimate": 3
    },
    {
     "i": 8,
     "rel": "enabling",
     "type": "planning",
-    "impact": null
+    "impact": null,
+    "impactEstimate": 0.5
    }
   ],
   "drop": [
@@ -2251,7 +2430,8 @@
    "reach": 5,
    "lever": 5,
    "urgency": 5
-  }
+  },
+  "estimateBasis": "آب تحویلی مبناست. تنها بخشی از ظرفیت تخصیص‌یافته، قرارداد یا زیرساخت را تا پایان برنامه قابل بهره‌برداری فرض کردم."
  },
  {
   "page": 43,
@@ -2261,13 +2441,15 @@
     "i": 0,
     "rel": "enabling",
     "type": "monitoring",
-    "impact": null
+    "impact": null,
+    "impactEstimate": 1
    },
    {
     "i": 1,
     "rel": "enabling",
     "type": "monitoring",
-    "impact": null
+    "impact": null,
+    "impactEstimate": 1.5
    }
   ],
   "remaining": [
@@ -2275,13 +2457,15 @@
     "i": 0,
     "rel": "enabling",
     "type": "monitoring",
-    "impact": null
+    "impact": null,
+    "impactEstimate": 2
    },
    {
     "i": 1,
     "rel": "enabling",
     "type": "monitoring",
-    "impact": null
+    "impact": null,
+    "impactEstimate": 1
    }
   ],
   "drop": [],
@@ -2345,7 +2529,8 @@
    "reach": 5,
    "lever": 4,
    "urgency": 5
-  }
+  },
+  "estimateBasis": "اعتبار پایش متناسب با احتمال شناسایی تخلف و اجرای اصلاحات است. هوا و گردوغبار هم بر روزهای ناسالم اثر دارند."
  },
  {
   "page": 45,
@@ -2375,7 +2560,8 @@
     "i": 0,
     "rel": "enabling",
     "type": "planning",
-    "impact": null
+    "impact": null,
+    "impactEstimate": 3
    }
   ],
   "drop": [
@@ -2433,7 +2619,8 @@
    "reach": 5,
    "lever": 4,
    "urgency": 5
-  }
+  },
+  "estimateBasis": "این ردیف تهیه برنامه برای روستاهای باقی‌مانده است. فقط سهم تسهیل اجرای شبکه به آن اختصاص یافته است."
  },
  {
   "page": 47,
@@ -2443,37 +2630,43 @@
     "i": 0,
     "rel": "enabling",
     "type": "coordination",
-    "impact": null
+    "impact": null,
+    "impactEstimate": 10
    },
    {
     "i": 1,
     "rel": "enabling",
     "type": "coordination",
-    "impact": null
+    "impact": null,
+    "impactEstimate": 12
    },
    {
     "i": 2,
     "rel": "enabling",
     "type": "coordination",
-    "impact": null
+    "impact": null,
+    "impactEstimate": 10
    },
    {
     "i": 3,
     "rel": "enabling",
     "type": "coordination",
-    "impact": null
+    "impact": null,
+    "impactEstimate": 12
    },
    {
     "i": 4,
     "rel": "weak",
     "type": "coordination",
-    "impact": null
+    "impact": null,
+    "impactEstimate": 2
    },
    {
     "i": 5,
     "rel": "enabling",
     "type": "coordination",
-    "impact": null
+    "impact": null,
+    "impactEstimate": 10
    },
    {
     "i": 6,
@@ -2485,19 +2678,22 @@
     "i": 7,
     "rel": "enabling",
     "type": "coordination",
-    "impact": null
+    "impact": null,
+    "impactEstimate": 12
    },
    {
     "i": 8,
     "rel": "enabling",
     "type": "coordination",
-    "impact": null
+    "impact": null,
+    "impactEstimate": 10
    },
    {
     "i": 9,
     "rel": "enabling",
     "type": "coordination",
-    "impact": null
+    "impact": null,
+    "impactEstimate": 12
    },
    {
     "i": 10,
@@ -2511,25 +2707,29 @@
     "i": 0,
     "rel": "weak",
     "type": "coordination",
-    "impact": null
+    "impact": null,
+    "impactEstimate": 3
    },
    {
     "i": 1,
     "rel": "direct",
     "type": "coordination",
-    "impact": null
+    "impact": null,
+    "impactEstimate": 20
    },
    {
     "i": 2,
     "rel": "weak",
     "type": "coordination",
-    "impact": null
+    "impact": null,
+    "impactEstimate": 3
    },
    {
     "i": 3,
     "rel": "enabling",
     "type": "planning",
-    "impact": null
+    "impact": null,
+    "impactEstimate": 4
    }
   ],
   "drop": [
@@ -2587,7 +2787,8 @@
    "reach": 3,
    "lever": 3,
    "urgency": 2
-  }
+  },
+  "estimateBasis": "هر قرارداد واجد شرایط یک‌پنجم هدف است. برای قراردادهای فعلی، احراز پیشرو بودن طرف و دوام همکاری قطعی نیست؛ برای تمدید سهم کمتری منظور شده است."
  },
  {
   "page": 49,
@@ -2597,13 +2798,15 @@
     "i": 0,
     "rel": "enabling",
     "type": "capacity",
-    "impact": null
+    "impact": null,
+    "impactEstimate": 8
    },
    {
     "i": 1,
     "rel": "enabling",
     "type": "capacity",
-    "impact": null
+    "impact": null,
+    "impactEstimate": 0
    }
   ],
   "remaining": [
@@ -2611,25 +2814,29 @@
     "i": 0,
     "rel": "weak",
     "type": "planning",
-    "impact": null
+    "impact": null,
+    "impactEstimate": 1
    },
    {
     "i": 1,
     "rel": "enabling",
     "type": "monitoring",
-    "impact": null
+    "impact": null,
+    "impactEstimate": 1
    },
    {
     "i": 2,
     "rel": "enabling",
     "type": "capacity",
-    "impact": null
+    "impact": null,
+    "impactEstimate": 5
    },
    {
     "i": 3,
     "rel": "enabling",
     "type": "monitoring",
-    "impact": null
+    "impact": null,
+    "impactEstimate": 0.6
    }
   ],
   "drop": [],
@@ -2680,7 +2887,8 @@
    "reach": 4,
    "lever": 4,
    "urgency": 4
-  }
+  },
+  "estimateBasis": "برای ثبت‌نام فقط سهم تبدیل احتمالی به مهارت و جذب لحاظ شده است. گواهینامه‌های قبل از برنامه به دوره جدید نسبت داده نشده‌اند."
  },
  {
   "page": 51,
@@ -2690,103 +2898,120 @@
     "i": 0,
     "rel": "enabling",
     "type": "planning",
-    "impact": null
+    "impact": null,
+    "impactEstimate": 0.4
    },
    {
     "i": 1,
     "rel": "weak",
     "type": "promotion",
-    "impact": null
+    "impact": null,
+    "impactEstimate": 0.3
    },
    {
     "i": 2,
     "rel": "weak",
     "type": "promotion",
-    "impact": null
+    "impact": null,
+    "impactEstimate": 0.4
    },
    {
     "i": 3,
     "rel": "weak",
     "type": "planning",
-    "impact": null
+    "impact": null,
+    "impactEstimate": 0.3
    },
    {
     "i": 4,
     "rel": "enabling",
     "type": "operation",
-    "impact": null
+    "impact": null,
+    "impactEstimate": 1
    },
    {
     "i": 5,
     "rel": "weak",
     "type": "monitoring",
-    "impact": null
+    "impact": null,
+    "impactEstimate": 0.3
    },
    {
     "i": 6,
     "rel": "none",
     "type": "capacity",
-    "impact": null
+    "impact": null,
+    "impactEstimate": 0
    },
    {
     "i": 7,
     "rel": "none",
     "type": "investment",
-    "impact": null
+    "impact": null,
+    "impactEstimate": 0
    },
    {
     "i": 8,
     "rel": "enabling",
     "type": "finance",
-    "impact": null
+    "impact": null,
+    "impactEstimate": 1
    },
    {
     "i": 9,
     "rel": "enabling",
     "type": "finance",
-    "impact": null
+    "impact": null,
+    "impactEstimate": 0.8
    },
    {
     "i": 10,
     "rel": "enabling",
     "type": "finance",
-    "impact": null
+    "impact": null,
+    "impactEstimate": 0.4
    },
    {
     "i": 11,
     "rel": "enabling",
     "type": "coordination",
-    "impact": null
+    "impact": null,
+    "impactEstimate": 0.3
    },
    {
     "i": 12,
     "rel": "enabling",
     "type": "coordination",
-    "impact": null
+    "impact": null,
+    "impactEstimate": 0.2
    },
    {
     "i": 13,
     "rel": "weak",
     "type": "capacity",
-    "impact": null
+    "impact": null,
+    "impactEstimate": 0.6
    },
    {
     "i": 14,
     "rel": "weak",
     "type": "coordination",
-    "impact": null
+    "impact": null,
+    "impactEstimate": 0.2
    },
    {
     "i": 15,
     "rel": "enabling",
     "type": "capacity",
-    "impact": null
+    "impact": null,
+    "impactEstimate": 0.2
    },
    {
     "i": 16,
     "rel": "weak",
     "type": "coordination",
-    "impact": null
+    "impact": null,
+    "impactEstimate": 0.3
    },
    {
     "i": 17,
@@ -2798,37 +3023,43 @@
     "i": 18,
     "rel": "weak",
     "type": "coordination",
-    "impact": null
+    "impact": null,
+    "impactEstimate": 0.3
    },
    {
     "i": 19,
     "rel": "weak",
     "type": "coordination",
-    "impact": null
+    "impact": null,
+    "impactEstimate": 0.2
    },
    {
     "i": 20,
     "rel": "enabling",
     "type": "capacity",
-    "impact": null
+    "impact": null,
+    "impactEstimate": 0.4
    },
    {
     "i": 21,
     "rel": "direct",
     "type": "regulation",
-    "impact": null
+    "impact": null,
+    "impactEstimate": 1.5
    },
    {
     "i": 22,
     "rel": "enabling",
     "type": "capacity",
-    "impact": null
+    "impact": null,
+    "impactEstimate": 0.4
    },
    {
     "i": 23,
     "rel": "enabling",
     "type": "finance",
-    "impact": null
+    "impact": null,
+    "impactEstimate": 0.7
    }
   ],
   "remaining": [
@@ -2836,25 +3067,29 @@
     "i": 0,
     "rel": "enabling",
     "type": "finance",
-    "impact": null
+    "impact": null,
+    "impactEstimate": 2
    },
    {
     "i": 1,
     "rel": "enabling",
     "type": "monitoring",
-    "impact": null
+    "impact": null,
+    "impactEstimate": 0.5
    },
    {
     "i": 2,
     "rel": "enabling",
     "type": "capacity",
-    "impact": null
+    "impact": null,
+    "impactEstimate": 2
    },
    {
     "i": 3,
     "rel": "weak",
     "type": "finance",
-    "impact": null
+    "impact": null,
+    "impactEstimate": 0
    }
   ],
   "drop": [
@@ -2912,7 +3147,8 @@
    "reach": 5,
    "lever": 4,
    "urgency": 5
-  }
+  },
+  "estimateBasis": "کار پایدار دانش‌آموختگان معیار است. هنرستان و بیان کمبود اعتبار به‌تنهایی شغلی برای فارغ‌التحصیل ایجاد نمی‌کنند."
  },
  {
   "page": 54,
@@ -2922,55 +3158,64 @@
     "i": 0,
     "rel": "direct",
     "type": "operation",
-    "impact": null
+    "impact": null,
+    "impactEstimate": 3
    },
    {
     "i": 1,
     "rel": "direct",
     "type": "operation",
-    "impact": null
+    "impact": null,
+    "impactEstimate": 4
    },
    {
     "i": 2,
     "rel": "direct",
     "type": "operation",
-    "impact": null
+    "impact": null,
+    "impactEstimate": 0.4
    },
    {
     "i": 3,
     "rel": "direct",
     "type": "operation",
-    "impact": null
+    "impact": null,
+    "impactEstimate": 0.6
    },
    {
     "i": 4,
     "rel": "direct",
     "type": "operation",
-    "impact": null
+    "impact": null,
+    "impactEstimate": 2
    },
    {
     "i": 5,
     "rel": "enabling",
     "type": "finance",
-    "impact": null
+    "impact": null,
+    "impactEstimate": 1.4
    },
    {
     "i": 6,
     "rel": "enabling",
     "type": "finance",
-    "impact": null
+    "impact": null,
+    "impactEstimate": 1
    },
    {
     "i": 7,
     "rel": "enabling",
     "type": "finance",
-    "impact": null
+    "impact": null,
+    "impactEstimate": 0.8
    },
    {
     "i": 8,
     "rel": "enabling",
     "type": "finance",
-    "impact": null
+    "impact": null,
+    "impactEstimate": 0.4
    }
   ],
   "remaining": [
@@ -2978,31 +3223,36 @@
     "i": 0,
     "rel": "enabling",
     "type": "planning",
-    "impact": null
+    "impact": null,
+    "impactEstimate": 0.5
    },
    {
     "i": 1,
     "rel": "enabling",
     "type": "coordination",
-    "impact": null
+    "impact": null,
+    "impactEstimate": 1
    },
    {
     "i": 2,
     "rel": "weak",
     "type": "promotion",
-    "impact": null
+    "impact": null,
+    "impactEstimate": 2
    },
    {
     "i": 3,
     "rel": "weak",
     "type": "planning",
-    "impact": null
+    "impact": null,
+    "impactEstimate": 5
    },
    {
     "i": 4,
     "rel": "enabling",
     "type": "monitoring",
-    "impact": null
+    "impact": null,
+    "impactEstimate": 0.6
    }
   ],
   "drop": [
@@ -3060,7 +3310,8 @@
    "reach": 5,
    "lever": 5,
    "urgency": 5
-  }
+  },
+  "estimateBasis": "ملاک داوری نزدیک‌شدن پایدار به هدف فقر ده‌درصدی است. پوشش خانوار و دوام درآمد در ارزیابی حمایت‌های مختلف دخیل‌اند."
  },
  {
   "page": 56,
@@ -3070,67 +3321,78 @@
     "i": 0,
     "rel": "weak",
     "type": "promotion",
-    "impact": null
+    "impact": null,
+    "impactEstimate": 0.2
    },
    {
     "i": 1,
     "rel": "enabling",
     "type": "regulation",
-    "impact": null
+    "impact": null,
+    "impactEstimate": 1
    },
    {
     "i": 2,
     "rel": "enabling",
     "type": "regulation",
-    "impact": null
+    "impact": null,
+    "impactEstimate": 0.8
    },
    {
     "i": 3,
     "rel": "weak",
     "type": "coordination",
-    "impact": null
+    "impact": null,
+    "impactEstimate": 0.5
    },
    {
     "i": 4,
     "rel": "enabling",
     "type": "investment",
-    "impact": null
+    "impact": null,
+    "impactEstimate": 2
    },
    {
     "i": 5,
     "rel": "direct",
     "type": "operation",
-    "impact": null
+    "impact": null,
+    "impactEstimate": 1
    },
    {
     "i": 6,
     "rel": "direct",
     "type": "investment",
-    "impact": null
+    "impact": null,
+    "impactEstimate": 2
    },
    {
     "i": 7,
     "rel": "weak",
     "type": "operation",
-    "impact": null
+    "impact": null,
+    "impactEstimate": 2
    },
    {
     "i": 8,
     "rel": "direct",
     "type": "investment",
-    "impact": null
+    "impact": null,
+    "impactEstimate": 0.2
    },
    {
     "i": 9,
     "rel": "direct",
     "type": "investment",
-    "impact": null
+    "impact": null,
+    "impactEstimate": 0.4
    },
    {
     "i": 10,
     "rel": "direct",
     "type": "regulation",
-    "impact": null
+    "impact": null,
+    "impactEstimate": 0.5
    }
   ],
   "remaining": [
@@ -3138,19 +3400,22 @@
     "i": 0,
     "rel": "enabling",
     "type": "planning",
-    "impact": null
+    "impact": null,
+    "impactEstimate": 1.5
    },
    {
     "i": 1,
     "rel": "enabling",
     "type": "coordination",
-    "impact": null
+    "impact": null,
+    "impactEstimate": 5
    },
    {
     "i": 2,
     "rel": "direct",
     "type": "regulation",
-    "impact": null
+    "impact": null,
+    "impactEstimate": 7
    }
   ],
   "drop": [
@@ -3221,7 +3486,8 @@
    "reach": 5,
    "lever": 5,
    "urgency": 5
-  }
+  },
+  "estimateBasis": "صرفه‌جویی محتمل در انرژی به نسبت تولید مبناست. اجرای صنعتی و اصلاح مصرف مشترکان بزرگ دامنه بیشتری از تبلیغ دارند."
  },
  {
   "page": 58,
@@ -3231,19 +3497,22 @@
     "i": 0,
     "rel": "enabling",
     "type": "regulation",
-    "impact": null
+    "impact": null,
+    "impactEstimate": 3
    },
    {
     "i": 1,
     "rel": "direct",
     "type": "investment",
-    "impact": null
+    "impact": null,
+    "impactEstimate": 14
    },
    {
     "i": 2,
     "rel": "direct",
     "type": "investment",
-    "impact": null
+    "impact": null,
+    "impactEstimate": 12
    }
   ],
   "remaining": [
@@ -3251,7 +3520,8 @@
     "i": 0,
     "rel": "enabling",
     "type": "finance",
-    "impact": null
+    "impact": null,
+    "impactEstimate": 12
    }
   ],
   "drop": [],
@@ -3315,7 +3585,8 @@
    "reach": 5,
    "lever": 5,
    "urgency": 5
-  }
+  },
+  "estimateBasis": "ظرفیت به بهره‌برداری رسیده در قیاس با مجوز اعتبار بیشتری دارد. تولید واقعی و رشد مصرف تا ۱۴۰۷ در برآورد لحاظ شده‌اند."
  },
  {
   "page": 59,
@@ -3325,43 +3596,50 @@
     "i": 0,
     "rel": "weak",
     "type": "coordination",
-    "impact": null
+    "impact": null,
+    "impactEstimate": 0.8
    },
    {
     "i": 1,
     "rel": "enabling",
     "type": "investment",
-    "impact": null
+    "impact": null,
+    "impactEstimate": 4
    },
    {
     "i": 2,
     "rel": "enabling",
     "type": "operation",
-    "impact": null
+    "impact": null,
+    "impactEstimate": 2
    },
    {
     "i": 3,
     "rel": "direct",
     "type": "planning",
-    "impact": null
+    "impact": null,
+    "impactEstimate": 0.7
    },
    {
     "i": 4,
     "rel": "enabling",
     "type": "investment",
-    "impact": null
+    "impact": null,
+    "impactEstimate": 2
    },
    {
     "i": 5,
     "rel": "direct",
     "type": "investment",
-    "impact": null
+    "impact": null,
+    "impactEstimate": 2
    },
    {
     "i": 6,
     "rel": "weak",
     "type": "investment",
-    "impact": null
+    "impact": null,
+    "impactEstimate": 1
    }
   ],
   "remaining": [
@@ -3369,31 +3647,36 @@
     "i": 0,
     "rel": "enabling",
     "type": "planning",
-    "impact": null
+    "impact": null,
+    "impactEstimate": 1.5
    },
    {
     "i": 1,
     "rel": "enabling",
     "type": "investment",
-    "impact": null
+    "impact": null,
+    "impactEstimate": 4
    },
    {
     "i": 2,
     "rel": "direct",
     "type": "investment",
-    "impact": null
+    "impact": null,
+    "impactEstimate": 10
    },
    {
     "i": 3,
     "rel": "enabling",
     "type": "planning",
-    "impact": null
+    "impact": null,
+    "impactEstimate": 2
    },
    {
     "i": 4,
     "rel": "weak",
     "type": "promotion",
-    "impact": null
+    "impact": null,
+    "impactEstimate": 1
    },
    {
     "i": 5,
@@ -3457,7 +3740,8 @@
    "reach": 3,
    "lever": 4,
    "urgency": 3
-  }
+  },
+  "estimateBasis": "تمایز خدمت هوشمند و خدمت صرفاً الکترونیکی لحاظ شده است. توسعه سامانه در صورت فعال‌شدن خدمت جدید اثر دارد."
  },
  {
   "page": 61,
@@ -3467,79 +3751,92 @@
     "i": 0,
     "rel": "enabling",
     "type": "capacity",
-    "impact": null
+    "impact": null,
+    "impactEstimate": 2
    },
    {
     "i": 1,
     "rel": "weak",
     "type": "coordination",
-    "impact": null
+    "impact": null,
+    "impactEstimate": 0.3
    },
    {
     "i": 2,
     "rel": "enabling",
     "type": "monitoring",
-    "impact": null
+    "impact": null,
+    "impactEstimate": 0.5
    },
    {
     "i": 3,
     "rel": "weak",
     "type": "promotion",
-    "impact": null
+    "impact": null,
+    "impactEstimate": 0.4
    },
    {
     "i": 4,
     "rel": "enabling",
     "type": "monitoring",
-    "impact": null
+    "impact": null,
+    "impactEstimate": 0.6
    },
    {
     "i": 5,
     "rel": "weak",
     "type": "coordination",
-    "impact": null
+    "impact": null,
+    "impactEstimate": 0.3
    },
    {
     "i": 6,
     "rel": "enabling",
     "type": "operation",
-    "impact": null
+    "impact": null,
+    "impactEstimate": 1.5
    },
    {
     "i": 7,
     "rel": "direct",
     "type": "operation",
-    "impact": null
+    "impact": null,
+    "impactEstimate": 1.5
    },
    {
     "i": 8,
     "rel": "enabling",
     "type": "capacity",
-    "impact": null
+    "impact": null,
+    "impactEstimate": 1
    },
    {
     "i": 9,
     "rel": "enabling",
     "type": "operation",
-    "impact": null
+    "impact": null,
+    "impactEstimate": 1.5
    },
    {
     "i": 10,
     "rel": "weak",
     "type": "promotion",
-    "impact": null
+    "impact": null,
+    "impactEstimate": 0.3
    },
    {
     "i": 11,
     "rel": "enabling",
     "type": "coordination",
-    "impact": null
+    "impact": null,
+    "impactEstimate": 0.7
    },
    {
     "i": 12,
     "rel": "weak",
     "type": "promotion",
-    "impact": null
+    "impact": null,
+    "impactEstimate": 0.4
    }
   ],
   "remaining": [
@@ -3547,19 +3844,22 @@
     "i": 0,
     "rel": "enabling",
     "type": "finance",
-    "impact": null
+    "impact": null,
+    "impactEstimate": 2
    },
    {
     "i": 1,
     "rel": "direct",
     "type": "operation",
-    "impact": null
+    "impact": null,
+    "impactEstimate": 6
    },
    {
     "i": 2,
     "rel": "enabling",
     "type": "capacity",
-    "impact": null
+    "impact": null,
+    "impactEstimate": 4
    }
   ],
   "drop": [
@@ -3630,7 +3930,8 @@
    "reach": 5,
    "lever": 5,
    "urgency": 5
-  }
+  },
+  "estimateBasis": "مبنا کاهش آسیب است. برای ارجاع و درمان مستمر سهم بیشتری از جلسات و غربالگریِ بدون پیگیری در نظر گرفته‌ام."
  },
  {
   "page": 64,
@@ -3640,37 +3941,43 @@
     "i": 0,
     "rel": "direct",
     "type": "promotion",
-    "impact": null
+    "impact": null,
+    "impactEstimate": 3
    },
    {
     "i": 1,
     "rel": "direct",
     "type": "promotion",
-    "impact": null
+    "impact": null,
+    "impactEstimate": 3
    },
    {
     "i": 2,
     "rel": "direct",
     "type": "promotion",
-    "impact": null
+    "impact": null,
+    "impactEstimate": 2
    },
    {
     "i": 3,
     "rel": "direct",
     "type": "promotion",
-    "impact": null
+    "impact": null,
+    "impactEstimate": 3.5
    },
    {
     "i": 4,
     "rel": "direct",
     "type": "promotion",
-    "impact": null
+    "impact": null,
+    "impactEstimate": 3.5
    },
    {
     "i": 5,
     "rel": "direct",
     "type": "promotion",
-    "impact": null
+    "impact": null,
+    "impactEstimate": 2.5
    }
   ],
   "remaining": [
@@ -3678,7 +3985,8 @@
     "i": 0,
     "rel": "direct",
     "type": "operation",
-    "impact": null
+    "impact": null,
+    "impactEstimate": 5
    }
   ],
   "drop": [],
@@ -3742,7 +4050,8 @@
    "reach": 4,
    "lever": 3,
    "urgency": 2
-  }
+  },
+  "estimateBasis": "هدف کیفی هویت فرهنگی با دامنه مخاطب، دوام محتوا و انتشار شهرستانی سنجیده شده است."
  },
  {
   "page": 66,
@@ -3752,25 +4061,29 @@
     "i": 0,
     "rel": "direct",
     "type": "capacity",
-    "impact": null
+    "impact": null,
+    "impactEstimate": 2
    },
    {
     "i": 1,
     "rel": "direct",
     "type": "capacity",
-    "impact": null
+    "impact": null,
+    "impactEstimate": 1.5
    },
    {
     "i": 2,
     "rel": "direct",
     "type": "capacity",
-    "impact": null
+    "impact": null,
+    "impactEstimate": 4
    },
    {
     "i": 3,
     "rel": "weak",
     "type": "planning",
-    "impact": null
+    "impact": null,
+    "impactEstimate": 0.5
    }
   ],
   "remaining": [
@@ -3778,19 +4091,22 @@
     "i": 0,
     "rel": "enabling",
     "type": "planning",
-    "impact": null
+    "impact": null,
+    "impactEstimate": 8
    },
    {
     "i": 1,
     "rel": "enabling",
     "type": "monitoring",
-    "impact": null
+    "impact": null,
+    "impactEstimate": 4
    },
    {
     "i": 2,
     "rel": "weak",
     "type": "capacity",
-    "impact": null
+    "impact": null,
+    "impactEstimate": 2
    }
   ],
   "drop": [
@@ -3848,7 +4164,8 @@
    "reach": 4,
    "lever": 4,
    "urgency": 3
-  }
+  },
+  "estimateBasis": "پوشش و یادگیری مدیران مبناست. جلسه آشنایی از آموزش کارگاهی مستمر و سنجش یادگیری سهم کمتری دارد."
  },
  {
   "page": 90,
@@ -3858,37 +4175,43 @@
     "i": 0,
     "rel": "weak",
     "type": "operation",
-    "impact": null
+    "impact": null,
+    "impactEstimate": 1
    },
    {
     "i": 1,
     "rel": "enabling",
     "type": "capacity",
-    "impact": null
+    "impact": null,
+    "impactEstimate": 2
    },
    {
     "i": 2,
     "rel": "enabling",
     "type": "operation",
-    "impact": null
+    "impact": null,
+    "impactEstimate": 1
    },
    {
     "i": 3,
     "rel": "direct",
     "type": "finance",
-    "impact": null
+    "impact": null,
+    "impactEstimate": 1
    },
    {
     "i": 4,
     "rel": "direct",
     "type": "promotion",
-    "impact": null
+    "impact": null,
+    "impactEstimate": 4
    },
    {
     "i": 5,
     "rel": "direct",
     "type": "coordination",
-    "impact": null
+    "impact": null,
+    "impactEstimate": 1
    }
   ],
   "remaining": [
@@ -3896,19 +4219,22 @@
     "i": 0,
     "rel": "enabling",
     "type": "planning",
-    "impact": null
+    "impact": null,
+    "impactEstimate": 2
    },
    {
     "i": 1,
     "rel": "enabling",
     "type": "capacity",
-    "impact": null
+    "impact": null,
+    "impactEstimate": 3
    },
    {
     "i": 2,
     "rel": "enabling",
     "type": "coordination",
-    "impact": null
+    "impact": null,
+    "impactEstimate": 1
    }
   ],
   "drop": [],
@@ -3959,7 +4285,8 @@
    "reach": 3,
    "lever": 3,
    "urgency": 4
-  }
+  },
+  "estimateBasis": "واحد هدف برنامه فرهنگی اجراشده است. خدمات اجتماعی فقط به اندازه نقش زمینه‌سازشان اعتبار گرفته‌اند."
  },
  {
   "page": 92,
@@ -3969,67 +4296,78 @@
     "i": 0,
     "rel": "direct",
     "type": "operation",
-    "impact": null
+    "impact": null,
+    "impactEstimate": 3
    },
    {
     "i": 1,
     "rel": "weak",
     "type": "promotion",
-    "impact": null
+    "impact": null,
+    "impactEstimate": 0.5
    },
    {
     "i": 2,
     "rel": "enabling",
     "type": "operation",
-    "impact": null
+    "impact": null,
+    "impactEstimate": 1
    },
    {
     "i": 3,
     "rel": "enabling",
     "type": "investment",
-    "impact": null
+    "impact": null,
+    "impactEstimate": 6
    },
    {
     "i": 4,
     "rel": "direct",
     "type": "investment",
-    "impact": null
+    "impact": null,
+    "impactEstimate": 4
    },
    {
     "i": 5,
     "rel": "direct",
     "type": "investment",
-    "impact": null
+    "impact": null,
+    "impactEstimate": 4
    },
    {
     "i": 6,
     "rel": "direct",
     "type": "investment",
-    "impact": null
+    "impact": null,
+    "impactEstimate": 2
    },
    {
     "i": 7,
     "rel": "direct",
     "type": "investment",
-    "impact": null
+    "impact": null,
+    "impactEstimate": 2
    },
    {
     "i": 8,
     "rel": "enabling",
     "type": "operation",
-    "impact": null
+    "impact": null,
+    "impactEstimate": 1
    },
    {
     "i": 9,
     "rel": "enabling",
     "type": "operation",
-    "impact": null
+    "impact": null,
+    "impactEstimate": 1
    },
    {
     "i": 10,
     "rel": "weak",
     "type": "promotion",
-    "impact": null
+    "impact": null,
+    "impactEstimate": 0.7
    }
   ],
   "remaining": [
@@ -4037,19 +4375,22 @@
     "i": 0,
     "rel": "enabling",
     "type": "planning",
-    "impact": null
+    "impact": null,
+    "impactEstimate": 2
    },
    {
     "i": 1,
     "rel": "enabling",
     "type": "finance",
-    "impact": null
+    "impact": null,
+    "impactEstimate": 6
    },
    {
     "i": 2,
     "rel": "enabling",
     "type": "operation",
-    "impact": null
+    "impact": null,
+    "impactEstimate": 8
    }
   ],
   "drop": [],
@@ -4100,7 +4441,8 @@
    "reach": 3,
    "lever": 3,
    "urgency": 4
-  }
+  },
+  "estimateBasis": "تجهیز پایدار سه مهمان‌شهر مبناست. تجهیز مدرسه و ایجاد کلاس از خدمت یا رویداد کوتاه‌مدت اثر ماندگارتری دارد."
  },
  {
   "page": 94,
@@ -4110,37 +4452,43 @@
     "i": 0,
     "rel": "weak",
     "type": "operation",
-    "impact": null
+    "impact": null,
+    "impactEstimate": 0.8
    },
    {
     "i": 1,
     "rel": "enabling",
     "type": "capacity",
-    "impact": null
+    "impact": null,
+    "impactEstimate": 2
    },
    {
     "i": 2,
     "rel": "enabling",
     "type": "operation",
-    "impact": null
+    "impact": null,
+    "impactEstimate": 0.8
    },
    {
     "i": 3,
     "rel": "weak",
     "type": "finance",
-    "impact": null
+    "impact": null,
+    "impactEstimate": 0.8
    },
    {
     "i": 4,
     "rel": "direct",
     "type": "coordination",
-    "impact": null
+    "impact": null,
+    "impactEstimate": 1.5
    },
    {
     "i": 5,
     "rel": "direct",
     "type": "promotion",
-    "impact": null
+    "impact": null,
+    "impactEstimate": 3
    }
   ],
   "remaining": [
@@ -4148,19 +4496,22 @@
     "i": 0,
     "rel": "enabling",
     "type": "finance",
-    "impact": null
+    "impact": null,
+    "impactEstimate": 5
    },
    {
     "i": 1,
     "rel": "enabling",
     "type": "coordination",
-    "impact": null
+    "impact": null,
+    "impactEstimate": 1.5
    },
    {
     "i": 2,
     "rel": "enabling",
     "type": "planning",
-    "impact": null
+    "impact": null,
+    "impactEstimate": 2
    }
   ],
   "drop": [],
@@ -4211,7 +4562,8 @@
    "reach": 3,
    "lever": 3,
    "urgency": 4
-  }
+  },
+  "estimateBasis": "تنها سهمی از فعالیت‌های حمایتی به اجرای برنامه فرهنگی قابل انتساب فرض شده است."
  },
  {
   "page": 96,
@@ -4221,73 +4573,85 @@
     "i": 0,
     "rel": "enabling",
     "type": "planning",
-    "impact": null
+    "impact": null,
+    "impactEstimate": 1
    },
    {
     "i": 1,
     "rel": "direct",
     "type": "operation",
-    "impact": null
+    "impact": null,
+    "impactEstimate": 2
    },
    {
     "i": 2,
     "rel": "weak",
     "type": "promotion",
-    "impact": null
+    "impact": null,
+    "impactEstimate": 0.5
    },
    {
     "i": 3,
     "rel": "enabling",
     "type": "operation",
-    "impact": null
+    "impact": null,
+    "impactEstimate": 1
    },
    {
     "i": 4,
     "rel": "direct",
     "type": "investment",
-    "impact": null
+    "impact": null,
+    "impactEstimate": 6
    },
    {
     "i": 5,
     "rel": "direct",
     "type": "investment",
-    "impact": null
+    "impact": null,
+    "impactEstimate": 4
    },
    {
     "i": 6,
     "rel": "enabling",
     "type": "operation",
-    "impact": null
+    "impact": null,
+    "impactEstimate": 1
    },
    {
     "i": 7,
     "rel": "enabling",
     "type": "investment",
-    "impact": null
+    "impact": null,
+    "impactEstimate": 4
    },
    {
     "i": 8,
     "rel": "direct",
     "type": "investment",
-    "impact": null
+    "impact": null,
+    "impactEstimate": 2
    },
    {
     "i": 9,
     "rel": "direct",
     "type": "investment",
-    "impact": null
+    "impact": null,
+    "impactEstimate": 2
    },
    {
     "i": 10,
     "rel": "enabling",
     "type": "operation",
-    "impact": null
+    "impact": null,
+    "impactEstimate": 1
    },
    {
     "i": 11,
     "rel": "weak",
     "type": "operation",
-    "impact": null
+    "impact": null,
+    "impactEstimate": 1
    }
   ],
   "remaining": [
@@ -4295,13 +4659,15 @@
     "i": 0,
     "rel": "enabling",
     "type": "regulation",
-    "impact": null
+    "impact": null,
+    "impactEstimate": 3
    },
    {
     "i": 1,
     "rel": "weak",
     "type": "coordination",
-    "impact": null
+    "impact": null,
+    "impactEstimate": 2
    }
   ],
   "drop": [],
@@ -4365,7 +4731,8 @@
    "reach": 3,
    "lever": 3,
    "urgency": 4
-  }
+  },
+  "estimateBasis": "اقدام‌های مشترک با صفحه ۹۲ با همان مقیاس تجهیز سه مهمان‌شهر خوانده شده‌اند."
  },
  {
   "page": 98,
@@ -4375,31 +4742,36 @@
     "i": 0,
     "rel": "enabling",
     "type": "coordination",
-    "impact": null
+    "impact": null,
+    "impactEstimate": 1
    },
    {
     "i": 1,
     "rel": "enabling",
     "type": "regulation",
-    "impact": null
+    "impact": null,
+    "impactEstimate": 3
    },
    {
     "i": 2,
     "rel": "direct",
     "type": "operation",
-    "impact": null
+    "impact": null,
+    "impactEstimate": 3
    },
    {
     "i": 3,
     "rel": "counter",
     "type": "regulation",
-    "impact": null
+    "impact": null,
+    "impactEstimate": -2
    },
    {
     "i": 4,
     "rel": "enabling",
     "type": "operation",
-    "impact": null
+    "impact": null,
+    "impactEstimate": 1
    }
   ],
   "remaining": [
@@ -4407,25 +4779,29 @@
     "i": 0,
     "rel": "weak",
     "type": "finance",
-    "impact": null
+    "impact": null,
+    "impactEstimate": 3
    },
    {
     "i": 1,
     "rel": "enabling",
     "type": "coordination",
-    "impact": null
+    "impact": null,
+    "impactEstimate": 1
    },
    {
     "i": 2,
     "rel": "enabling",
     "type": "operation",
-    "impact": null
+    "impact": null,
+    "impactEstimate": 2
    },
    {
     "i": 3,
     "rel": "enabling",
     "type": "regulation",
-    "impact": null
+    "impact": null,
+    "impactEstimate": 2
    }
   ],
   "drop": [
@@ -4496,7 +4872,8 @@
    "reach": 3,
    "lever": 3,
    "urgency": 3
-  }
+  },
+  "estimateBasis": "اثر بر ساماندهی پایدار سکونت برآورد شده است. جابه‌جایی مسئله به محله دیگر و آسیب محدودیت فراگیر از اثر کاسته است."
  },
  {
   "page": 100,
@@ -4506,19 +4883,22 @@
     "i": 0,
     "rel": "enabling",
     "type": "promotion",
-    "impact": null
+    "impact": null,
+    "impactEstimate": 3
    },
    {
     "i": 1,
     "rel": "weak",
     "type": "promotion",
-    "impact": null
+    "impact": null,
+    "impactEstimate": 2
    },
    {
     "i": 2,
     "rel": "enabling",
     "type": "coordination",
-    "impact": null
+    "impact": null,
+    "impactEstimate": 0.5
    }
   ],
   "remaining": [
@@ -4526,13 +4906,15 @@
     "i": 0,
     "rel": "enabling",
     "type": "finance",
-    "impact": null
+    "impact": null,
+    "impactEstimate": 5
    },
    {
     "i": 1,
     "rel": "weak",
     "type": "coordination",
-    "impact": null
+    "impact": null,
+    "impactEstimate": 1
    }
   ],
   "drop": [
@@ -4590,7 +4972,8 @@
    "reach": 2,
    "lever": 2,
    "urgency": 2
-  }
+  },
+  "estimateBasis": "راه‌اندازی کانال و هماهنگی فقط به اندازه سهم احتمالی در انتشار محتوای تازه اعتبار گرفته‌اند."
  },
  {
   "page": 102,
@@ -4600,19 +4983,22 @@
     "i": 0,
     "rel": "weak",
     "type": "coordination",
-    "impact": null
+    "impact": null,
+    "impactEstimate": 1
    },
    {
     "i": 1,
     "rel": "enabling",
     "type": "planning",
-    "impact": null
+    "impact": null,
+    "impactEstimate": 4
    },
    {
     "i": 2,
     "rel": "weak",
     "type": "planning",
-    "impact": null
+    "impact": null,
+    "impactEstimate": 2
    }
   ],
   "remaining": [
@@ -4620,31 +5006,36 @@
     "i": 0,
     "rel": "weak",
     "type": "planning",
-    "impact": null
+    "impact": null,
+    "impactEstimate": 2
    },
    {
     "i": 1,
     "rel": "enabling",
     "type": "coordination",
-    "impact": null
+    "impact": null,
+    "impactEstimate": 6
    },
    {
     "i": 2,
     "rel": "enabling",
     "type": "finance",
-    "impact": null
+    "impact": null,
+    "impactEstimate": 9
    },
    {
     "i": 3,
     "rel": "weak",
     "type": "promotion",
-    "impact": null
+    "impact": null,
+    "impactEstimate": 5
    },
    {
     "i": 4,
     "rel": "weak",
     "type": "coordination",
-    "impact": null
+    "impact": null,
+    "impactEstimate": 8
    }
   ],
   "drop": [
@@ -4702,7 +5093,8 @@
    "reach": 3,
    "lever": 4,
    "urgency": 3
-  }
+  },
+  "estimateBasis": "هدف فعالیت واقعی شرکت واسط است. شبکه مشتری و مشوق اجرایی از پیشنهاد پژوهشی سهم بیشتری دارند."
  },
  {
   "page": 104,
@@ -4712,37 +5104,43 @@
     "i": 0,
     "rel": "enabling",
     "type": "capacity",
-    "impact": null
+    "impact": null,
+    "impactEstimate": 4
    },
    {
     "i": 1,
     "rel": "direct",
     "type": "capacity",
-    "impact": null
+    "impact": null,
+    "impactEstimate": 3
    },
    {
     "i": 2,
     "rel": "direct",
     "type": "capacity",
-    "impact": null
+    "impact": null,
+    "impactEstimate": 2
    },
    {
     "i": 3,
     "rel": "weak",
     "type": "promotion",
-    "impact": null
+    "impact": null,
+    "impactEstimate": 0.8
    },
    {
     "i": 4,
     "rel": "weak",
     "type": "promotion",
-    "impact": null
+    "impact": null,
+    "impactEstimate": 0.6
    },
    {
     "i": 5,
     "rel": "weak",
     "type": "promotion",
-    "impact": null
+    "impact": null,
+    "impactEstimate": 1
    }
   ],
   "remaining": [
@@ -4750,37 +5148,43 @@
     "i": 0,
     "rel": "enabling",
     "type": "planning",
-    "impact": null
+    "impact": null,
+    "impactEstimate": 2
    },
    {
     "i": 1,
     "rel": "enabling",
     "type": "capacity",
-    "impact": null
+    "impact": null,
+    "impactEstimate": 5
    },
    {
     "i": 2,
     "rel": "enabling",
     "type": "capacity",
-    "impact": null
+    "impact": null,
+    "impactEstimate": 5
    },
    {
     "i": 3,
     "rel": "direct",
     "type": "capacity",
-    "impact": null
+    "impact": null,
+    "impactEstimate": 8
    },
    {
     "i": 4,
     "rel": "enabling",
     "type": "capacity",
-    "impact": null
+    "impact": null,
+    "impactEstimate": 2
    },
    {
     "i": 5,
     "rel": "enabling",
     "type": "regulation",
-    "impact": null
+    "impact": null,
+    "impactEstimate": 2
    }
   ],
   "drop": [
@@ -4838,7 +5242,8 @@
    "reach": 3,
    "lever": 3,
    "urgency": 3
-  }
+  },
+  "estimateBasis": "تربیت بازرگانِ دارای مهارت کاربردی معیار است. تجربه عملی و منتورینگ وزن بیشتری از رویداد عمومی دارند."
  },
  {
   "page": 105,
@@ -4848,7 +5253,8 @@
     "i": 0,
     "rel": "enabling",
     "type": "operation",
-    "impact": null
+    "impact": null,
+    "impactEstimate": 2
    }
   ],
   "remaining": [
@@ -4856,19 +5262,22 @@
     "i": 0,
     "rel": "enabling",
     "type": "operation",
-    "impact": null
+    "impact": null,
+    "impactEstimate": 10
    },
    {
     "i": 1,
     "rel": "enabling",
     "type": "investment",
-    "impact": null
+    "impact": null,
+    "impactEstimate": 25
    },
    {
     "i": 2,
     "rel": "weak",
     "type": "promotion",
-    "impact": null
+    "impact": null,
+    "impactEstimate": 6
    }
   ],
   "drop": [],
@@ -4919,7 +5328,8 @@
    "reach": 2,
    "lever": 3,
    "urgency": 2
-  }
+  },
+  "estimateBasis": "برای پلتفرم و گردآوری اطلاعات فقط سهمی از تبدیل به محصول واقعاً فهرست‌شده لحاظ شده است."
  },
  {
   "page": 106,
@@ -4929,19 +5339,22 @@
     "i": 0,
     "rel": "enabling",
     "type": "planning",
-    "impact": null
+    "impact": null,
+    "impactEstimate": 6
    },
    {
     "i": 1,
     "rel": "enabling",
     "type": "monitoring",
-    "impact": null
+    "impact": null,
+    "impactEstimate": 20
    },
    {
     "i": 2,
     "rel": "weak",
     "type": "monitoring",
-    "impact": null
+    "impact": null,
+    "impactEstimate": 3
    }
   ],
   "remaining": [
@@ -4949,7 +5362,8 @@
     "i": 0,
     "rel": "direct",
     "type": "operation",
-    "impact": null
+    "impact": null,
+    "impactEstimate": 15
    }
   ],
   "drop": [],
@@ -5000,7 +5414,8 @@
    "reach": 3,
    "lever": 4,
    "urgency": 3
-  }
+  },
+  "estimateBasis": "داشبورد عملیاتی جزء اصلی رصدخانه است. تقویم و مطالعه مقدماتی فقط بخشی از خدمت نهایی را تأمین می‌کنند."
  },
  {
   "page": 107,
@@ -5018,19 +5433,22 @@
     "i": 0,
     "rel": "weak",
     "type": "capacity",
-    "impact": null
+    "impact": null,
+    "impactEstimate": 1
    },
    {
     "i": 1,
     "rel": "weak",
     "type": "regulation",
-    "impact": null
+    "impact": null,
+    "impactEstimate": 8
    },
    {
     "i": 2,
     "rel": "weak",
     "type": "finance",
-    "impact": null
+    "impact": null,
+    "impactEstimate": 5
    }
   ],
   "drop": [
@@ -5101,7 +5519,8 @@
    "reach": 3,
    "lever": 4,
    "urgency": 3
-  }
+  },
+  "estimateBasis": "مبنای ارزیابی درآمد بالفعل از اموال است. رفع مانع فروش از آموزش عمومی به تبدیل ملک به منابع نزدیک‌تر است."
  },
  {
   "page": 108,
@@ -5111,7 +5530,8 @@
     "i": 0,
     "rel": "enabling",
     "type": "operation",
-    "impact": null
+    "impact": null,
+    "impactEstimate": 12
    }
   ],
   "remaining": [
@@ -5119,13 +5539,15 @@
     "i": 0,
     "rel": "weak",
     "type": "capacity",
-    "impact": null
+    "impact": null,
+    "impactEstimate": 10
    },
    {
     "i": 1,
     "rel": "enabling",
     "type": "capacity",
-    "impact": null
+    "impact": null,
+    "impactEstimate": 6
    },
    {
     "i": 2,
@@ -5189,7 +5611,8 @@
    "reach": 3,
    "lever": 3,
    "urgency": 3
-  }
+  },
+  "estimateBasis": "تجربه بانک موجود و آموزش احتمال تشکیل نهاد مستقل را بالا می‌برند. اثرها با ردیف تشکیل نهاد هم‌پوشانی دارند."
  },
  {
   "page": 109,
@@ -5199,13 +5622,15 @@
     "i": 0,
     "rel": "direct",
     "type": "investment",
-    "impact": null
+    "impact": null,
+    "impactEstimate": 32
    },
    {
     "i": 1,
     "rel": "weak",
     "type": "finance",
-    "impact": null
+    "impact": null,
+    "impactEstimate": 0.6
    },
    {
     "i": 2,
@@ -5217,19 +5642,22 @@
     "i": 3,
     "rel": "weak",
     "type": "finance",
-    "impact": null
+    "impact": null,
+    "impactEstimate": 0.4
    },
    {
     "i": 4,
     "rel": "weak",
     "type": "finance",
-    "impact": null
+    "impact": null,
+    "impactEstimate": 1
    },
    {
     "i": 5,
     "rel": "weak",
     "type": "finance",
-    "impact": null
+    "impact": null,
+    "impactEstimate": 1
    }
   ],
   "remaining": [
@@ -5237,25 +5665,29 @@
     "i": 0,
     "rel": "enabling",
     "type": "planning",
-    "impact": null
+    "impact": null,
+    "impactEstimate": 2
    },
    {
     "i": 1,
     "rel": "enabling",
     "type": "coordination",
-    "impact": null
+    "impact": null,
+    "impactEstimate": 4
    },
    {
     "i": 2,
     "rel": "enabling",
     "type": "regulation",
-    "impact": null
+    "impact": null,
+    "impactEstimate": 6
    },
    {
     "i": 3,
     "rel": "direct",
     "type": "investment",
-    "impact": null
+    "impact": null,
+    "impactEstimate": 14
    }
   ],
   "drop": [],
@@ -5306,7 +5738,8 @@
    "reach": 3,
    "lever": 4,
    "urgency": 3
-  }
+  },
+  "estimateBasis": "مبنا تعداد نهادهای مالی فعال است. پرداخت تسهیلات توسط نهاد موجود سهم محدودی در ایجاد نهاد تازه دارد."
  },
  {
   "page": 110,
@@ -5316,7 +5749,8 @@
     "i": 0,
     "rel": "enabling",
     "type": "regulation",
-    "impact": null
+    "impact": null,
+    "impactEstimate": 1
    }
   ],
   "remaining": [
@@ -5324,19 +5758,22 @@
     "i": 0,
     "rel": "enabling",
     "type": "capacity",
-    "impact": null
+    "impact": null,
+    "impactEstimate": 12
    },
    {
     "i": 1,
     "rel": "enabling",
     "type": "capacity",
-    "impact": null
+    "impact": null,
+    "impactEstimate": 6
    },
    {
     "i": 2,
     "rel": "weak",
     "type": "promotion",
-    "impact": null
+    "impact": null,
+    "impactEstimate": 2
    },
    {
     "i": 3,
@@ -5400,7 +5837,8 @@
    "reach": 3,
    "lever": 3,
    "urgency": 3
-  }
+  },
+  "estimateBasis": "برای انتقال دانش و آموزش فقط سهم زمینه‌سازی برای تشکیل نهاد در نظر گرفته شده است."
  },
  {
   "page": 111,
@@ -5410,25 +5848,29 @@
     "i": 0,
     "rel": "direct",
     "type": "finance",
-    "impact": null
+    "impact": null,
+    "impactEstimate": 4
    },
    {
     "i": 1,
     "rel": "weak",
     "type": "finance",
-    "impact": null
+    "impact": null,
+    "impactEstimate": 1
    },
    {
     "i": 2,
     "rel": "direct",
     "type": "finance",
-    "impact": null
+    "impact": null,
+    "impactEstimate": 2
    },
    {
     "i": 3,
     "rel": "enabling",
     "type": "finance",
-    "impact": null
+    "impact": null,
+    "impactEstimate": 1
    }
   ],
   "remaining": [
@@ -5436,7 +5878,8 @@
     "i": 0,
     "rel": "weak",
     "type": "promotion",
-    "impact": null
+    "impact": null,
+    "impactEstimate": 0.6
    }
   ],
   "drop": [
@@ -5507,7 +5950,8 @@
    "reach": 4,
    "lever": 5,
    "urgency": 4
-  }
+  },
+  "estimateBasis": "مبنا افزایش سهم تأمین مالی غیربانکی است. مبلغ تأمین‌شده و امکان تکرار آن از پذیرش صرف بنگاه مهم‌تر است."
  },
  {
   "page": 112,
@@ -5517,19 +5961,22 @@
     "i": 0,
     "rel": "enabling",
     "type": "regulation",
-    "impact": null
+    "impact": null,
+    "impactEstimate": 0.4
    },
    {
     "i": 1,
     "rel": "enabling",
     "type": "regulation",
-    "impact": null
+    "impact": null,
+    "impactEstimate": 1.4
    },
    {
     "i": 2,
     "rel": "enabling",
     "type": "promotion",
-    "impact": null
+    "impact": null,
+    "impactEstimate": 0.1
    }
   ],
   "remaining": [
@@ -5537,7 +5984,8 @@
     "i": 0,
     "rel": "weak",
     "type": "promotion",
-    "impact": null
+    "impact": null,
+    "impactEstimate": 0.3
    }
   ],
   "drop": [
@@ -5595,7 +6043,8 @@
    "reach": 4,
    "lever": 5,
    "urgency": 4
-  }
+  },
+  "estimateBasis": "مبنا ورود پایدار سرمایه در مقیاس سالی ۲۰۰ میلیون دلار است. مانند صفحهٔ ۲۳، فقط بخشی از ارزش مجوزها قابل تبدیل به سرمایه واقعی فرض شده است. هدف پولی این کاربرگ پنج برابر صفحهٔ ۲۳ است."
  },
  {
   "page": 113,
@@ -5605,7 +6054,8 @@
     "i": 0,
     "rel": "enabling",
     "type": "promotion",
-    "impact": null
+    "impact": null,
+    "impactEstimate": 2
    }
   ],
   "remaining": [
@@ -5613,7 +6063,8 @@
     "i": 0,
     "rel": "enabling",
     "type": "planning",
-    "impact": null
+    "impact": null,
+    "impactEstimate": 1
    }
   ],
   "drop": [
@@ -5684,7 +6135,8 @@
    "reach": 4,
    "lever": 4,
    "urgency": 3
-  }
+  },
+  "estimateBasis": "هدف کیفی تفکیک پایدار در مبدأ مبناست. بدون جمع‌آوری جداگانه، اثر آموزش و مطالعه محدود است."
  },
  {
   "page": 114,
@@ -5694,7 +6146,8 @@
     "i": 0,
     "rel": "direct",
     "type": "operation",
-    "impact": null
+    "impact": null,
+    "impactEstimate": 13
    }
   ],
   "remaining": [
@@ -5702,19 +6155,22 @@
     "i": 0,
     "rel": "enabling",
     "type": "finance",
-    "impact": null
+    "impact": null,
+    "impactEstimate": 8
    },
    {
     "i": 1,
     "rel": "counter",
     "type": "planning",
-    "impact": null
+    "impact": null,
+    "impactEstimate": -4
    },
    {
     "i": 2,
     "rel": "enabling",
     "type": "coordination",
-    "impact": null
+    "impact": null,
+    "impactEstimate": 7
    }
   ],
   "drop": [
@@ -5772,7 +6228,8 @@
    "reach": 4,
    "lever": 3,
    "urgency": 3
-  }
+  },
+  "estimateBasis": "کاشت و بقای درخت نسبت به تعهد اصلی معیار است. تولید نهال لزوماً به استقرار درخت نمی‌انجامد."
  },
  {
   "page": 115,
@@ -5782,7 +6239,8 @@
     "i": 0,
     "rel": "direct",
     "type": "investment",
-    "impact": null
+    "impact": null,
+    "impactEstimate": 12
    }
   ],
   "remaining": [
@@ -5790,13 +6248,15 @@
     "i": 0,
     "rel": "enabling",
     "type": "finance",
-    "impact": null
+    "impact": null,
+    "impactEstimate": 8
    },
    {
     "i": 1,
     "rel": "enabling",
     "type": "capacity",
-    "impact": null
+    "impact": null,
+    "impactEstimate": 4
    }
   ],
   "drop": [],
@@ -5860,7 +6320,8 @@
    "reach": 4,
    "lever": 5,
    "urgency": 5
-  }
+  },
+  "estimateBasis": "با فقدان سطح عملیات نهایی، سهم‌ها داوری درباره پیشبرد طرح آبخیزداری‌اند. اجرای میدانی بیش از پشتیبانی وزن دارد."
  },
  {
   "page": 116,
@@ -5878,7 +6339,8 @@
     "i": 0,
     "rel": "enabling",
     "type": "finance",
-    "impact": null
+    "impact": null,
+    "impactEstimate": 7
    }
   ],
   "drop": [],
@@ -5929,7 +6391,8 @@
    "reach": 4,
    "lever": 4,
    "urgency": 5
-  }
+  },
+  "estimateBasis": "برای رفع مانع تأمین مالی فقط سهمی از طول خطی که تا ۱۴۰۷ امکان اجرا دارد در نظر گرفته شده است."
  },
  {
   "page": 117,
@@ -5939,31 +6402,36 @@
     "i": 0,
     "rel": "enabling",
     "type": "finance",
-    "impact": null
+    "impact": null,
+    "impactEstimate": 1
    },
    {
     "i": 1,
     "rel": "enabling",
     "type": "investment",
-    "impact": null
+    "impact": null,
+    "impactEstimate": 2
    },
    {
     "i": 2,
     "rel": "enabling",
     "type": "regulation",
-    "impact": null
+    "impact": null,
+    "impactEstimate": 1
    },
    {
     "i": 3,
     "rel": "enabling",
     "type": "finance",
-    "impact": null
+    "impact": null,
+    "impactEstimate": 1.5
    },
    {
     "i": 4,
     "rel": "enabling",
     "type": "regulation",
-    "impact": null
+    "impact": null,
+    "impactEstimate": 0.5
    }
   ],
   "remaining": [
@@ -5971,19 +6439,22 @@
     "i": 0,
     "rel": "enabling",
     "type": "finance",
-    "impact": null
+    "impact": null,
+    "impactEstimate": 4
    },
    {
     "i": 1,
     "rel": "enabling",
     "type": "regulation",
-    "impact": null
+    "impact": null,
+    "impactEstimate": 2
    },
    {
     "i": 2,
     "rel": "enabling",
     "type": "regulation",
-    "impact": null
+    "impact": null,
+    "impactEstimate": 1.5
    }
   ],
   "drop": [],
@@ -6034,7 +6505,8 @@
    "reach": 4,
    "lever": 4,
    "urgency": 5
-  }
+  },
+  "estimateBasis": "تدارک ورق به طول قابل اجرا نزدیک‌تر از اخذ مجوز است. اثر تأمین مالی به تبدیل آن به قرارداد و نصب بستگی دارد."
  },
  {
   "page": 118,
@@ -6044,19 +6516,22 @@
     "i": 0,
     "rel": "enabling",
     "type": "planning",
-    "impact": null
+    "impact": null,
+    "impactEstimate": 2
    },
    {
     "i": 1,
     "rel": "direct",
     "type": "regulation",
-    "impact": null
+    "impact": null,
+    "impactEstimate": 6
    },
    {
     "i": 2,
     "rel": "counter",
     "type": "regulation",
-    "impact": null
+    "impact": null,
+    "impactEstimate": -1
    }
   ],
   "remaining": [
@@ -6064,7 +6539,8 @@
     "i": 0,
     "rel": "enabling",
     "type": "investment",
-    "impact": null
+    "impact": null,
+    "impactEstimate": 12
    }
   ],
   "drop": [
@@ -6135,7 +6611,8 @@
    "reach": 4,
    "lever": 5,
    "urgency": 5
-  }
+  },
+  "estimateBasis": "اثر بر حجم آب جایگزین‌شده سنجیده شده است. لغو مجوز بدون اتصال به منبع جایگزین کفایت نمی‌کند."
  },
  {
   "page": 120,
@@ -6145,31 +6622,36 @@
     "i": 0,
     "rel": "enabling",
     "type": "regulation",
-    "impact": null
+    "impact": null,
+    "impactEstimate": 4
    },
    {
     "i": 1,
     "rel": "enabling",
     "type": "regulation",
-    "impact": null
+    "impact": null,
+    "impactEstimate": 5
    },
    {
     "i": 2,
     "rel": "enabling",
     "type": "coordination",
-    "impact": null
+    "impact": null,
+    "impactEstimate": 3
    },
    {
     "i": 3,
     "rel": "enabling",
     "type": "monitoring",
-    "impact": null
+    "impact": null,
+    "impactEstimate": 2
    },
    {
     "i": 4,
     "rel": "enabling",
     "type": "monitoring",
-    "impact": null
+    "impact": null,
+    "impactEstimate": 1
    }
   ],
   "remaining": [
@@ -6177,19 +6659,22 @@
     "i": 0,
     "rel": "enabling",
     "type": "investment",
-    "impact": null
+    "impact": null,
+    "impactEstimate": 18
    },
    {
     "i": 1,
     "rel": "enabling",
     "type": "coordination",
-    "impact": null
+    "impact": null,
+    "impactEstimate": 4
    },
    {
     "i": 2,
     "rel": "enabling",
     "type": "regulation",
-    "impact": null
+    "impact": null,
+    "impactEstimate": 6
    }
   ],
   "drop": [
@@ -6247,7 +6732,8 @@
    "reach": 4,
    "lever": 4,
    "urgency": 5
-  }
+  },
+  "estimateBasis": "اثر به نصب عملی روی ۱۲۷ چاه مربوط است؛ تأمین کنتور سهم بیشتری از اخطار و فهرست‌برداری دارد."
  },
  {
   "page": 121,
@@ -6257,31 +6743,36 @@
     "i": 0,
     "rel": "enabling",
     "type": "regulation",
-    "impact": null
+    "impact": null,
+    "impactEstimate": 4
    },
    {
     "i": 1,
     "rel": "enabling",
     "type": "regulation",
-    "impact": null
+    "impact": null,
+    "impactEstimate": 5
    },
    {
     "i": 2,
     "rel": "enabling",
     "type": "coordination",
-    "impact": null
+    "impact": null,
+    "impactEstimate": 3
    },
    {
     "i": 3,
     "rel": "enabling",
     "type": "monitoring",
-    "impact": null
+    "impact": null,
+    "impactEstimate": 2
    },
    {
     "i": 4,
     "rel": "enabling",
     "type": "monitoring",
-    "impact": null
+    "impact": null,
+    "impactEstimate": 1
    }
   ],
   "remaining": [
@@ -6289,19 +6780,22 @@
     "i": 0,
     "rel": "enabling",
     "type": "investment",
-    "impact": null
+    "impact": null,
+    "impactEstimate": 16
    },
    {
     "i": 1,
     "rel": "enabling",
     "type": "coordination",
-    "impact": null
+    "impact": null,
+    "impactEstimate": 4
    },
    {
     "i": 2,
     "rel": "enabling",
     "type": "regulation",
-    "impact": null
+    "impact": null,
+    "impactEstimate": 5
    }
   ],
   "drop": [
@@ -6359,7 +6853,8 @@
    "reach": 4,
    "lever": 4,
    "urgency": 5
-  }
+  },
+  "estimateBasis": "در قیاس با ۱۳۲ چاه هدف، سهم آماده‌سازی و اجرای باقیمانده با توجه به نصب‌های انجام‌شده برآورد شده است."
  },
  {
   "page": 122,
@@ -6369,31 +6864,36 @@
     "i": 0,
     "rel": "enabling",
     "type": "regulation",
-    "impact": null
+    "impact": null,
+    "impactEstimate": 2
    },
    {
     "i": 1,
     "rel": "enabling",
     "type": "investment",
-    "impact": null
+    "impact": null,
+    "impactEstimate": 4
    },
    {
     "i": 2,
     "rel": "enabling",
     "type": "operation",
-    "impact": null
+    "impact": null,
+    "impactEstimate": 3
    },
    {
     "i": 3,
     "rel": "enabling",
     "type": "operation",
-    "impact": null
+    "impact": null,
+    "impactEstimate": 4
    },
    {
     "i": 4,
     "rel": "direct",
     "type": "operation",
-    "impact": null
+    "impact": null,
+    "impactEstimate": 6
    }
   ],
   "remaining": [
@@ -6401,19 +6901,22 @@
     "i": 0,
     "rel": "enabling",
     "type": "operation",
-    "impact": null
+    "impact": null,
+    "impactEstimate": 5
    },
    {
     "i": 1,
     "rel": "direct",
     "type": "operation",
-    "impact": null
+    "impact": null,
+    "impactEstimate": 12
    },
    {
     "i": 2,
     "rel": "enabling",
     "type": "monitoring",
-    "impact": null
+    "impact": null,
+    "impactEstimate": 3
    }
   ],
   "drop": [],
@@ -6464,7 +6967,8 @@
    "reach": 4,
    "lever": 4,
    "urgency": 5
-  }
+  },
+  "estimateBasis": "حجم صرفه‌جویی و مبادله واقعی مبناست. سامانه و کارگزاری بیشتر نقش پیش‌نیاز دارند."
  },
  {
   "page": 123,
@@ -6480,13 +6984,15 @@
     "i": 1,
     "rel": "enabling",
     "type": "planning",
-    "impact": null
+    "impact": null,
+    "impactEstimate": 1
    },
    {
     "i": 2,
     "rel": "enabling",
     "type": "investment",
-    "impact": null
+    "impact": null,
+    "impactEstimate": 4
    }
   ],
   "remaining": [
@@ -6494,7 +7000,8 @@
     "i": 0,
     "rel": "enabling",
     "type": "finance",
-    "impact": null
+    "impact": null,
+    "impactEstimate": 10
    }
   ],
   "drop": [],
@@ -6545,7 +7052,8 @@
    "reach": 5,
    "lever": 5,
    "urgency": 5
-  }
+  },
+  "estimateBasis": "قرارداد اجرا و اعتبار برای بازسازی ۴۰۴ کیلومتر مهم‌تر از اعلان مناقصه مطالعات‌اند."
  },
  {
   "page": 124,
@@ -6555,13 +7063,15 @@
     "i": 0,
     "rel": "weak",
     "type": "coordination",
-    "impact": null
+    "impact": null,
+    "impactEstimate": 1
    },
    {
     "i": 1,
     "rel": "enabling",
     "type": "coordination",
-    "impact": null
+    "impact": null,
+    "impactEstimate": 4
    }
   ],
   "remaining": [
@@ -6569,7 +7079,8 @@
     "i": 0,
     "rel": "enabling",
     "type": "planning",
-    "impact": null
+    "impact": null,
+    "impactEstimate": 5
    }
   ],
   "drop": [
@@ -6627,7 +7138,8 @@
    "reach": 4,
    "lever": 4,
    "urgency": 4
-  }
+  },
+  "estimateBasis": "انتخاب سرمایه‌گذار توانمند از مذاکره اولیه به اجرای واقعی شبکه فاضلاب نزدیک‌تر است."
  },
  {
   "page": 125,
@@ -6657,13 +7169,15 @@
     "i": 0,
     "rel": "direct",
     "type": "investment",
-    "impact": null
+    "impact": null,
+    "impactEstimate": 15
    },
    {
     "i": 1,
     "rel": "enabling",
     "type": "finance",
-    "impact": null
+    "impact": null,
+    "impactEstimate": 12
    }
   ],
   "drop": [],
@@ -6714,7 +7228,8 @@
    "reach": 5,
    "lever": 5,
    "urgency": 4
-  }
+  },
+  "estimateBasis": "اجرای مخزن و اعتبار هر دو بخشی از افزایش حجم قابل استفاده را ممکن می‌کنند و با یکدیگر هم‌پوشانی دارند."
  },
  {
   "page": 126,
@@ -6732,19 +7247,22 @@
     "i": 0,
     "rel": "direct",
     "type": "investment",
-    "impact": null
+    "impact": null,
+    "impactEstimate": 20
    },
    {
     "i": 1,
     "rel": "enabling",
     "type": "coordination",
-    "impact": null
+    "impact": null,
+    "impactEstimate": 2
    },
    {
     "i": 2,
     "rel": "enabling",
     "type": "finance",
-    "impact": null
+    "impact": null,
+    "impactEstimate": 10
    }
   ],
   "drop": [],
@@ -6795,7 +7313,8 @@
    "reach": 4,
    "lever": 4,
    "urgency": 4
-  }
+  },
+  "estimateBasis": "عملیات خط انتقال بر حسب کیلومتر سنجیده می‌شود. حل معارض و اعتبار تنها بخشی از طول قابل تحویل را تسهیل می‌کنند."
  },
  {
   "page": 127,
@@ -6805,13 +7324,15 @@
     "i": 0,
     "rel": "direct",
     "type": "investment",
-    "impact": null
+    "impact": null,
+    "impactEstimate": 31
    },
    {
     "i": 1,
     "rel": "direct",
     "type": "investment",
-    "impact": null
+    "impact": null,
+    "impactEstimate": 29
    }
   ],
   "remaining": [
@@ -6819,13 +7340,15 @@
     "i": 0,
     "rel": "direct",
     "type": "investment",
-    "impact": null
+    "impact": null,
+    "impactEstimate": 10
    },
    {
     "i": 1,
     "rel": "enabling",
     "type": "finance",
-    "impact": null
+    "impact": null,
+    "impactEstimate": 6
    }
   ],
   "drop": [],
@@ -6876,7 +7399,8 @@
    "reach": 4,
    "lever": 4,
    "urgency": 5
-  }
+  },
+  "estimateBasis": "برای خط و مخزن سهم‌هایی مشابه از کار کل فرض شده است. این تقسیم داوری است زیرا وزن مصوب اجزای رینگ در گزارش نیامده است."
  },
  {
   "page": 128,
@@ -6886,7 +7410,8 @@
     "i": 0,
     "rel": "enabling",
     "type": "planning",
-    "impact": null
+    "impact": null,
+    "impactEstimate": 3
    }
   ],
   "remaining": [
@@ -6894,7 +7419,8 @@
     "i": 0,
     "rel": "enabling",
     "type": "finance",
-    "impact": null
+    "impact": null,
+    "impactEstimate": 14
    }
   ],
   "drop": [],
@@ -6945,7 +7471,8 @@
    "reach": 4,
    "lever": 4,
    "urgency": 3
-  }
+  },
+  "estimateBasis": "بانک اطلاعات، محل تعویض را مشخص می‌کند. خرید و تعویض واقعی کنتور وابسته به اعتبار و اجراست."
  },
  {
   "page": 129,
@@ -6955,7 +7482,8 @@
     "i": 0,
     "rel": "direct",
     "type": "investment",
-    "impact": null
+    "impact": null,
+    "impactEstimate": 5
    }
   ],
   "remaining": [
@@ -6963,13 +7491,15 @@
     "i": 0,
     "rel": "enabling",
     "type": "regulation",
-    "impact": null
+    "impact": null,
+    "impactEstimate": 4
    },
    {
     "i": 1,
     "rel": "enabling",
     "type": "finance",
-    "impact": null
+    "impact": null,
+    "impactEstimate": 7
    }
   ],
   "drop": [
@@ -7027,7 +7557,8 @@
    "reach": 4,
    "lever": 4,
    "urgency": 5
-  }
+  },
+  "estimateBasis": "در نبود هدف ۱۴۰۷ از مقیاس ۷۶ چاه برنامه موجود برای داوری استفاده شده است. اثر مجوز و اعتبار مشروط به اجرای واقعی است."
  },
  {
   "page": 130,
@@ -7037,7 +7568,8 @@
     "i": 0,
     "rel": "enabling",
     "type": "planning",
-    "impact": null
+    "impact": null,
+    "impactEstimate": 3
    }
   ],
   "remaining": [
@@ -7045,7 +7577,8 @@
     "i": 0,
     "rel": "enabling",
     "type": "finance",
-    "impact": null
+    "impact": null,
+    "impactEstimate": 12
    }
   ],
   "drop": [],
@@ -7096,7 +7629,8 @@
    "reach": 4,
    "lever": 4,
    "urgency": 5
-  }
+  },
+  "estimateBasis": "طراحی محدوده تنها بخشی از توسعه شبکه ۸۰۹ کیلومتری را ممکن می‌کند. اعتبار اجرایی دامنه بیشتری دارد."
  },
  {
   "page": 131,
@@ -7126,7 +7660,8 @@
     "i": 0,
     "rel": "weak",
     "type": "coordination",
-    "impact": null
+    "impact": null,
+    "impactEstimate": 2
    }
   ],
   "drop": [
@@ -7184,7 +7719,8 @@
    "reach": 4,
    "lever": 4,
    "urgency": 5
-  }
+  },
+  "estimateBasis": "کارگروه فقط به اندازه تسهیل توسعه آبیاری جایگزین در ۱۵۰ هکتار باقی‌مانده اعتبار گرفته است."
  },
  {
   "page": 132,
@@ -7194,25 +7730,29 @@
     "i": 0,
     "rel": "weak",
     "type": "investment",
-    "impact": null
+    "impact": null,
+    "impactEstimate": 1
    },
    {
     "i": 1,
     "rel": "weak",
     "type": "investment",
-    "impact": null
+    "impact": null,
+    "impactEstimate": 2
    },
    {
     "i": 2,
     "rel": "weak",
     "type": "investment",
-    "impact": null
+    "impact": null,
+    "impactEstimate": 1.5
    },
    {
     "i": 3,
     "rel": "weak",
     "type": "investment",
-    "impact": null
+    "impact": null,
+    "impactEstimate": 2
    }
   ],
   "remaining": [
@@ -7220,7 +7760,8 @@
     "i": 0,
     "rel": "direct",
     "type": "planning",
-    "impact": null
+    "impact": null,
+    "impactEstimate": 3
    }
   ],
   "drop": [
@@ -7278,7 +7819,8 @@
    "reach": 3,
    "lever": 3,
    "urgency": 2
-  }
+  },
+  "estimateBasis": "اعتبار اقدامات زارچ محدود به نقشی است که در پیشبرد هدف پنج ناحیه دارند. هزینه چند سال و شرح همان زیرساخت هم‌پوشانی دارند."
  },
  {
   "page": 133,
@@ -7288,31 +7830,36 @@
     "i": 0,
     "rel": "direct",
     "type": "investment",
-    "impact": null
+    "impact": null,
+    "impactEstimate": 3
    },
    {
     "i": 1,
     "rel": "direct",
     "type": "investment",
-    "impact": null
+    "impact": null,
+    "impactEstimate": 4
    },
    {
     "i": 2,
     "rel": "direct",
     "type": "investment",
-    "impact": null
+    "impact": null,
+    "impactEstimate": 6
    },
    {
     "i": 3,
     "rel": "direct",
     "type": "investment",
-    "impact": null
+    "impact": null,
+    "impactEstimate": 8
    },
    {
     "i": 4,
     "rel": "direct",
     "type": "regulation",
-    "impact": null
+    "impact": null,
+    "impactEstimate": 3
    }
   ],
   "remaining": [
@@ -7320,7 +7867,8 @@
     "i": 0,
     "rel": "enabling",
     "type": "planning",
-    "impact": null
+    "impact": null,
+    "impactEstimate": 2
    }
   ],
   "drop": [
@@ -7378,7 +7926,8 @@
    "reach": 3,
    "lever": 3,
    "urgency": 3
-  }
+  },
+  "estimateBasis": "مبنای داوری تکمیل زیرساخت هر دو ناحیه است. کار میدانی دهشیر بیش از تصویب توسعه بدون اجرا اثر دارد."
  },
  {
   "page": 134,
@@ -7388,7 +7937,8 @@
     "i": 0,
     "rel": "enabling",
     "type": "promotion",
-    "impact": null
+    "impact": null,
+    "impactEstimate": 1
    }
   ],
   "remaining": [
@@ -7396,13 +7946,15 @@
     "i": 0,
     "rel": "direct",
     "type": "planning",
-    "impact": null
+    "impact": null,
+    "impactEstimate": 8
    },
    {
     "i": 1,
     "rel": "enabling",
     "type": "finance",
-    "impact": null
+    "impact": null,
+    "impactEstimate": 5
    }
   ],
   "drop": [],
@@ -7453,7 +8005,8 @@
    "reach": 3,
    "lever": 4,
    "urgency": 4
-  }
+  },
+  "estimateBasis": "نقشه، انتخاب زمین و موافقت سرمایه‌گذار از فراخوان عمومی به استقرار سایت نزدیک‌ترند."
  },
  {
   "page": 135,
@@ -7463,7 +8016,8 @@
     "i": 0,
     "rel": "enabling",
     "type": "promotion",
-    "impact": null
+    "impact": null,
+    "impactEstimate": 1
    }
   ],
   "remaining": [
@@ -7471,13 +8025,15 @@
     "i": 0,
     "rel": "direct",
     "type": "planning",
-    "impact": null
+    "impact": null,
+    "impactEstimate": 6
    },
    {
     "i": 1,
     "rel": "enabling",
     "type": "regulation",
-    "impact": null
+    "impact": null,
+    "impactEstimate": 4
    }
   ],
   "drop": [
@@ -7535,7 +8091,8 @@
    "reach": 3,
    "lever": 3,
    "urgency": 3
-  }
+  },
+  "estimateBasis": "اثر جست‌وجوی مجدد سرمایه‌گذار به انتخاب واقعی محل وابسته است. تصویب محل بخشی از مسیر ایجاد پارک را می‌پوشاند."
  },
  {
   "page": 136,
@@ -7545,31 +8102,36 @@
     "i": 0,
     "rel": "enabling",
     "type": "investment",
-    "impact": null
+    "impact": null,
+    "impactEstimate": 1
    },
    {
     "i": 1,
     "rel": "direct",
     "type": "investment",
-    "impact": null
+    "impact": null,
+    "impactEstimate": 6
    },
    {
     "i": 2,
     "rel": "enabling",
     "type": "investment",
-    "impact": null
+    "impact": null,
+    "impactEstimate": 2
    },
    {
     "i": 3,
     "rel": "direct",
     "type": "investment",
-    "impact": null
+    "impact": null,
+    "impactEstimate": 2
    },
    {
     "i": 4,
     "rel": "enabling",
     "type": "finance",
-    "impact": null
+    "impact": null,
+    "impactEstimate": 1
    }
   ],
   "remaining": [
@@ -7577,25 +8139,29 @@
     "i": 0,
     "rel": "enabling",
     "type": "investment",
-    "impact": null
+    "impact": null,
+    "impactEstimate": 2
    },
    {
     "i": 1,
     "rel": "direct",
     "type": "investment",
-    "impact": null
+    "impact": null,
+    "impactEstimate": 17
    },
    {
     "i": 2,
     "rel": "enabling",
     "type": "investment",
-    "impact": null
+    "impact": null,
+    "impactEstimate": 4
    },
    {
     "i": 3,
     "rel": "enabling",
     "type": "finance",
-    "impact": null
+    "impact": null,
+    "impactEstimate": 6
    }
   ],
   "drop": [],
@@ -7646,7 +8212,8 @@
    "reach": 4,
    "lever": 5,
    "urgency": 4
-  }
+  },
+  "estimateBasis": "۵۲ کیلومتر باقی‌مانده در برابر مسیر ۲۱۸ کیلومتری مبناست. زیرسازی و خرید ریل به اندازه خط قابل تحویل وزن نگرفته‌اند."
  },
  {
   "page": 137,
@@ -7656,19 +8223,22 @@
     "i": 0,
     "rel": "direct",
     "type": "investment",
-    "impact": null
+    "impact": null,
+    "impactEstimate": 65
    },
    {
     "i": 1,
     "rel": "direct",
     "type": "investment",
-    "impact": null
+    "impact": null,
+    "impactEstimate": 18
    },
    {
     "i": 2,
     "rel": "weak",
     "type": "monitoring",
-    "impact": null
+    "impact": null,
+    "impactEstimate": 0
    }
   ],
   "remaining": [
@@ -7676,13 +8246,15 @@
     "i": 0,
     "rel": "direct",
     "type": "investment",
-    "impact": null
+    "impact": null,
+    "impactEstimate": 8
    },
    {
     "i": 1,
     "rel": "enabling",
     "type": "finance",
-    "impact": null
+    "impact": null,
+    "impactEstimate": 3
    }
   ],
   "drop": [],
@@ -7733,7 +8305,8 @@
    "reach": 4,
    "lever": 5,
    "urgency": 4
-  }
+  },
+  "estimateBasis": "بهره‌برداری و تحویل اجزا بخش‌های هم‌پوشان پیشرفت مرحله اول‌اند. فهرست موارد تحویل‌نشده اثر افزوده‌ای ندارد."
  },
  {
   "page": 138,
@@ -7743,13 +8316,15 @@
     "i": 0,
     "rel": "enabling",
     "type": "planning",
-    "impact": null
+    "impact": null,
+    "impactEstimate": 3
    },
    {
     "i": 1,
     "rel": "direct",
     "type": "investment",
-    "impact": null
+    "impact": null,
+    "impactEstimate": 14
    }
   ],
   "remaining": [
@@ -7757,13 +8332,15 @@
     "i": 0,
     "rel": "enabling",
     "type": "finance",
-    "impact": null
+    "impact": null,
+    "impactEstimate": 10
    },
    {
     "i": 1,
     "rel": "enabling",
     "type": "finance",
-    "impact": null
+    "impact": null,
+    "impactEstimate": 7
    }
   ],
   "drop": [],
@@ -7827,7 +8404,8 @@
    "reach": 4,
    "lever": 4,
    "urgency": 4
-  }
+  },
+  "estimateBasis": "هدف تکمیل شش ایستگاه است. اسکلت و مطالعه به اندازه پیشرفت قابل انتقال به تحویل نهایی وزن گرفته‌اند."
  },
  {
   "page": 139,
@@ -7845,7 +8423,8 @@
     "i": 0,
     "rel": "enabling",
     "type": "finance",
-    "impact": null
+    "impact": null,
+    "impactEstimate": 8
    }
   ],
   "drop": [],
@@ -7896,7 +8475,8 @@
    "reach": 4,
    "lever": 4,
    "urgency": 3
-  }
+  },
+  "estimateBasis": "تأمین منابع شرط شروع اجراست. تنها بخشی از طول خط دوم تا افق برنامه به آن منتسب شده است."
  },
  {
   "page": 140,
@@ -7906,7 +8486,8 @@
     "i": 0,
     "rel": "enabling",
     "type": "planning",
-    "impact": null
+    "impact": null,
+    "impactEstimate": 2
    }
   ],
   "remaining": [
@@ -7914,13 +8495,15 @@
     "i": 0,
     "rel": "enabling",
     "type": "coordination",
-    "impact": null
+    "impact": null,
+    "impactEstimate": 2
    },
    {
     "i": 1,
     "rel": "enabling",
     "type": "finance",
-    "impact": null
+    "impact": null,
+    "impactEstimate": 8
    }
   ],
   "drop": [],
@@ -7971,7 +8554,8 @@
    "reach": 3,
    "lever": 4,
    "urgency": 3
-  }
+  },
+  "estimateBasis": "مطالعه و مجوز پیش‌نیاز ساخت‌اند. اثر بودجه به تبدیل آن به قرارداد و کار میدانی بستگی دارد."
  },
  {
   "page": 141,
@@ -7981,61 +8565,71 @@
     "i": 0,
     "rel": "enabling",
     "type": "regulation",
-    "impact": null
+    "impact": null,
+    "impactEstimate": 4
    },
    {
     "i": 1,
     "rel": "enabling",
     "type": "coordination",
-    "impact": null
+    "impact": null,
+    "impactEstimate": 3
    },
    {
     "i": 2,
     "rel": "enabling",
     "type": "investment",
-    "impact": null
+    "impact": null,
+    "impactEstimate": 12
    },
    {
     "i": 3,
     "rel": "direct",
     "type": "investment",
-    "impact": null
+    "impact": null,
+    "impactEstimate": 20
    },
    {
     "i": 4,
     "rel": "enabling",
     "type": "regulation",
-    "impact": null
+    "impact": null,
+    "impactEstimate": 3
    },
    {
     "i": 5,
     "rel": "enabling",
     "type": "finance",
-    "impact": null
+    "impact": null,
+    "impactEstimate": 3
    },
    {
     "i": 6,
     "rel": "enabling",
     "type": "finance",
-    "impact": null
+    "impact": null,
+    "impactEstimate": 4
    },
    {
     "i": 7,
     "rel": "enabling",
     "type": "finance",
-    "impact": null
+    "impact": null,
+    "impactEstimate": 3
    },
    {
     "i": 8,
     "rel": "enabling",
     "type": "finance",
-    "impact": null
+    "impact": null,
+    "impactEstimate": 2
    },
    {
     "i": 9,
     "rel": "weak",
     "type": "coordination",
-    "impact": null
+    "impact": null,
+    "impactEstimate": 1
    }
   ],
   "remaining": [
@@ -8043,19 +8637,22 @@
     "i": 0,
     "rel": "direct",
     "type": "investment",
-    "impact": null
+    "impact": null,
+    "impactEstimate": 42
    },
    {
     "i": 1,
     "rel": "enabling",
     "type": "regulation",
-    "impact": null
+    "impact": null,
+    "impactEstimate": 3
    },
    {
     "i": 2,
     "rel": "enabling",
     "type": "finance",
-    "impact": null
+    "impact": null,
+    "impactEstimate": 6
    },
    {
     "i": 3,
@@ -8067,19 +8664,22 @@
     "i": 4,
     "rel": "weak",
     "type": "promotion",
-    "impact": null
+    "impact": null,
+    "impactEstimate": 0.3
    },
    {
     "i": 5,
     "rel": "enabling",
     "type": "finance",
-    "impact": null
+    "impact": null,
+    "impactEstimate": 2
    },
    {
     "i": 6,
     "rel": "enabling",
     "type": "capacity",
-    "impact": null
+    "impact": null,
+    "impactEstimate": 5
    }
   ],
   "drop": [
@@ -8150,7 +8750,8 @@
    "reach": 4,
    "lever": 4,
    "urgency": 4
-  }
+  },
+  "estimateBasis": "هدف دو رام قطار است. قرارداد و پیشرفت رام اول به همان واحد مربوط‌اند. برای تحویل عملی سهمی نزدیک نیم هدف در نظر گرفته‌ام."
  },
  {
   "page": 143,
@@ -8178,19 +8779,22 @@
     "i": 3,
     "rel": "direct",
     "type": "investment",
-    "impact": null
+    "impact": null,
+    "impactEstimate": 5
    },
    {
     "i": 4,
     "rel": "enabling",
     "type": "investment",
-    "impact": null
+    "impact": null,
+    "impactEstimate": 0.4
    },
    {
     "i": 5,
     "rel": "direct",
     "type": "investment",
-    "impact": null
+    "impact": null,
+    "impactEstimate": 1.3
    },
    {
     "i": 6,
@@ -8246,7 +8850,8 @@
     "i": 0,
     "rel": "enabling",
     "type": "finance",
-    "impact": null
+    "impact": null,
+    "impactEstimate": 8
    }
   ],
   "drop": [],
@@ -8297,7 +8902,8 @@
    "reach": 4,
    "lever": 4,
    "urgency": 5
-  }
+  },
+  "estimateBasis": "برای قطعات ناتمام، طول قطعه، مرحله روسازی و قابلیت تحویل تا افق برنامه مبناست."
  },
  {
   "page": 145,
@@ -8325,13 +8931,15 @@
     "i": 3,
     "rel": "direct",
     "type": "investment",
-    "impact": null
+    "impact": null,
+    "impactEstimate": 4
    },
    {
     "i": 4,
     "rel": "direct",
     "type": "investment",
-    "impact": null
+    "impact": null,
+    "impactEstimate": 1
    }
   ],
   "remaining": [
@@ -8339,13 +8947,15 @@
     "i": 0,
     "rel": "enabling",
     "type": "planning",
-    "impact": null
+    "impact": null,
+    "impactEstimate": 6
    },
    {
     "i": 1,
     "rel": "direct",
     "type": "investment",
-    "impact": null
+    "impact": null,
+    "impactEstimate": 5
    },
    {
     "i": 2,
@@ -8415,7 +9025,8 @@
    "reach": 3,
    "lever": 4,
    "urgency": 4
-  }
+  },
+  "estimateBasis": "پل و اتصال قطعات اهمیت دارند. قرارداد یا تقاطع تکمیل‌نشده به اندازه طول قطعه آماده بهره‌برداری وزن نگرفته است."
  },
  {
   "page": 147,
@@ -8431,7 +9042,8 @@
     "i": 1,
     "rel": "weak",
     "type": "investment",
-    "impact": null
+    "impact": null,
+    "impactEstimate": 3
    }
   ],
   "remaining": [
@@ -8439,43 +9051,50 @@
     "i": 0,
     "rel": "direct",
     "type": "investment",
-    "impact": null
+    "impact": null,
+    "impactEstimate": 14
    },
    {
     "i": 1,
     "rel": "direct",
     "type": "investment",
-    "impact": null
+    "impact": null,
+    "impactEstimate": 12
    },
    {
     "i": 2,
     "rel": "direct",
     "type": "investment",
-    "impact": null
+    "impact": null,
+    "impactEstimate": 10
    },
    {
     "i": 3,
     "rel": "direct",
     "type": "investment",
-    "impact": null
+    "impact": null,
+    "impactEstimate": 10
    },
    {
     "i": 4,
     "rel": "direct",
     "type": "investment",
-    "impact": null
+    "impact": null,
+    "impactEstimate": 10
    },
    {
     "i": 5,
     "rel": "weak",
     "type": "investment",
-    "impact": null
+    "impact": null,
+    "impactEstimate": 4
    },
    {
     "i": 6,
     "rel": "weak",
     "type": "investment",
-    "impact": null
+    "impact": null,
+    "impactEstimate": 4
    }
   ],
   "drop": [],
@@ -8539,7 +9158,8 @@
    "reach": 3,
    "lever": 4,
    "urgency": 4
-  }
+  },
+  "estimateBasis": "تقاطعات کامل نسبت به دوربرگردان سهم بیشتری از رفع گره ترافیکی دارند. وزن رسمی هر تقاطع در دست نیست."
  },
  {
   "page": 149,
@@ -8549,19 +9169,22 @@
     "i": 0,
     "rel": "direct",
     "type": "investment",
-    "impact": null
+    "impact": null,
+    "impactEstimate": 24
    },
    {
     "i": 1,
     "rel": "direct",
     "type": "investment",
-    "impact": null
+    "impact": null,
+    "impactEstimate": 14
    },
    {
     "i": 2,
     "rel": "direct",
     "type": "investment",
-    "impact": null
+    "impact": null,
+    "impactEstimate": 7
    }
   ],
   "remaining": [
@@ -8569,13 +9192,15 @@
     "i": 0,
     "rel": "direct",
     "type": "investment",
-    "impact": null
+    "impact": null,
+    "impactEstimate": 12
    },
    {
     "i": 1,
     "rel": "direct",
     "type": "investment",
-    "impact": null
+    "impact": null,
+    "impactEstimate": 9
    }
   ],
   "drop": [],
@@ -8626,7 +9251,8 @@
    "reach": 2,
    "lever": 3,
    "urgency": 5
-  }
+  },
+  "estimateBasis": "پل‌ها و رمپ‌ها برای رفع نقطه حادثه‌خیز مکمل‌اند. سهم هر مرحله با توجه به پیشرفت قبلی تخمین زده شده است."
  },
  {
   "page": 150,
@@ -8636,19 +9262,22 @@
     "i": 0,
     "rel": "enabling",
     "type": "coordination",
-    "impact": null
+    "impact": null,
+    "impactEstimate": 2
    },
    {
     "i": 1,
     "rel": "direct",
     "type": "regulation",
-    "impact": null
+    "impact": null,
+    "impactEstimate": 2
    },
    {
     "i": 2,
     "rel": "enabling",
     "type": "finance",
-    "impact": null
+    "impact": null,
+    "impactEstimate": 3
    }
   ],
   "remaining": [
@@ -8656,13 +9285,15 @@
     "i": 0,
     "rel": "enabling",
     "type": "finance",
-    "impact": null
+    "impact": null,
+    "impactEstimate": 6
    },
    {
     "i": 1,
     "rel": "enabling",
     "type": "finance",
-    "impact": null
+    "impact": null,
+    "impactEstimate": 4
    }
   ],
   "drop": [],
@@ -8713,7 +9344,8 @@
    "reach": 3,
    "lever": 4,
    "urgency": 3
-  }
+  },
+  "estimateBasis": "با دوره طولانی ساخت، آثار تفاهم‌نامه و تشکیل شرکت روی مسیر آماده تا ۱۴۰۷ کوچک برآورد شده‌اند."
  },
  {
   "page": 151,
@@ -8723,25 +9355,29 @@
     "i": 0,
     "rel": "direct",
     "type": "investment",
-    "impact": null
+    "impact": null,
+    "impactEstimate": 8
    },
    {
     "i": 1,
     "rel": "enabling",
     "type": "planning",
-    "impact": null
+    "impact": null,
+    "impactEstimate": 0.5
    },
    {
     "i": 2,
     "rel": "direct",
     "type": "investment",
-    "impact": null
+    "impact": null,
+    "impactEstimate": 4
    },
    {
     "i": 3,
     "rel": "direct",
     "type": "investment",
-    "impact": null
+    "impact": null,
+    "impactEstimate": 5
    },
    {
     "i": 4,
@@ -8753,13 +9389,15 @@
     "i": 5,
     "rel": "direct",
     "type": "investment",
-    "impact": null
+    "impact": null,
+    "impactEstimate": 15
    },
    {
     "i": 6,
     "rel": "direct",
     "type": "investment",
-    "impact": null
+    "impact": null,
+    "impactEstimate": 2
    }
   ],
   "remaining": [
@@ -8818,7 +9456,8 @@
    "reach": 3,
    "lever": 3,
    "urgency": 4
-  }
+  },
+  "estimateBasis": "طول هر قطعه و فاصله آن از تحویل مبناست. برای نقشه و لایه اساس سهمی کمتر از آسفالت نهایی در نظر گرفته‌ام."
  },
  {
   "page": 153,
@@ -8834,7 +9473,8 @@
     "i": 1,
     "rel": "direct",
     "type": "investment",
-    "impact": null
+    "impact": null,
+    "impactEstimate": 4
    }
   ],
   "remaining": [
@@ -8842,13 +9482,15 @@
     "i": 0,
     "rel": "enabling",
     "type": "finance",
-    "impact": null
+    "impact": null,
+    "impactEstimate": 6
    },
    {
     "i": 1,
     "rel": "enabling",
     "type": "regulation",
-    "impact": null
+    "impact": null,
+    "impactEstimate": 7
    }
   ],
   "drop": [],
@@ -8899,7 +9541,8 @@
    "reach": 3,
    "lever": 3,
    "urgency": 4
-  }
+  },
+  "estimateBasis": "بخش آماده پیش از برنامه در سهم عملیات جدید نیامده است. قرارداد و اعتبار شرط تکمیل طول باقی‌مانده‌اند."
  },
  {
   "page": 154,
@@ -8909,13 +9552,15 @@
     "i": 0,
     "rel": "direct",
     "type": "monitoring",
-    "impact": null
+    "impact": null,
+    "impactEstimate": 16
    },
    {
     "i": 1,
     "rel": "direct",
     "type": "investment",
-    "impact": null
+    "impact": null,
+    "impactEstimate": 45
    }
   ],
   "remaining": [
@@ -8923,13 +9568,15 @@
     "i": 0,
     "rel": "direct",
     "type": "investment",
-    "impact": null
+    "impact": null,
+    "impactEstimate": 5
    },
    {
     "i": 1,
     "rel": "direct",
     "type": "investment",
-    "impact": null
+    "impact": null,
+    "impactEstimate": 22
    }
   ],
   "drop": [],
@@ -8980,7 +9627,8 @@
    "reach": 3,
    "lever": 3,
    "urgency": 4
-  }
+  },
+  "estimateBasis": "پیشرفت کل و عملکرد قطعه ۵۴ کیلومتری هم‌پوشانی دارند. تحویل بخش آماده و اجرای بخش بلند بعدی بیشترین سهم را دارند."
  },
  {
   "page": 155,
@@ -8990,7 +9638,8 @@
     "i": 0,
     "rel": "enabling",
     "type": "planning",
-    "impact": null
+    "impact": null,
+    "impactEstimate": 2
    }
   ],
   "remaining": [
@@ -8998,7 +9647,8 @@
     "i": 0,
     "rel": "enabling",
     "type": "finance",
-    "impact": null
+    "impact": null,
+    "impactEstimate": 9
    }
   ],
   "drop": [
@@ -9056,7 +9706,8 @@
    "reach": 3,
    "lever": 3,
    "urgency": 3
-  }
+  },
+  "estimateBasis": "مطالعه و اعتبار به میزان طولی که احتمال دارد از مسیر ۱۵ کیلومتری به اجرا برسد اثر گرفته‌اند."
  },
  {
   "page": 156,
@@ -9066,19 +9717,22 @@
     "i": 0,
     "rel": "direct",
     "type": "investment",
-    "impact": null
+    "impact": null,
+    "impactEstimate": 4
    },
    {
     "i": 1,
     "rel": "enabling",
     "type": "planning",
-    "impact": null
+    "impact": null,
+    "impactEstimate": 1
    },
    {
     "i": 2,
     "rel": "enabling",
     "type": "planning",
-    "impact": null
+    "impact": null,
+    "impactEstimate": 0.8
    },
    {
     "i": 3,
@@ -9092,7 +9746,8 @@
     "i": 0,
     "rel": "enabling",
     "type": "regulation",
-    "impact": null
+    "impact": null,
+    "impactEstimate": 2
    }
   ],
   "drop": [
@@ -9150,7 +9805,8 @@
    "reach": 3,
    "lever": 4,
    "urgency": 4
-  }
+  },
+  "estimateBasis": "در مسیر ۸۴ کیلومتری، زیرسازی شش کیلومتر سهمی بیشتر از مطالعات و اخذ مجوز دارد."
  },
  {
   "page": 157,
@@ -9160,13 +9816,15 @@
     "i": 0,
     "rel": "direct",
     "type": "investment",
-    "impact": null
+    "impact": null,
+    "impactEstimate": 3
    },
    {
     "i": 1,
     "rel": "enabling",
     "type": "planning",
-    "impact": null
+    "impact": null,
+    "impactEstimate": 1
    },
    {
     "i": 2,
@@ -9250,7 +9908,8 @@
    "reach": 3,
    "lever": 3,
    "urgency": 4
-  }
+  },
+  "estimateBasis": "عملیات هشت کیلومتر جاری سهمی کمتر از تحویل کامل همین طول دارد. مطالعه کمربندی اثر زمینه‌ساز دارد."
  },
  {
   "page": 158,
@@ -9266,7 +9925,8 @@
     "i": 1,
     "rel": "direct",
     "type": "investment",
-    "impact": null
+    "impact": null,
+    "impactEstimate": 7
    },
    {
     "i": 2,
@@ -9286,7 +9946,8 @@
     "i": 1,
     "rel": "direct",
     "type": "investment",
-    "impact": null
+    "impact": null,
+    "impactEstimate": 34
    }
   ],
   "drop": [],
@@ -9337,7 +9998,8 @@
    "reach": 3,
    "lever": 3,
    "urgency": 3
-  }
+  },
+  "estimateBasis": "کار تحویل‌شده و پیشرفت ناقص از قطعه ۲۹ کیلومتری تفکیک شده‌اند. برآورد تکمیل به آماده‌سازی همه مسیر وابسته است."
  },
  {
   "page": 159,
@@ -9353,13 +10015,15 @@
     "i": 1,
     "rel": "direct",
     "type": "investment",
-    "impact": null
+    "impact": null,
+    "impactEstimate": 15
    },
    {
     "i": 2,
     "rel": "enabling",
     "type": "regulation",
-    "impact": null
+    "impact": null,
+    "impactEstimate": 2
    }
   ],
   "remaining": [
@@ -9367,7 +10031,8 @@
     "i": 0,
     "rel": "enabling",
     "type": "finance",
-    "impact": null
+    "impact": null,
+    "impactEstimate": 10
    }
   ],
   "drop": [
@@ -9425,7 +10090,8 @@
    "reach": 3,
    "lever": 4,
    "urgency": 4
-  }
+  },
+  "estimateBasis": "اجرای یک لایه آسفالت در محدوده ساخت به اندازه تحویل مسیر کامل وزن نگرفته است."
  },
  {
   "page": 160,
@@ -9441,13 +10107,15 @@
     "i": 1,
     "rel": "direct",
     "type": "investment",
-    "impact": null
+    "impact": null,
+    "impactEstimate": 4
    },
    {
     "i": 2,
     "rel": "direct",
     "type": "investment",
-    "impact": null
+    "impact": null,
+    "impactEstimate": 3
    }
   ],
   "remaining": [
@@ -9455,25 +10123,29 @@
     "i": 0,
     "rel": "enabling",
     "type": "investment",
-    "impact": null
+    "impact": null,
+    "impactEstimate": 18
    },
    {
     "i": 1,
     "rel": "enabling",
     "type": "operation",
-    "impact": null
+    "impact": null,
+    "impactEstimate": 1.5
    },
    {
     "i": 2,
     "rel": "enabling",
     "type": "operation",
-    "impact": null
+    "impact": null,
+    "impactEstimate": 2
    },
    {
     "i": 3,
     "rel": "enabling",
     "type": "coordination",
-    "impact": null
+    "impact": null,
+    "impactEstimate": 1
    }
   ],
   "drop": [],
@@ -9550,7 +10222,8 @@
    "reach": 5,
    "lever": 5,
    "urgency": 4
-  }
+  },
+  "estimateBasis": "همان پروژه اتصال فیبر در صفحه ۳۰ است. برای اقدامات مشترک همان سهم برآورد شده است."
  },
  {
   "page": 162,
@@ -9560,7 +10233,8 @@
     "i": 0,
     "rel": "direct",
     "type": "investment",
-    "impact": null
+    "impact": null,
+    "impactEstimate": 32
    }
   ],
   "remaining": [
@@ -9568,13 +10242,15 @@
     "i": 0,
     "rel": "direct",
     "type": "investment",
-    "impact": null
+    "impact": null,
+    "impactEstimate": 16
    },
    {
     "i": 1,
     "rel": "enabling",
     "type": "coordination",
-    "impact": null
+    "impact": null,
+    "impactEstimate": 4
    }
   ],
   "drop": [],
@@ -9625,7 +10301,8 @@
    "reach": 3,
    "lever": 4,
    "urgency": 3
-  }
+  },
+  "estimateBasis": "همان هدف پوشش نسل پنجم صفحه ۳۲ است. برآورد بر جمعیت جدید تحت پوشش استوار است."
  },
  {
   "page": 163,
@@ -9635,7 +10312,8 @@
     "i": 0,
     "rel": "enabling",
     "type": "promotion",
-    "impact": null
+    "impact": null,
+    "impactEstimate": 1
    }
   ],
   "remaining": [
@@ -9643,7 +10321,8 @@
     "i": 0,
     "rel": "enabling",
     "type": "coordination",
-    "impact": null
+    "impact": null,
+    "impactEstimate": 3
    }
   ],
   "drop": [
@@ -9701,7 +10380,8 @@
    "reach": 3,
    "lever": 4,
    "urgency": 4
-  }
+  },
+  "estimateBasis": "اطلاع‌رسانی و پیگیری محلی تنها بخش کوچکی از ایجاد و فعال‌شدن مراکز خدمت را توضیح می‌دهند."
  },
  {
   "page": 164,
@@ -9711,25 +10391,29 @@
     "i": 0,
     "rel": "enabling",
     "type": "finance",
-    "impact": null
+    "impact": null,
+    "impactEstimate": 9
    },
    {
     "i": 1,
     "rel": "direct",
     "type": "investment",
-    "impact": null
+    "impact": null,
+    "impactEstimate": 12
    },
    {
     "i": 2,
     "rel": "enabling",
     "type": "monitoring",
-    "impact": null
+    "impact": null,
+    "impactEstimate": 1
    },
    {
     "i": 3,
     "rel": "enabling",
     "type": "coordination",
-    "impact": null
+    "impact": null,
+    "impactEstimate": 2
    },
    {
     "i": 4,
@@ -9741,7 +10425,8 @@
     "i": 5,
     "rel": "direct",
     "type": "monitoring",
-    "impact": null
+    "impact": null,
+    "impactEstimate": 82
    }
   ],
   "remaining": [
@@ -9749,19 +10434,22 @@
     "i": 0,
     "rel": "enabling",
     "type": "regulation",
-    "impact": null
+    "impact": null,
+    "impactEstimate": 2
    },
    {
     "i": 1,
     "rel": "weak",
     "type": "coordination",
-    "impact": null
+    "impact": null,
+    "impactEstimate": 1
    },
    {
     "i": 2,
     "rel": "weak",
     "type": "coordination",
-    "impact": null
+    "impact": null,
+    "impactEstimate": 1
    }
   ],
   "drop": [
@@ -9819,7 +10507,8 @@
    "reach": 5,
    "lever": 5,
    "urgency": 5
-  }
+  },
+  "estimateBasis": "مبنای داوری تعداد روستاهای دارای خدمت پایدار است. پوشش کلی و پیش‌نیازهای ایجاد آن قابل جمع نیستند."
  },
  {
   "page": 165,
@@ -9829,31 +10518,36 @@
     "i": 0,
     "rel": "weak",
     "type": "coordination",
-    "impact": null
+    "impact": null,
+    "impactEstimate": 1
    },
    {
     "i": 1,
     "rel": "weak",
     "type": "coordination",
-    "impact": null
+    "impact": null,
+    "impactEstimate": 2
    },
    {
     "i": 2,
     "rel": "enabling",
     "type": "promotion",
-    "impact": null
+    "impact": null,
+    "impactEstimate": 1
    },
    {
     "i": 3,
     "rel": "enabling",
     "type": "coordination",
-    "impact": null
+    "impact": null,
+    "impactEstimate": 2
    },
    {
     "i": 4,
     "rel": "weak",
     "type": "capacity",
-    "impact": null
+    "impact": null,
+    "impactEstimate": 1
    }
   ],
   "remaining": [
@@ -9861,25 +10555,29 @@
     "i": 0,
     "rel": "direct",
     "type": "planning",
-    "impact": null
+    "impact": null,
+    "impactEstimate": 6
    },
    {
     "i": 1,
     "rel": "enabling",
     "type": "planning",
-    "impact": null
+    "impact": null,
+    "impactEstimate": 8
    },
    {
     "i": 2,
     "rel": "direct",
     "type": "promotion",
-    "impact": null
+    "impact": null,
+    "impactEstimate": 12
    },
    {
     "i": 3,
     "rel": "enabling",
     "type": "monitoring",
-    "impact": null
+    "impact": null,
+    "impactEstimate": 3
    }
   ],
   "drop": [
@@ -9937,7 +10635,8 @@
    "reach": 4,
    "lever": 4,
    "urgency": 4
-  }
+  },
+  "estimateBasis": "استاندارد شغلی مصوب مبناست. نیازسنجی، تیم تخصصی و تصویب سرفصل از بازدید دانشجویی به خروجی نزدیک‌ترند."
  },
  {
   "page": 167,
@@ -9947,19 +10646,22 @@
     "i": 0,
     "rel": "enabling",
     "type": "planning",
-    "impact": null
+    "impact": null,
+    "impactEstimate": 3
    },
    {
     "i": 1,
     "rel": "enabling",
     "type": "capacity",
-    "impact": null
+    "impact": null,
+    "impactEstimate": 6
    },
    {
     "i": 2,
     "rel": "weak",
     "type": "promotion",
-    "impact": null
+    "impact": null,
+    "impactEstimate": 2
    }
   ],
   "remaining": [
@@ -9967,19 +10669,22 @@
     "i": 0,
     "rel": "direct",
     "type": "capacity",
-    "impact": null
+    "impact": null,
+    "impactEstimate": 15
    },
    {
     "i": 1,
     "rel": "enabling",
     "type": "coordination",
-    "impact": null
+    "impact": null,
+    "impactEstimate": 4
    },
    {
     "i": 2,
     "rel": "enabling",
     "type": "regulation",
-    "impact": null
+    "impact": null,
+    "impactEstimate": 5
    }
   ],
   "drop": [],
@@ -10030,7 +10735,8 @@
    "reach": 3,
    "lever": 4,
    "urgency": 3
-  }
+  },
+  "estimateBasis": "آموزش تکمیل‌شده و احراز صلاحیت مبناست. انتشار کتاب به تنهایی معادل تربیت کارشناس تلقی نشده است."
  },
  {
   "page": 168,
@@ -10040,19 +10746,22 @@
     "i": 0,
     "rel": "direct",
     "type": "capacity",
-    "impact": null
+    "impact": null,
+    "impactEstimate": 16
    },
    {
     "i": 1,
     "rel": "direct",
     "type": "capacity",
-    "impact": null
+    "impact": null,
+    "impactEstimate": 12
    },
    {
     "i": 2,
     "rel": "direct",
     "type": "capacity",
-    "impact": null
+    "impact": null,
+    "impactEstimate": 14
    }
   ],
   "remaining": [
@@ -10060,31 +10769,36 @@
     "i": 0,
     "rel": "enabling",
     "type": "planning",
-    "impact": null
+    "impact": null,
+    "impactEstimate": 3
    },
    {
     "i": 1,
     "rel": "enabling",
     "type": "planning",
-    "impact": null
+    "impact": null,
+    "impactEstimate": 6
    },
    {
     "i": 2,
     "rel": "direct",
     "type": "capacity",
-    "impact": null
+    "impact": null,
+    "impactEstimate": 12
    },
    {
     "i": 3,
     "rel": "enabling",
     "type": "coordination",
-    "impact": null
+    "impact": null,
+    "impactEstimate": 4
    },
    {
     "i": 4,
     "rel": "direct",
     "type": "capacity",
-    "impact": null
+    "impact": null,
+    "impactEstimate": 15
    }
   ],
   "drop": [],
@@ -10135,7 +10849,8 @@
    "reach": 3,
    "lever": 3,
    "urgency": 2
-  }
+  },
+  "estimateBasis": "هدف چهار دوره در سال است. سهم اقدام قبلی به تداوم آن تا ۱۴۰۷ وابسته است."
  },
  {
   "page": 170,
@@ -10145,7 +10860,8 @@
     "i": 0,
     "rel": "enabling",
     "type": "investment",
-    "impact": null
+    "impact": null,
+    "impactEstimate": 3
    }
   ],
   "remaining": [
@@ -10153,13 +10869,15 @@
     "i": 0,
     "rel": "weak",
     "type": "capacity",
-    "impact": null
+    "impact": null,
+    "impactEstimate": 4
    },
    {
     "i": 1,
     "rel": "enabling",
     "type": "operation",
-    "impact": null
+    "impact": null,
+    "impactEstimate": 8
    }
   ],
   "drop": [
@@ -10217,7 +10935,8 @@
    "reach": 3,
    "lever": 3,
    "urgency": 3
-  }
+  },
+  "estimateBasis": "خدمات شرکت جایگزین بخشی از هدف عملی را پوشش می‌دهد ولی تشکیل و سرمایه‌گذاری در تعاونی موضوع مستقلی است."
  },
  {
   "page": 171,
@@ -10227,7 +10946,8 @@
     "i": 0,
     "rel": "direct",
     "type": "capacity",
-    "impact": null
+    "impact": null,
+    "impactEstimate": 2
    }
   ],
   "remaining": [
@@ -10235,31 +10955,36 @@
     "i": 0,
     "rel": "direct",
     "type": "capacity",
-    "impact": null
+    "impact": null,
+    "impactEstimate": 12
    },
    {
     "i": 1,
     "rel": "enabling",
     "type": "regulation",
-    "impact": null
+    "impact": null,
+    "impactEstimate": 3
    },
    {
     "i": 2,
     "rel": "enabling",
     "type": "investment",
-    "impact": null
+    "impact": null,
+    "impactEstimate": 4
    },
    {
     "i": 3,
     "rel": "enabling",
     "type": "coordination",
-    "impact": null
+    "impact": null,
+    "impactEstimate": 6
    },
    {
     "i": 4,
     "rel": "enabling",
     "type": "coordination",
-    "impact": null
+    "impact": null,
+    "impactEstimate": 4
    }
   ],
   "drop": [
@@ -10323,7 +11048,8 @@
    "reach": 3,
    "lever": 3,
    "urgency": 3
-  }
+  },
+  "estimateBasis": "برای جذب و فعال‌شدن منتورها انتخاب فرد و تطبیق با متقاضی از آیین‌نامه و مکان استقرار اثر بیشتری دارند."
  },
  {
   "page": 172,
@@ -10341,7 +11067,8 @@
     "i": 0,
     "rel": "enabling",
     "type": "regulation",
-    "impact": null
+    "impact": null,
+    "impactEstimate": 3
    },
    {
     "i": 1,
@@ -10398,7 +11125,8 @@
    "reach": 3,
    "lever": 4,
    "urgency": 3
-  }
+  },
+  "estimateBasis": "آیین‌نامه، جذب شرکت تازه را تسهیل می‌کند و سهم آن با خود ردیف جذب هم‌پوشانی دارد."
  },
  {
   "page": 173,
@@ -10408,7 +11136,8 @@
     "i": 0,
     "rel": "direct",
     "type": "operation",
-    "impact": null
+    "impact": null,
+    "impactEstimate": 18
    }
   ],
   "remaining": [
@@ -10416,37 +11145,43 @@
     "i": 0,
     "rel": "weak",
     "type": "monitoring",
-    "impact": null
+    "impact": null,
+    "impactEstimate": 1
    },
    {
     "i": 1,
     "rel": "direct",
     "type": "operation",
-    "impact": null
+    "impact": null,
+    "impactEstimate": 55
    },
    {
     "i": 2,
     "rel": "enabling",
     "type": "planning",
-    "impact": null
+    "impact": null,
+    "impactEstimate": 4
    },
    {
     "i": 3,
     "rel": "enabling",
     "type": "planning",
-    "impact": null
+    "impact": null,
+    "impactEstimate": 3
    },
    {
     "i": 4,
     "rel": "enabling",
     "type": "promotion",
-    "impact": null
+    "impact": null,
+    "impactEstimate": 7
    },
    {
     "i": 5,
     "rel": "direct",
     "type": "operation",
-    "impact": null
+    "impact": null,
+    "impactEstimate": 12
    }
   ],
   "drop": [
@@ -10504,7 +11239,8 @@
    "reach": 3,
    "lever": 4,
    "urgency": 3
-  }
+  },
+  "estimateBasis": "هدف سالانه ۳۰ قرارداد است. قراردادهای چند سال و مذاکره اولیه به قرارداد فعال در سال هدف تبدیل قطعی ندارند."
  },
  {
   "page": 174,
@@ -10514,7 +11250,8 @@
     "i": 0,
     "rel": "enabling",
     "type": "operation",
-    "impact": null
+    "impact": null,
+    "impactEstimate": 62
    }
   ],
   "remaining": [
@@ -10522,37 +11259,43 @@
     "i": 0,
     "rel": "enabling",
     "type": "planning",
-    "impact": null
+    "impact": null,
+    "impactEstimate": 2
    },
    {
     "i": 1,
     "rel": "enabling",
     "type": "planning",
-    "impact": null
+    "impact": null,
+    "impactEstimate": 5
    },
    {
     "i": 2,
     "rel": "weak",
     "type": "coordination",
-    "impact": null
+    "impact": null,
+    "impactEstimate": 2
    },
    {
     "i": 3,
     "rel": "enabling",
     "type": "investment",
-    "impact": null
+    "impact": null,
+    "impactEstimate": 4
    },
    {
     "i": 4,
     "rel": "weak",
     "type": "coordination",
-    "impact": null
+    "impact": null,
+    "impactEstimate": 3
    },
    {
     "i": 5,
     "rel": "enabling",
     "type": "finance",
-    "impact": null
+    "impact": null,
+    "impactEstimate": 8
    }
   ],
   "drop": [
@@ -10610,7 +11353,8 @@
    "reach": 3,
    "lever": 3,
    "urgency": 3
-  }
+  },
+  "estimateBasis": "معیار استقرار پایدار یازده شرکت است. برای نگهداشت شرکت‌های جذب‌شده و مشوق‌های استقرار سهم جداگانه تخمین زده‌ام."
  },
  {
   "page": 175,
@@ -10620,7 +11364,8 @@
     "i": 0,
     "rel": "enabling",
     "type": "monitoring",
-    "impact": null
+    "impact": null,
+    "impactEstimate": 3
    }
   ],
   "remaining": [
@@ -10628,7 +11373,8 @@
     "i": 0,
     "rel": "enabling",
     "type": "investment",
-    "impact": null
+    "impact": null,
+    "impactEstimate": 15
    }
   ],
   "drop": [],
@@ -10679,7 +11425,8 @@
    "reach": 2,
    "lever": 3,
    "urgency": 2
-  }
+  },
+  "estimateBasis": "شناسایی محصول فقط در صورت ورود به سامانه اثر می‌گذارد. ایجاد زیرساخت شرط انتشار فهرست محصولات است."
  },
  {
   "page": 176,
@@ -10703,31 +11450,36 @@
     "i": 1,
     "rel": "enabling",
     "type": "operation",
-    "impact": null
+    "impact": null,
+    "impactEstimate": 5
    },
    {
     "i": 2,
     "rel": "weak",
     "type": "monitoring",
-    "impact": null
+    "impact": null,
+    "impactEstimate": 2
    },
    {
     "i": 3,
     "rel": "enabling",
     "type": "coordination",
-    "impact": null
+    "impact": null,
+    "impactEstimate": 4
    },
    {
     "i": 4,
     "rel": "enabling",
     "type": "capacity",
-    "impact": null
+    "impact": null,
+    "impactEstimate": 3
    },
    {
     "i": 5,
     "rel": "weak",
     "type": "promotion",
-    "impact": null
+    "impact": null,
+    "impactEstimate": 1
    }
   ],
   "drop": [
@@ -10785,7 +11537,8 @@
    "reach": 3,
    "lever": 3,
    "urgency": 3
-  }
+  },
+  "estimateBasis": "فراخوان و تطبیق شرکت بازاریابی با مشتری به جذب هفت شرکت نزدیک‌تر از دوره عمومی است."
  },
  {
   "page": 177,
@@ -10795,13 +11548,15 @@
     "i": 0,
     "rel": "direct",
     "type": "operation",
-    "impact": null
+    "impact": null,
+    "impactEstimate": 26
    },
    {
     "i": 1,
     "rel": "enabling",
     "type": "regulation",
-    "impact": null
+    "impact": null,
+    "impactEstimate": 2
    }
   ],
   "remaining": [
@@ -10809,7 +11564,8 @@
     "i": 0,
     "rel": "enabling",
     "type": "operation",
-    "impact": null
+    "impact": null,
+    "impactEstimate": 25
    }
   ],
   "drop": [],
@@ -10860,7 +11616,8 @@
    "reach": 3,
    "lever": 4,
    "urgency": 3
-  }
+  },
+  "estimateBasis": "هدف سی واحد تحقیق و توسعه است. استقرار واقعی از تنظیم آیین‌نامه سهم بیشتری دارد و تداوم فعالیت فرض شده است."
  },
  {
   "page": 178,
@@ -10870,19 +11627,22 @@
     "i": 0,
     "rel": "weak",
     "type": "coordination",
-    "impact": null
+    "impact": null,
+    "impactEstimate": 1
    },
    {
     "i": 1,
     "rel": "enabling",
     "type": "regulation",
-    "impact": null
+    "impact": null,
+    "impactEstimate": 4
    },
    {
     "i": 2,
     "rel": "enabling",
     "type": "coordination",
-    "impact": null
+    "impact": null,
+    "impactEstimate": 5
    }
   ],
   "remaining": [
@@ -10890,19 +11650,22 @@
     "i": 0,
     "rel": "enabling",
     "type": "planning",
-    "impact": null
+    "impact": null,
+    "impactEstimate": 8
    },
    {
     "i": 1,
     "rel": "enabling",
     "type": "planning",
-    "impact": null
+    "impact": null,
+    "impactEstimate": 3
    },
    {
     "i": 2,
     "rel": "enabling",
     "type": "capacity",
-    "impact": null
+    "impact": null,
+    "impactEstimate": 5
    }
   ],
   "drop": [
@@ -10960,7 +11723,8 @@
    "reach": 3,
    "lever": 3,
    "urgency": 3
-  }
+  },
+  "estimateBasis": "مبنای اثر تجهیز منابع مالی است. اساسنامه و شناسایی خیران فقط با تبدیل تعهد به حمایت واقعی اثر دارند."
  },
  {
   "page": 179,
@@ -10978,7 +11742,8 @@
     "i": 0,
     "rel": "direct",
     "type": "operation",
-    "impact": null
+    "impact": null,
+    "impactEstimate": 2
    }
   ],
   "drop": [
@@ -11036,7 +11801,8 @@
    "reach": 3,
    "lever": 4,
    "urgency": 3
-  }
+  },
+  "estimateBasis": "دفتر هدف پیش‌تر راه‌اندازی شده است. برای دفتر دوم تنها نقش افزوده در تداوم خدمت تا ۱۴۰۷ لحاظ شده است."
  },
  {
   "page": 180,
@@ -11046,31 +11812,36 @@
     "i": 0,
     "rel": "enabling",
     "type": "planning",
-    "impact": null
+    "impact": null,
+    "impactEstimate": 1
    },
    {
     "i": 1,
     "rel": "enabling",
     "type": "planning",
-    "impact": null
+    "impact": null,
+    "impactEstimate": 1
    },
    {
     "i": 2,
     "rel": "direct",
     "type": "operation",
-    "impact": null
+    "impact": null,
+    "impactEstimate": 4
    },
    {
     "i": 3,
     "rel": "enabling",
     "type": "capacity",
-    "impact": null
+    "impact": null,
+    "impactEstimate": 2
    },
    {
     "i": 4,
     "rel": "weak",
     "type": "operation",
-    "impact": null
+    "impact": null,
+    "impactEstimate": 16
    }
   ],
   "remaining": [
@@ -11078,7 +11849,8 @@
     "i": 0,
     "rel": "weak",
     "type": "operation",
-    "impact": null
+    "impact": null,
+    "impactEstimate": 24
    }
   ],
   "drop": [
@@ -11136,7 +11908,8 @@
    "reach": 3,
    "lever": 3,
    "urgency": 2
-  }
+  },
+  "estimateBasis": "مبنای ارزیابی پنجاه رویداد است. برای نه رویداد مشخص سهم نزدیک به تعداد ثبت‌شده و برای آماده‌سازی سهم کوچک‌تر منظور شده است."
  },
  {
   "page": 181,
@@ -11146,25 +11919,29 @@
     "i": 0,
     "rel": "enabling",
     "type": "finance",
-    "impact": null
+    "impact": null,
+    "impactEstimate": 8
    },
    {
     "i": 1,
     "rel": "enabling",
     "type": "operation",
-    "impact": null
+    "impact": null,
+    "impactEstimate": 3
    },
    {
     "i": 2,
     "rel": "direct",
     "type": "finance",
-    "impact": null
+    "impact": null,
+    "impactEstimate": 21
    },
    {
     "i": 3,
     "rel": "enabling",
     "type": "monitoring",
-    "impact": null
+    "impact": null,
+    "impactEstimate": 2
    }
   ],
   "remaining": [
@@ -11172,7 +11949,8 @@
     "i": 0,
     "rel": "weak",
     "type": "finance",
-    "impact": null
+    "impact": null,
+    "impactEstimate": 22
    }
   ],
   "drop": [],
@@ -11223,7 +12001,8 @@
    "reach": 3,
    "lever": 4,
    "urgency": 3
-  }
+  },
+  "estimateBasis": "ملاک منابع گرنت پرداخت‌شده است. احراز صلاحیت و پایش به تخصیص بهتر کمک می‌کنند و با پرداخت نهایی هم‌پوشانی دارند."
  },
  {
   "page": 182,
@@ -11233,37 +12012,43 @@
     "i": 0,
     "rel": "enabling",
     "type": "planning",
-    "impact": null
+    "impact": null,
+    "impactEstimate": 2
    },
    {
     "i": 1,
     "rel": "enabling",
     "type": "planning",
-    "impact": null
+    "impact": null,
+    "impactEstimate": 2
    },
    {
     "i": 2,
     "rel": "enabling",
     "type": "coordination",
-    "impact": null
+    "impact": null,
+    "impactEstimate": 3
    },
    {
     "i": 3,
     "rel": "enabling",
     "type": "finance",
-    "impact": null
+    "impact": null,
+    "impactEstimate": 3
    },
    {
     "i": 4,
     "rel": "direct",
     "type": "promotion",
-    "impact": null
+    "impact": null,
+    "impactEstimate": 8
    },
    {
     "i": 5,
     "rel": "direct",
     "type": "promotion",
-    "impact": null
+    "impact": null,
+    "impactEstimate": 7
    }
   ],
   "remaining": [
@@ -11271,7 +12056,8 @@
     "i": 0,
     "rel": "weak",
     "type": "promotion",
-    "impact": null
+    "impact": null,
+    "impactEstimate": 22
    }
   ],
   "drop": [],
@@ -11322,7 +12108,8 @@
    "reach": 3,
    "lever": 3,
    "urgency": 2
-  }
+  },
+  "estimateBasis": "فهرست‌های رویداد ممکن است نام‌های مشترک داشته باشند. برآورد بر سهم مستقل اجرا در رسیدن به پنجاه رویداد استوار است."
  },
  {
   "page": 183,
@@ -11332,13 +12119,15 @@
     "i": 0,
     "rel": "enabling",
     "type": "coordination",
-    "impact": null
+    "impact": null,
+    "impactEstimate": 2
    },
    {
     "i": 1,
     "rel": "direct",
     "type": "operation",
-    "impact": null
+    "impact": null,
+    "impactEstimate": 4
    }
   ],
   "remaining": [
@@ -11346,19 +12135,22 @@
     "i": 0,
     "rel": "direct",
     "type": "regulation",
-    "impact": null
+    "impact": null,
+    "impactEstimate": 25
    },
    {
     "i": 1,
     "rel": "enabling",
     "type": "regulation",
-    "impact": null
+    "impact": null,
+    "impactEstimate": 3
    },
    {
     "i": 2,
     "rel": "enabling",
     "type": "coordination",
-    "impact": null
+    "impact": null,
+    "impactEstimate": 8
    }
   ],
   "drop": [],
@@ -11409,7 +12201,8 @@
    "reach": 3,
    "lever": 3,
    "urgency": 3
-  }
+  },
+  "estimateBasis": "مساحت کل زمین با زمین قابل واگذاری تفاوت دارد. پروانه و تحویل زمین از مذاکره اولیه سهم بیشتری دارند."
  },
  {
   "page": 184,
@@ -11427,7 +12220,8 @@
     "i": 0,
     "rel": "direct",
     "type": "operation",
-    "impact": null
+    "impact": null,
+    "impactEstimate": 65
    }
   ],
   "drop": [
@@ -11485,7 +12279,8 @@
    "reach": 3,
    "lever": 3,
    "urgency": 3
-  }
+  },
+  "estimateBasis": "هدف پنج ساختمان است. شناسایی به شرط انتقال و بهره‌برداری عملی تا ۱۴۰۷ اعتبار می‌گیرد."
  },
  {
   "page": 185,
@@ -11501,13 +12296,15 @@
     "i": 1,
     "rel": "enabling",
     "type": "planning",
-    "impact": null
+    "impact": null,
+    "impactEstimate": 3
    },
    {
     "i": 2,
     "rel": "enabling",
     "type": "coordination",
-    "impact": null
+    "impact": null,
+    "impactEstimate": 3
    }
   ],
   "remaining": [
@@ -11515,7 +12312,8 @@
     "i": 0,
     "rel": "enabling",
     "type": "investment",
-    "impact": null
+    "impact": null,
+    "impactEstimate": 16
    }
   ],
   "drop": [],
@@ -11566,7 +12364,8 @@
    "reach": 4,
    "lever": 4,
    "urgency": 3
-  }
+  },
+  "estimateBasis": "دو مرکز از هشت مرکز هدف ظرفیت مشخصی دارند. برای پیگیری بدون افتتاح تنها سهم محدودی در نظر گرفته‌ام."
  },
  {
   "page": 186,
@@ -11576,13 +12375,15 @@
     "i": 0,
     "rel": "enabling",
     "type": "finance",
-    "impact": null
+    "impact": null,
+    "impactEstimate": 12
    },
    {
     "i": 1,
     "rel": "direct",
     "type": "investment",
-    "impact": null
+    "impact": null,
+    "impactEstimate": 3
    }
   ],
   "remaining": [
@@ -11590,19 +12391,22 @@
     "i": 0,
     "rel": "weak",
     "type": "investment",
-    "impact": null
+    "impact": null,
+    "impactEstimate": 10
    },
    {
     "i": 1,
     "rel": "enabling",
     "type": "regulation",
-    "impact": null
+    "impact": null,
+    "impactEstimate": 14
    },
    {
     "i": 2,
     "rel": "enabling",
     "type": "finance",
-    "impact": null
+    "impact": null,
+    "impactEstimate": 5
    }
   ],
   "drop": [],
@@ -11653,7 +12457,8 @@
    "reach": 3,
    "lever": 3,
    "urgency": 3
-  }
+  },
+  "estimateBasis": "افزایش زیربنای قابل بهره‌برداری مبناست. نگهداری تأسیسات تنها بخشی از قابلیت استفاده فضا را فراهم می‌کند."
  },
  {
   "page": 187,
@@ -11663,13 +12468,15 @@
     "i": 0,
     "rel": "direct",
     "type": "finance",
-    "impact": null
+    "impact": null,
+    "impactEstimate": 4
    },
    {
     "i": 1,
     "rel": "enabling",
     "type": "monitoring",
-    "impact": null
+    "impact": null,
+    "impactEstimate": 0.3
    }
   ],
   "remaining": [
@@ -11677,31 +12484,36 @@
     "i": 0,
     "rel": "weak",
     "type": "monitoring",
-    "impact": null
+    "impact": null,
+    "impactEstimate": 0.3
    },
    {
     "i": 1,
     "rel": "enabling",
     "type": "coordination",
-    "impact": null
+    "impact": null,
+    "impactEstimate": 8
    },
    {
     "i": 2,
     "rel": "enabling",
     "type": "promotion",
-    "impact": null
+    "impact": null,
+    "impactEstimate": 1.5
    },
    {
     "i": 3,
     "rel": "weak",
     "type": "promotion",
-    "impact": null
+    "impact": null,
+    "impactEstimate": 2
    },
    {
     "i": 4,
     "rel": "enabling",
     "type": "finance",
-    "impact": null
+    "impact": null,
+    "impactEstimate": 4
    }
   ],
   "drop": [
@@ -11772,7 +12584,8 @@
    "reach": 4,
    "lever": 5,
    "urgency": 4
-  }
+  },
+  "estimateBasis": "همان شاخص فروش صفحه ۱۵ است. مشوق، شبکه فروش و اتصال به خریداران با همان فروض ارزیابی شده‌اند."
  },
  {
   "page": 189,
@@ -11782,19 +12595,22 @@
     "i": 0,
     "rel": "enabling",
     "type": "capacity",
-    "impact": null
+    "impact": null,
+    "impactEstimate": 2
    },
    {
     "i": 1,
     "rel": "weak",
     "type": "promotion",
-    "impact": null
+    "impact": null,
+    "impactEstimate": 2
    },
    {
     "i": 2,
     "rel": "enabling",
     "type": "operation",
-    "impact": null
+    "impact": null,
+    "impactEstimate": 5
    }
   ],
   "remaining": [
@@ -11802,25 +12618,29 @@
     "i": 0,
     "rel": "weak",
     "type": "promotion",
-    "impact": null
+    "impact": null,
+    "impactEstimate": 2
    },
    {
     "i": 1,
     "rel": "enabling",
     "type": "regulation",
-    "impact": null
+    "impact": null,
+    "impactEstimate": 4
    },
    {
     "i": 2,
     "rel": "enabling",
     "type": "coordination",
-    "impact": null
+    "impact": null,
+    "impactEstimate": 4
    },
    {
     "i": 3,
     "rel": "weak",
     "type": "coordination",
-    "impact": null
+    "impact": null,
+    "impactEstimate": 0.5
    }
   ],
   "drop": [
@@ -11891,7 +12711,8 @@
    "reach": 5,
    "lever": 4,
    "urgency": 4
-  }
+  },
+  "estimateBasis": "سهم از پوشش سالانه هفتصد هزار خدمت تخمین زده شده است. دعوت فعال و ارجاع کارمندان بیش از آگاه‌سازی عمومی مراجعه ایجاد می‌کنند."
  },
  {
   "page": 191,
@@ -11901,19 +12722,22 @@
     "i": 0,
     "rel": "enabling",
     "type": "capacity",
-    "impact": null
+    "impact": null,
+    "impactEstimate": 2.5
    },
    {
     "i": 1,
     "rel": "weak",
     "type": "promotion",
-    "impact": null
+    "impact": null,
+    "impactEstimate": 2
    },
    {
     "i": 2,
     "rel": "enabling",
     "type": "operation",
-    "impact": null
+    "impact": null,
+    "impactEstimate": 5
    }
   ],
   "remaining": [
@@ -11921,37 +12745,43 @@
     "i": 0,
     "rel": "weak",
     "type": "promotion",
-    "impact": null
+    "impact": null,
+    "impactEstimate": 2
    },
    {
     "i": 1,
     "rel": "enabling",
     "type": "regulation",
-    "impact": null
+    "impact": null,
+    "impactEstimate": 3
    },
    {
     "i": 2,
     "rel": "enabling",
     "type": "coordination",
-    "impact": null
+    "impact": null,
+    "impactEstimate": 4
    },
    {
     "i": 3,
     "rel": "enabling",
     "type": "planning",
-    "impact": null
+    "impact": null,
+    "impactEstimate": 2
    },
    {
     "i": 4,
     "rel": "weak",
     "type": "planning",
-    "impact": null
+    "impact": null,
+    "impactEstimate": 2
    },
    {
     "i": 5,
     "rel": "enabling",
     "type": "operation",
-    "impact": null
+    "impact": null,
+    "impactEstimate": 8
    }
   ],
   "drop": [],
@@ -12015,7 +12845,8 @@
    "reach": 5,
    "lever": 5,
    "urgency": 5
-  }
+  },
+  "estimateBasis": "در خطرسنجی، نظام ارجاع و فراخوان گروه واجد شرایط نقش مستقیم‌تری از اطلاع‌رسانی دارند."
  },
  {
   "page": 193,
@@ -12025,37 +12856,43 @@
     "i": 0,
     "rel": "weak",
     "type": "promotion",
-    "impact": null
+    "impact": null,
+    "impactEstimate": 1.5
    },
    {
     "i": 1,
     "rel": "enabling",
     "type": "capacity",
-    "impact": null
+    "impact": null,
+    "impactEstimate": 2
    },
    {
     "i": 2,
     "rel": "enabling",
     "type": "capacity",
-    "impact": null
+    "impact": null,
+    "impactEstimate": 2
    },
    {
     "i": 3,
     "rel": "weak",
     "type": "promotion",
-    "impact": null
+    "impact": null,
+    "impactEstimate": 1.5
    },
    {
     "i": 4,
     "rel": "enabling",
     "type": "operation",
-    "impact": null
+    "impact": null,
+    "impactEstimate": 4
    },
    {
     "i": 5,
     "rel": "enabling",
     "type": "investment",
-    "impact": null
+    "impact": null,
+    "impactEstimate": 6
    }
   ],
   "remaining": [
@@ -12063,43 +12900,50 @@
     "i": 0,
     "rel": "enabling",
     "type": "operation",
-    "impact": null
+    "impact": null,
+    "impactEstimate": 8
    },
    {
     "i": 1,
     "rel": "enabling",
     "type": "capacity",
-    "impact": null
+    "impact": null,
+    "impactEstimate": 2
    },
    {
     "i": 2,
     "rel": "weak",
     "type": "promotion",
-    "impact": null
+    "impact": null,
+    "impactEstimate": 2
    },
    {
     "i": 3,
     "rel": "enabling",
     "type": "regulation",
-    "impact": null
+    "impact": null,
+    "impactEstimate": 3
    },
    {
     "i": 4,
     "rel": "enabling",
     "type": "coordination",
-    "impact": null
+    "impact": null,
+    "impactEstimate": 3
    },
    {
     "i": 5,
     "rel": "enabling",
     "type": "planning",
-    "impact": null
+    "impact": null,
+    "impactEstimate": 2
    },
    {
     "i": 6,
     "rel": "weak",
     "type": "planning",
-    "impact": null
+    "impact": null,
+    "impactEstimate": 1.5
    }
   ],
   "drop": [],
@@ -12163,7 +13007,8 @@
    "reach": 5,
    "lever": 5,
    "urgency": 5
-  }
+  },
+  "estimateBasis": "مبنای داوری پوشش غربالگری سه سرطان است. کیت و امکان نمونه‌گیری گلوگاه اجرای خدمت‌اند."
  },
  {
   "page": 195,
@@ -12286,7 +13131,8 @@
     "i": 0,
     "rel": "enabling",
     "type": "operation",
-    "impact": null
+    "impact": null,
+    "impactEstimate": 3
    }
   ],
   "remaining": [
@@ -12294,13 +13140,15 @@
     "i": 0,
     "rel": "enabling",
     "type": "finance",
-    "impact": null
+    "impact": null,
+    "impactEstimate": 30
    },
    {
     "i": 1,
     "rel": "enabling",
     "type": "capacity",
-    "impact": null
+    "impact": null,
+    "impactEstimate": 7
    }
   ],
   "drop": [],
@@ -12351,7 +13199,8 @@
    "reach": 4,
    "lever": 3,
    "urgency": 5
-  }
+  },
+  "estimateBasis": "معیار ده تخت فعال است. خدمت خیریه الزاماً تخت بیمارستانی ایجاد نمی‌کند و نیروی آماده شرط فعال‌شدن بخش است."
  },
  {
   "page": 197,
@@ -12361,7 +13210,8 @@
     "i": 0,
     "rel": "direct",
     "type": "investment",
-    "impact": null
+    "impact": null,
+    "impactEstimate": 0
    }
   ],
   "remaining": [
@@ -12448,7 +13298,8 @@
    "reach": 4,
    "lever": 4,
    "urgency": 5
-  }
+  },
+  "estimateBasis": "توموتراپی خریداری‌شده یک خدمت واقعی است اما جزء سه فاز تعریف‌شده برای هدف تجهیز جدید نیست."
  },
  {
   "page": 198,
@@ -12549,19 +13400,22 @@
     "i": 0,
     "rel": "enabling",
     "type": "capacity",
-    "impact": null
+    "impact": null,
+    "impactEstimate": 2
    },
    {
     "i": 1,
     "rel": "weak",
     "type": "promotion",
-    "impact": null
+    "impact": null,
+    "impactEstimate": 2
    },
    {
     "i": 2,
     "rel": "enabling",
     "type": "operation",
-    "impact": null
+    "impact": null,
+    "impactEstimate": 5
    }
   ],
   "remaining": [
@@ -12569,31 +13423,36 @@
     "i": 0,
     "rel": "weak",
     "type": "promotion",
-    "impact": null
+    "impact": null,
+    "impactEstimate": 2
    },
    {
     "i": 1,
     "rel": "enabling",
     "type": "regulation",
-    "impact": null
+    "impact": null,
+    "impactEstimate": 4
    },
    {
     "i": 2,
     "rel": "enabling",
     "type": "coordination",
-    "impact": null
+    "impact": null,
+    "impactEstimate": 4
    },
    {
     "i": 3,
     "rel": "enabling",
     "type": "planning",
-    "impact": null
+    "impact": null,
+    "impactEstimate": 2
    },
    {
     "i": 4,
     "rel": "weak",
     "type": "planning",
-    "impact": null
+    "impact": null,
+    "impactEstimate": 1.5
    }
   ],
   "drop": [],
@@ -12657,7 +13516,8 @@
    "reach": 5,
    "lever": 5,
    "urgency": 5
-  }
+  },
+  "estimateBasis": "پوشش بیماریابی سالانه مبناست. دعوت فعال و ارجاع گروه در معرض خطر از بازآموزی صرف اثر بیشتری دارند."
  },
  {
   "page": 200,
@@ -12667,13 +13527,15 @@
     "i": 0,
     "rel": "enabling",
     "type": "capacity",
-    "impact": null
+    "impact": null,
+    "impactEstimate": 2
    },
    {
     "i": 1,
     "rel": "enabling",
     "type": "operation",
-    "impact": null
+    "impact": null,
+    "impactEstimate": 1
    }
   ],
   "remaining": [
@@ -12681,31 +13543,36 @@
     "i": 0,
     "rel": "weak",
     "type": "promotion",
-    "impact": null
+    "impact": null,
+    "impactEstimate": 2
    },
    {
     "i": 1,
     "rel": "enabling",
     "type": "regulation",
-    "impact": null
+    "impact": null,
+    "impactEstimate": 4
    },
    {
     "i": 2,
     "rel": "enabling",
     "type": "coordination",
-    "impact": null
+    "impact": null,
+    "impactEstimate": 3
    },
    {
     "i": 3,
     "rel": "enabling",
     "type": "planning",
-    "impact": null
+    "impact": null,
+    "impactEstimate": 2
    },
    {
     "i": 4,
     "rel": "counter",
     "type": "planning",
-    "impact": null
+    "impact": null,
+    "impactEstimate": -4
    }
   ],
   "drop": [
@@ -12776,7 +13643,8 @@
    "reach": 4,
    "lever": 4,
    "urgency": 5
-  }
+  },
+  "estimateBasis": "تداوم مراقبت تکراری معیار است. فقدان مسیر ارجاع مشخص اثر کاهنده دارد."
  },
  {
   "page": 201,
@@ -12786,7 +13654,8 @@
     "i": 0,
     "rel": "direct",
     "type": "investment",
-    "impact": null
+    "impact": null,
+    "impactEstimate": 15
    }
   ],
   "remaining": [
@@ -12794,13 +13663,15 @@
     "i": 0,
     "rel": "enabling",
     "type": "investment",
-    "impact": null
+    "impact": null,
+    "impactEstimate": 12
    },
    {
     "i": 1,
     "rel": "enabling",
     "type": "operation",
-    "impact": null
+    "impact": null,
+    "impactEstimate": 3
    }
   ],
   "drop": [],
@@ -12851,7 +13722,8 @@
    "reach": 4,
    "lever": 4,
    "urgency": 5
-  }
+  },
+  "estimateBasis": "افتتاح مرکز نسبت به هدف تجمعی دوازده مرکز سنجیده شده است. پایش عوارض فقط به نگهداشت مرکز کمک می‌کند."
  },
  {
   "page": 202,
@@ -12861,7 +13733,8 @@
     "i": 0,
     "rel": "direct",
     "type": "operation",
-    "impact": null
+    "impact": null,
+    "impactEstimate": 8
    }
   ],
   "remaining": [
@@ -12869,7 +13742,8 @@
     "i": 0,
     "rel": "enabling",
     "type": "finance",
-    "impact": null
+    "impact": null,
+    "impactEstimate": 6
    }
   ],
   "drop": [
@@ -12940,7 +13814,8 @@
    "reach": 5,
    "lever": 4,
    "urgency": 4
-  }
+  },
+  "estimateBasis": "اثر بر پوشش یک میلیون نفرخدمت آموزشی تخمین زده شده است. تداوم جلسات و تأمین اعتبار فرض اجراست."
  },
  {
   "page": 204,
@@ -12950,13 +13825,15 @@
     "i": 0,
     "rel": "enabling",
     "type": "capacity",
-    "impact": null
+    "impact": null,
+    "impactEstimate": 3
    },
    {
     "i": 1,
     "rel": "weak",
     "type": "promotion",
-    "impact": null
+    "impact": null,
+    "impactEstimate": 1.5
    }
   ],
   "remaining": [
@@ -12964,19 +13841,22 @@
     "i": 0,
     "rel": "weak",
     "type": "promotion",
-    "impact": null
+    "impact": null,
+    "impactEstimate": 2
    },
    {
     "i": 1,
     "rel": "weak",
     "type": "promotion",
-    "impact": null
+    "impact": null,
+    "impactEstimate": 2
    },
    {
     "i": 2,
     "rel": "enabling",
     "type": "promotion",
-    "impact": null
+    "impact": null,
+    "impactEstimate": 3
    }
   ],
   "drop": [
@@ -13047,7 +13927,8 @@
    "reach": 5,
    "lever": 4,
    "urgency": 5
-  }
+  },
+  "estimateBasis": "هدف تشخیص زودهنگام است. آموزش تیم سلامت و کاهش انگ می‌تواند مراجعه و تشخیص را افزایش دهد."
  },
  {
   "page": 206,
@@ -13057,19 +13938,22 @@
     "i": 0,
     "rel": "direct",
     "type": "operation",
-    "impact": null
+    "impact": null,
+    "impactEstimate": 12
    },
    {
     "i": 1,
     "rel": "enabling",
     "type": "operation",
-    "impact": null
+    "impact": null,
+    "impactEstimate": 4
    },
    {
     "i": 2,
     "rel": "enabling",
     "type": "coordination",
-    "impact": null
+    "impact": null,
+    "impactEstimate": 3
    }
   ],
   "remaining": [
@@ -13077,25 +13961,29 @@
     "i": 0,
     "rel": "direct",
     "type": "investment",
-    "impact": null
+    "impact": null,
+    "impactEstimate": 2
    },
    {
     "i": 1,
     "rel": "enabling",
     "type": "investment",
-    "impact": null
+    "impact": null,
+    "impactEstimate": 4
    },
    {
     "i": 2,
     "rel": "weak",
     "type": "investment",
-    "impact": null
+    "impact": null,
+    "impactEstimate": 3
    },
    {
     "i": 3,
     "rel": "direct",
     "type": "investment",
-    "impact": null
+    "impact": null,
+    "impactEstimate": 3
    }
   ],
   "drop": [],
@@ -13146,7 +14034,8 @@
    "reach": 4,
    "lever": 4,
    "urgency": 5
-  }
+  },
+  "estimateBasis": "پوشش دوازده اورژانس پیش‌تر برقرار است. اثر فعالیت‌ها مربوط به تداوم خدمت یا جلوگیری از افت پوشش تا ۱۴۰۷ است."
  },
  {
   "page": 207,
@@ -13178,13 +14067,15 @@
     "i": 3,
     "rel": "direct",
     "type": "investment",
-    "impact": null
+    "impact": null,
+    "impactEstimate": 0
    },
    {
     "i": 4,
     "rel": "direct",
     "type": "operation",
-    "impact": null
+    "impact": null,
+    "impactEstimate": 0
    }
   ],
   "drop": [],
@@ -13235,7 +14126,8 @@
    "reach": 4,
    "lever": 4,
    "urgency": 4
-  }
+  },
+  "estimateBasis": "ساخت نهایی و آغاز به کار دو فاز پس از فاز سوم هدف ۱۴۰۷ هستند. برای افق این ارزیابی سهم اضافه نگرفته‌اند."
  },
  {
   "page": 208,
@@ -13246,31 +14138,36 @@
     "i": 0,
     "rel": "direct",
     "type": "finance",
-    "impact": null
+    "impact": null,
+    "impactEstimate": 14
    },
    {
     "i": 1,
     "rel": "direct",
     "type": "regulation",
-    "impact": null
+    "impact": null,
+    "impactEstimate": 18
    },
    {
     "i": 2,
     "rel": "direct",
     "type": "investment",
-    "impact": null
+    "impact": null,
+    "impactEstimate": 42
    },
    {
     "i": 3,
     "rel": "direct",
     "type": "investment",
-    "impact": null
+    "impact": null,
+    "impactEstimate": 0
    },
    {
     "i": 4,
     "rel": "direct",
     "type": "operation",
-    "impact": null
+    "impact": null,
+    "impactEstimate": 0
    }
   ],
   "drop": [],
@@ -13321,7 +14218,8 @@
    "reach": 4,
    "lever": 4,
    "urgency": 4
-  }
+  },
+  "estimateBasis": "هدف زمان‌بندی تا مرحله سوم است. وزن کارشناسی مرحله‌ها برحسب نقش در ورود به ساخت برآورد شده و وزن رسمی پروژه نیست."
  },
  {
   "page": 209,
@@ -13331,37 +14229,43 @@
     "i": 0,
     "rel": "direct",
     "type": "investment",
-    "impact": null
+    "impact": null,
+    "impactEstimate": 29
    },
    {
     "i": 1,
     "rel": "enabling",
     "type": "finance",
-    "impact": null
+    "impact": null,
+    "impactEstimate": 3
    },
    {
     "i": 2,
     "rel": "enabling",
     "type": "capacity",
-    "impact": null
+    "impact": null,
+    "impactEstimate": 4
    },
    {
     "i": 3,
     "rel": "weak",
     "type": "coordination",
-    "impact": null
+    "impact": null,
+    "impactEstimate": 0.5
    },
    {
     "i": 4,
     "rel": "enabling",
     "type": "finance",
-    "impact": null
+    "impact": null,
+    "impactEstimate": 4
    },
    {
     "i": 5,
     "rel": "enabling",
     "type": "finance",
-    "impact": null
+    "impact": null,
+    "impactEstimate": 2
    }
   ],
   "remaining": [
@@ -13369,25 +14273,29 @@
     "i": 0,
     "rel": "enabling",
     "type": "finance",
-    "impact": null
+    "impact": null,
+    "impactEstimate": 10
    },
    {
     "i": 1,
     "rel": "direct",
     "type": "investment",
-    "impact": null
+    "impact": null,
+    "impactEstimate": 13
    },
    {
     "i": 2,
     "rel": "direct",
     "type": "investment",
-    "impact": null
+    "impact": null,
+    "impactEstimate": 13
    },
    {
     "i": 3,
     "rel": "direct",
     "type": "investment",
-    "impact": null
+    "impact": null,
+    "impactEstimate": 12
    }
   ],
   "drop": [],
@@ -13438,7 +14346,8 @@
    "reach": 4,
    "lever": 5,
    "urgency": 5
-  }
+  },
+  "estimateBasis": "هدف دوازده پایگاه تازه است. پایگاه آماده و افتتاح مشخص بیش از درخواست اعتبار سهم می‌گیرد."
  },
  {
   "page": 211,
@@ -13448,19 +14357,22 @@
     "i": 0,
     "rel": "direct",
     "type": "regulation",
-    "impact": null
+    "impact": null,
+    "impactEstimate": 28
    },
    {
     "i": 1,
     "rel": "enabling",
     "type": "capacity",
-    "impact": null
+    "impact": null,
+    "impactEstimate": 18
    },
    {
     "i": 2,
     "rel": "direct",
     "type": "planning",
-    "impact": null
+    "impact": null,
+    "impactEstimate": 24
    }
   ],
   "remaining": [
@@ -13468,13 +14380,15 @@
     "i": 0,
     "rel": "enabling",
     "type": "monitoring",
-    "impact": null
+    "impact": null,
+    "impactEstimate": 3
    },
    {
     "i": 1,
     "rel": "enabling",
     "type": "planning",
-    "impact": null
+    "impact": null,
+    "impactEstimate": 4
    }
   ],
   "drop": [
@@ -13532,7 +14446,8 @@
    "reach": 4,
    "lever": 3,
    "urgency": 2
-  }
+  },
+  "estimateBasis": "هدف چهار سرفصل استاندارد است. ابلاغ، تربیت مربی و محتوای مشترک مراحل مکمل همان خروجی‌اند."
  },
  {
   "page": 212,
@@ -13542,13 +14457,15 @@
     "i": 0,
     "rel": "direct",
     "type": "planning",
-    "impact": null
+    "impact": null,
+    "impactEstimate": 5
    },
    {
     "i": 1,
     "rel": "weak",
     "type": "promotion",
-    "impact": null
+    "impact": null,
+    "impactEstimate": 0.5
    }
   ],
   "remaining": [
@@ -13556,19 +14473,22 @@
     "i": 0,
     "rel": "enabling",
     "type": "monitoring",
-    "impact": null
+    "impact": null,
+    "impactEstimate": 8
    },
    {
     "i": 1,
     "rel": "direct",
     "type": "monitoring",
-    "impact": null
+    "impact": null,
+    "impactEstimate": 10
    },
    {
     "i": 2,
     "rel": "enabling",
     "type": "coordination",
-    "impact": null
+    "impact": null,
+    "impactEstimate": 3
    }
   ],
   "drop": [
@@ -13626,7 +14546,8 @@
    "reach": 4,
    "lever": 4,
    "urgency": 3
-  }
+  },
+  "estimateBasis": "خروجی مرتبط، مطالعه یا رویداد آینده‌پژوهی اجتماعی است. رویداد عمومی گردشگری ارتباط محدودی دارد."
  },
  {
   "page": 213,
@@ -13636,19 +14557,22 @@
     "i": 0,
     "rel": "enabling",
     "type": "planning",
-    "impact": null
+    "impact": null,
+    "impactEstimate": 0.5
    },
    {
     "i": 1,
     "rel": "enabling",
     "type": "capacity",
-    "impact": null
+    "impact": null,
+    "impactEstimate": 0.8
    },
    {
     "i": 2,
     "rel": "direct",
     "type": "operation",
-    "impact": null
+    "impact": null,
+    "impactEstimate": 4
    }
   ],
   "remaining": [
@@ -13656,25 +14580,29 @@
     "i": 0,
     "rel": "enabling",
     "type": "monitoring",
-    "impact": null
+    "impact": null,
+    "impactEstimate": 1
    },
    {
     "i": 1,
     "rel": "enabling",
     "type": "capacity",
-    "impact": null
+    "impact": null,
+    "impactEstimate": 1
    },
    {
     "i": 2,
     "rel": "direct",
     "type": "operation",
-    "impact": null
+    "impact": null,
+    "impactEstimate": 12
    },
    {
     "i": 3,
     "rel": "enabling",
     "type": "coordination",
-    "impact": null
+    "impact": null,
+    "impactEstimate": 2
    }
   ],
   "drop": [],
@@ -13725,7 +14653,8 @@
    "reach": 4,
    "lever": 3,
    "urgency": 4
-  }
+  },
+  "estimateBasis": "برای ۲۵۰ کارگاه هدف‌گذاری شده است. اجرای واقعی و استمرار سهم بیشتری از گزینش موضوع و مدرس دارند."
  },
  {
   "page": 215,
@@ -13735,19 +14664,22 @@
     "i": 0,
     "rel": "direct",
     "type": "promotion",
-    "impact": null
+    "impact": null,
+    "impactEstimate": 5
    },
    {
     "i": 1,
     "rel": "direct",
     "type": "operation",
-    "impact": null
+    "impact": null,
+    "impactEstimate": 4
    },
    {
     "i": 2,
     "rel": "direct",
     "type": "promotion",
-    "impact": null
+    "impact": null,
+    "impactEstimate": 5
    }
   ],
   "remaining": [
@@ -13755,13 +14687,15 @@
     "i": 0,
     "rel": "direct",
     "type": "investment",
-    "impact": null
+    "impact": null,
+    "impactEstimate": 6
    },
    {
     "i": 1,
     "rel": "enabling",
     "type": "promotion",
-    "impact": null
+    "impact": null,
+    "impactEstimate": 4
    }
   ],
   "drop": [],
@@ -13812,7 +14746,8 @@
    "reach": 3,
    "lever": 3,
    "urgency": 3
-  }
+  },
+  "estimateBasis": "هدف اجرای ۷۵ طرح نشاط‌افزایی است. فعالیت‌های استمرارپذیر و دسترسی محلی وزن بیشتری دارند."
  },
  {
   "page": 216,
@@ -13822,25 +14757,29 @@
     "i": 0,
     "rel": "direct",
     "type": "investment",
-    "impact": null
+    "impact": null,
+    "impactEstimate": 12
    },
    {
     "i": 1,
     "rel": "direct",
     "type": "investment",
-    "impact": null
+    "impact": null,
+    "impactEstimate": 45
    },
    {
     "i": 2,
     "rel": "enabling",
     "type": "capacity",
-    "impact": null
+    "impact": null,
+    "impactEstimate": 4
    },
    {
     "i": 3,
     "rel": "direct",
     "type": "investment",
-    "impact": null
+    "impact": null,
+    "impactEstimate": 1
    }
   ],
   "remaining": [
@@ -13848,19 +14787,22 @@
     "i": 0,
     "rel": "enabling",
     "type": "investment",
-    "impact": null
+    "impact": null,
+    "impactEstimate": 8
    },
    {
     "i": 1,
     "rel": "direct",
     "type": "investment",
-    "impact": null
+    "impact": null,
+    "impactEstimate": 20
    },
    {
     "i": 2,
     "rel": "direct",
     "type": "investment",
-    "impact": null
+    "impact": null,
+    "impactEstimate": 1
    }
   ],
   "drop": [],
@@ -13911,7 +14853,8 @@
    "reach": 4,
    "lever": 4,
    "urgency": 5
-  }
+  },
+  "estimateBasis": "فعال‌ماندن مرکز تخصصی معیار است. راه‌اندازی حقیقی مرکز از آموزش نیرو و خدمات جانبی متمایز شده است."
  },
  {
   "page": 217,
@@ -13921,13 +14864,15 @@
     "i": 0,
     "rel": "direct",
     "type": "promotion",
-    "impact": null
+    "impact": null,
+    "impactEstimate": 17
    },
    {
     "i": 1,
     "rel": "direct",
     "type": "promotion",
-    "impact": null
+    "impact": null,
+    "impactEstimate": 12
    }
   ],
   "remaining": [
@@ -13935,7 +14880,8 @@
     "i": 0,
     "rel": "direct",
     "type": "promotion",
-    "impact": null
+    "impact": null,
+    "impactEstimate": 24
    }
   ],
   "drop": [],
@@ -13986,7 +14932,8 @@
    "reach": 3,
    "lever": 3,
    "urgency": 2
-  }
+  },
+  "estimateBasis": "برآورد نسبت به پنجاه جشنواره است. جشنواره‌ها و برنامه‌های محلی مشترک فقط بخشی از کل عملکرد را توضیح می‌دهند."
  },
  {
   "page": 218,
@@ -13996,19 +14943,22 @@
     "i": 0,
     "rel": "direct",
     "type": "promotion",
-    "impact": null
+    "impact": null,
+    "impactEstimate": 1
    },
    {
     "i": 1,
     "rel": "direct",
     "type": "promotion",
-    "impact": null
+    "impact": null,
+    "impactEstimate": 2
    },
    {
     "i": 2,
     "rel": "weak",
     "type": "promotion",
-    "impact": null
+    "impact": null,
+    "impactEstimate": 4
    }
   ],
   "remaining": [
@@ -14016,25 +14966,29 @@
     "i": 0,
     "rel": "direct",
     "type": "promotion",
-    "impact": null
+    "impact": null,
+    "impactEstimate": 3
    },
    {
     "i": 1,
     "rel": "enabling",
     "type": "promotion",
-    "impact": null
+    "impact": null,
+    "impactEstimate": 5
    },
    {
     "i": 2,
     "rel": "direct",
     "type": "promotion",
-    "impact": null
+    "impact": null,
+    "impactEstimate": 7
    },
    {
     "i": 3,
     "rel": "direct",
     "type": "promotion",
-    "impact": null
+    "impact": null,
+    "impactEstimate": 3
    }
   ],
   "drop": [],
@@ -14085,7 +15039,8 @@
    "reach": 3,
    "lever": 3,
    "urgency": 2
-  }
+  },
+  "estimateBasis": "تعداد شخصیت‌های تکریم‌شده مبناست. رویداد اختصاصی و مستند مشخص بیش از تبلیغ عمومی وزن دارند."
  },
  {
   "page": 219,
@@ -14095,13 +15050,15 @@
     "i": 0,
     "rel": "direct",
     "type": "investment",
-    "impact": null
+    "impact": null,
+    "impactEstimate": 18
    },
    {
     "i": 1,
     "rel": "direct",
     "type": "investment",
-    "impact": null
+    "impact": null,
+    "impactEstimate": 18
    }
   ],
   "remaining": [
@@ -14109,7 +15066,8 @@
     "i": 0,
     "rel": "enabling",
     "type": "planning",
-    "impact": null
+    "impact": null,
+    "impactEstimate": 3
    }
   ],
   "drop": [
@@ -14167,7 +15125,8 @@
    "reach": 3,
    "lever": 3,
    "urgency": 2
-  }
+  },
+  "estimateBasis": "هر پارک کامل یک‌پنجم هدف است. برای هر دو پارک، دوام بهره‌برداری تا افق برنامه فرض شده است."
  },
  {
   "page": 220,
@@ -14177,13 +15136,15 @@
     "i": 0,
     "rel": "enabling",
     "type": "planning",
-    "impact": null
+    "impact": null,
+    "impactEstimate": 4
    },
    {
     "i": 1,
     "rel": "direct",
     "type": "promotion",
-    "impact": null
+    "impact": null,
+    "impactEstimate": 20
    }
   ],
   "remaining": [
@@ -14191,7 +15152,8 @@
     "i": 0,
     "rel": "weak",
     "type": "promotion",
-    "impact": null
+    "impact": null,
+    "impactEstimate": 12
    }
   ],
   "drop": [
@@ -14249,7 +15211,8 @@
    "reach": 3,
    "lever": 3,
    "urgency": 3
-  }
+  },
+  "estimateBasis": "ده رویداد هدف است. طراحی بدون اجرا سهم کمتری از جشنواره برگزارشده می‌گیرد."
  },
  {
   "page": 221,
@@ -14259,7 +15222,8 @@
     "i": 0,
     "rel": "direct",
     "type": "promotion",
-    "impact": null
+    "impact": null,
+    "impactEstimate": 10
    }
   ],
   "remaining": [
@@ -14267,7 +15231,8 @@
     "i": 0,
     "rel": "weak",
     "type": "coordination",
-    "impact": null
+    "impact": null,
+    "impactEstimate": 3
    }
   ],
   "drop": [
@@ -14325,7 +15290,8 @@
    "reach": 3,
    "lever": 3,
    "urgency": 2
-  }
+  },
+  "estimateBasis": "تنها بخشی از کارگاه برگزارشده در قالب معیار رویداد استعدادیابی است. کارگروه سهم زمینه‌سازی دارد."
  },
  {
   "page": 222,
@@ -14335,25 +15301,29 @@
     "i": 0,
     "rel": "enabling",
     "type": "planning",
-    "impact": null
+    "impact": null,
+    "impactEstimate": 6
    },
    {
     "i": 1,
     "rel": "enabling",
     "type": "planning",
-    "impact": null
+    "impact": null,
+    "impactEstimate": 8
    },
    {
     "i": 2,
     "rel": "enabling",
     "type": "planning",
-    "impact": null
+    "impact": null,
+    "impactEstimate": 14
    },
    {
     "i": 3,
     "rel": "direct",
     "type": "coordination",
-    "impact": null
+    "impact": null,
+    "impactEstimate": 28
    }
   ],
   "remaining": [
@@ -14361,13 +15331,15 @@
     "i": 0,
     "rel": "direct",
     "type": "coordination",
-    "impact": null
+    "impact": null,
+    "impactEstimate": 10
    },
    {
     "i": 1,
     "rel": "direct",
     "type": "operation",
-    "impact": null
+    "impact": null,
+    "impactEstimate": 18
    }
   ],
   "drop": [],
@@ -14418,7 +15390,8 @@
    "reach": 3,
    "lever": 4,
    "urgency": 3
-  }
+  },
+  "estimateBasis": "هدف یک خوشه فعال است. راهبری و اجرای برنامه، بیش از مطالعه مقدماتی در دوام خوشه اثر دارند."
  },
  {
   "page": 223,
@@ -14428,13 +15401,15 @@
     "i": 0,
     "rel": "direct",
     "type": "planning",
-    "impact": null
+    "impact": null,
+    "impactEstimate": 30
    },
    {
     "i": 1,
     "rel": "enabling",
     "type": "finance",
-    "impact": null
+    "impact": null,
+    "impactEstimate": 3
    }
   ],
   "remaining": [
@@ -14442,19 +15417,22 @@
     "i": 0,
     "rel": "enabling",
     "type": "regulation",
-    "impact": null
+    "impact": null,
+    "impactEstimate": 12
    },
    {
     "i": 1,
     "rel": "weak",
     "type": "planning",
-    "impact": null
+    "impact": null,
+    "impactEstimate": 2
    },
    {
     "i": 2,
     "rel": "enabling",
     "type": "investment",
-    "impact": null
+    "impact": null,
+    "impactEstimate": 14
    }
   ],
   "drop": [
@@ -14512,7 +15490,8 @@
    "reach": 3,
    "lever": 3,
    "urgency": 3
-  }
+  },
+  "estimateBasis": "ارزیابی به استقرار ژئوپارک در افق برنامه مربوط است. مطالعه فاز اول و زیرساخت بهره‌برداری نقش‌های جداگانه دارند."
  },
  {
   "page": 224,
@@ -14530,13 +15509,15 @@
     "i": 0,
     "rel": "enabling",
     "type": "regulation",
-    "impact": null
+    "impact": null,
+    "impactEstimate": 6
    },
    {
     "i": 1,
     "rel": "enabling",
     "type": "finance",
-    "impact": null
+    "impact": null,
+    "impactEstimate": 13
    }
   ],
   "drop": [],
@@ -14587,7 +15568,8 @@
    "reach": 2,
    "lever": 3,
    "urgency": 2
-  }
+  },
+  "estimateBasis": "نزدیک‌شدن هتل به بهره‌برداری به حل مشکل مجوز و تأمین هزینه باقی‌مانده وابسته است."
  },
  {
   "page": 226,
@@ -14597,7 +15579,8 @@
     "i": 0,
     "rel": "direct",
     "type": "investment",
-    "impact": null
+    "impact": null,
+    "impactEstimate": 28
    }
   ],
   "remaining": [
@@ -14605,7 +15588,8 @@
     "i": 0,
     "rel": "enabling",
     "type": "finance",
-    "impact": null
+    "impact": null,
+    "impactEstimate": 12
    }
   ],
   "drop": [],
@@ -14656,7 +15640,8 @@
    "reach": 2,
    "lever": 3,
    "urgency": 2
-  }
+  },
+  "estimateBasis": "بخش آماده فقط بخشی از ظرفیت هتل هدف را می‌پوشاند. تأمین مالی می‌تواند کسری پیشرفت را کاهش دهد."
  },
  {
   "page": 227,
@@ -14666,13 +15651,15 @@
     "i": 0,
     "rel": "direct",
     "type": "investment",
-    "impact": null
+    "impact": null,
+    "impactEstimate": 20
    },
    {
     "i": 1,
     "rel": "enabling",
     "type": "coordination",
-    "impact": null
+    "impact": null,
+    "impactEstimate": 2
    }
   ],
   "remaining": [
@@ -14680,25 +15667,29 @@
     "i": 0,
     "rel": "enabling",
     "type": "finance",
-    "impact": null
+    "impact": null,
+    "impactEstimate": 8
    },
    {
     "i": 1,
     "rel": "enabling",
     "type": "finance",
-    "impact": null
+    "impact": null,
+    "impactEstimate": 6
    },
    {
     "i": 2,
     "rel": "enabling",
     "type": "finance",
-    "impact": null
+    "impact": null,
+    "impactEstimate": 4
    },
    {
     "i": 3,
     "rel": "enabling",
     "type": "finance",
-    "impact": null
+    "impact": null,
+    "impactEstimate": 7
    }
   ],
   "drop": [
@@ -14775,7 +15766,8 @@
    "reach": 3,
    "lever": 3,
    "urgency": 4
-  }
+  },
+  "estimateBasis": "در فاز پایانی موزه، مرمت و تأمین اعتبار قطعی اثر بیشتری از مکاتبه دارند. منابع جایگزین را نباید جمع زد."
  },
  {
   "page": 228,
@@ -14785,7 +15777,8 @@
     "i": 0,
     "rel": "direct",
     "type": "investment",
-    "impact": null
+    "impact": null,
+    "impactEstimate": 62
    }
   ],
   "remaining": [
@@ -14793,13 +15786,15 @@
     "i": 0,
     "rel": "enabling",
     "type": "finance",
-    "impact": null
+    "impact": null,
+    "impactEstimate": 12
    },
    {
     "i": 1,
     "rel": "enabling",
     "type": "regulation",
-    "impact": null
+    "impact": null,
+    "impactEstimate": 4
    }
   ],
   "drop": [],
@@ -14850,7 +15845,8 @@
    "reach": 2,
    "lever": 3,
    "urgency": 2
-  }
+  },
+  "estimateBasis": "ساختمان پیش رفته است. تجهیز و پروانه بهره‌برداری برای تحقق بخش باقی‌مانده ضروری‌اند."
  },
  {
   "page": 229,
@@ -14860,7 +15856,8 @@
     "i": 0,
     "rel": "weak",
     "type": "finance",
-    "impact": null
+    "impact": null,
+    "impactEstimate": 0
    }
   ],
   "remaining": [
@@ -14868,13 +15865,15 @@
     "i": 0,
     "rel": "enabling",
     "type": "finance",
-    "impact": null
+    "impact": null,
+    "impactEstimate": 16
    },
    {
     "i": 1,
     "rel": "enabling",
     "type": "finance",
-    "impact": null
+    "impact": null,
+    "impactEstimate": 3
    }
   ],
   "drop": [],
@@ -14925,7 +15924,8 @@
    "reach": 2,
    "lever": 3,
    "urgency": 2
-  }
+  },
+  "estimateBasis": "شرح مشکل نقدینگی خروجی افزوده ایجاد نمی‌کند. اثر دریافت تسهیلات به هزینه‌کرد برای تکمیل هتل وابسته است."
  },
  {
   "page": 230,
@@ -14947,7 +15947,8 @@
     "i": 2,
     "rel": "weak",
     "type": "coordination",
-    "impact": null
+    "impact": null,
+    "impactEstimate": 0
    }
   ],
   "remaining": [
@@ -14955,19 +15956,22 @@
     "i": 0,
     "rel": "weak",
     "type": "promotion",
-    "impact": null
+    "impact": null,
+    "impactEstimate": 0
    },
    {
     "i": 1,
     "rel": "weak",
     "type": "promotion",
-    "impact": null
+    "impact": null,
+    "impactEstimate": 0
    },
    {
     "i": 2,
     "rel": "enabling",
     "type": "investment",
-    "impact": null
+    "impact": null,
+    "impactEstimate": 1
    }
   ],
   "drop": [
@@ -15025,7 +16029,8 @@
    "reach": 3,
    "lever": 3,
    "urgency": 2
-  }
+  },
+  "estimateBasis": "موزه افتتاح شده است. فعالیت ترویجی افتتاح دیگری ایجاد نمی‌کند و بهبود زیرساخت فقط اثر کوچکی در دوام بهره‌برداری دارد."
  },
  {
   "page": 231,
@@ -15043,13 +16048,15 @@
     "i": 0,
     "rel": "enabling",
     "type": "finance",
-    "impact": null
+    "impact": null,
+    "impactEstimate": 12
    },
    {
     "i": 1,
     "rel": "direct",
     "type": "investment",
-    "impact": null
+    "impact": null,
+    "impactEstimate": 18
    }
   ],
   "drop": [],
@@ -15100,7 +16107,8 @@
    "reach": 2,
    "lever": 3,
    "urgency": 2
-  }
+  },
+  "estimateBasis": "اثر تکمیل فاز اول به سهم آن از کل پروژه و اثر تأمین مالی به رفع مانع اجرا محدود شده است."
  },
  {
   "page": 232,
@@ -15110,7 +16118,8 @@
     "i": 0,
     "rel": "direct",
     "type": "operation",
-    "impact": null
+    "impact": null,
+    "impactEstimate": 16
    }
   ],
   "remaining": [
@@ -15118,7 +16127,8 @@
     "i": 0,
     "rel": "enabling",
     "type": "finance",
-    "impact": null
+    "impact": null,
+    "impactEstimate": 12
    }
   ],
   "drop": [],
@@ -15169,7 +16179,8 @@
    "reach": 3,
    "lever": 4,
    "urgency": 3
-  }
+  },
+  "estimateBasis": "پایداری مقصد پروازی تا ۱۴۰۷ مهم است. چند پرواز موردی معادل برقراری کامل یک مقصد فرض نشده‌اند."
  },
  {
   "page": 233,
@@ -15179,7 +16190,8 @@
     "i": 0,
     "rel": "enabling",
     "type": "planning",
-    "impact": null
+    "impact": null,
+    "impactEstimate": 7
    }
   ],
   "remaining": [
@@ -15187,19 +16199,22 @@
     "i": 0,
     "rel": "enabling",
     "type": "finance",
-    "impact": null
+    "impact": null,
+    "impactEstimate": 18
    },
    {
     "i": 1,
     "rel": "enabling",
     "type": "coordination",
-    "impact": null
+    "impact": null,
+    "impactEstimate": 7
    },
    {
     "i": 2,
     "rel": "enabling",
     "type": "planning",
-    "impact": null
+    "impact": null,
+    "impactEstimate": 12
    }
   ],
   "drop": [],
@@ -15250,7 +16265,8 @@
    "reach": 3,
    "lever": 3,
    "urgency": 4
-  }
+  },
+  "estimateBasis": "پرونده آماده، رفع معارض و تصویب بین‌المللی مراحل جداگانه‌اند. مستندسازی به تنهایی ثبت نهایی ایجاد نمی‌کند."
  },
  {
   "page": 235,
@@ -15260,13 +16276,15 @@
     "i": 0,
     "rel": "enabling",
     "type": "planning",
-    "impact": null
+    "impact": null,
+    "impactEstimate": 3
    },
    {
     "i": 1,
     "rel": "direct",
     "type": "investment",
-    "impact": null
+    "impact": null,
+    "impactEstimate": 32
    }
   ],
   "remaining": [
@@ -15274,19 +16292,22 @@
     "i": 0,
     "rel": "enabling",
     "type": "finance",
-    "impact": null
+    "impact": null,
+    "impactEstimate": 12
    },
    {
     "i": 1,
     "rel": "enabling",
     "type": "planning",
-    "impact": null
+    "impact": null,
+    "impactEstimate": 3
    },
    {
     "i": 2,
     "rel": "enabling",
     "type": "regulation",
-    "impact": null
+    "impact": null,
+    "impactEstimate": 8
    }
   ],
   "drop": [],
@@ -15337,7 +16358,8 @@
    "reach": 4,
    "lever": 4,
    "urgency": 4
-  }
+  },
+  "estimateBasis": "معیار ۵۵۵ بنای مرمت‌شده است. عملیات انجام‌شده سهمی بیشتر از تعیین اولویت یا تخصیص نیرو می‌گیرد."
  },
  {
   "page": 236,
@@ -15355,19 +16377,22 @@
     "i": 0,
     "rel": "enabling",
     "type": "finance",
-    "impact": null
+    "impact": null,
+    "impactEstimate": 12
    },
    {
     "i": 1,
     "rel": "enabling",
     "type": "coordination",
-    "impact": null
+    "impact": null,
+    "impactEstimate": 5
    },
    {
     "i": 2,
     "rel": "enabling",
     "type": "finance",
-    "impact": null
+    "impact": null,
+    "impactEstimate": 10
    }
   ],
   "drop": [],
@@ -15418,7 +16443,8 @@
    "reach": 2,
    "lever": 3,
    "urgency": 2
-  }
+  },
+  "estimateBasis": "هدف حضور مؤثر سالانه است. برآورد مربوط به تأمین امکان تکرار آن در ۱۴۰۷ است."
  },
  {
   "page": 237,
@@ -15428,19 +16454,22 @@
     "i": 0,
     "rel": "direct",
     "type": "promotion",
-    "impact": null
+    "impact": null,
+    "impactEstimate": 53
    },
    {
     "i": 1,
     "rel": "direct",
     "type": "promotion",
-    "impact": null
+    "impact": null,
+    "impactEstimate": 28
    },
    {
     "i": 2,
     "rel": "direct",
     "type": "promotion",
-    "impact": null
+    "impact": null,
+    "impactEstimate": 8
    }
   ],
   "remaining": [
@@ -15448,7 +16477,8 @@
     "i": 0,
     "rel": "enabling",
     "type": "finance",
-    "impact": null
+    "impact": null,
+    "impactEstimate": 12
    }
   ],
   "drop": [],
@@ -15499,7 +16529,8 @@
    "reach": 3,
    "lever": 3,
    "urgency": 2
-  }
+  },
+  "estimateBasis": "فهرست گروه‌ها با شرح تورهای برگزارشده هم‌پوشانی دارد. برای فهرست تکراری سهم افزوده محدودی منظور شده است."
  },
  {
   "page": 239,
@@ -15509,7 +16540,8 @@
     "i": 0,
     "rel": "enabling",
     "type": "planning",
-    "impact": null
+    "impact": null,
+    "impactEstimate": 6
    }
   ],
   "remaining": [
@@ -15517,31 +16549,36 @@
     "i": 0,
     "rel": "enabling",
     "type": "finance",
-    "impact": null
+    "impact": null,
+    "impactEstimate": 8
    },
    {
     "i": 1,
     "rel": "enabling",
     "type": "coordination",
-    "impact": null
+    "impact": null,
+    "impactEstimate": 5
    },
    {
     "i": 2,
     "rel": "weak",
     "type": "capacity",
-    "impact": null
+    "impact": null,
+    "impactEstimate": 4
    },
    {
     "i": 3,
     "rel": "enabling",
     "type": "coordination",
-    "impact": null
+    "impact": null,
+    "impactEstimate": 3
    },
    {
     "i": 4,
     "rel": "weak",
     "type": "coordination",
-    "impact": null
+    "impact": null,
+    "impactEstimate": 3
    }
   ],
   "drop": [
@@ -15605,7 +16642,8 @@
    "reach": 3,
    "lever": 3,
    "urgency": 3
-  }
+  },
+  "estimateBasis": "هدف یازده بسته سفر است. تعریف چهار مسیر هنوز معادل تحویل بسته هر شهرستان نیست."
  },
  {
   "page": 240,
@@ -15621,7 +16659,8 @@
     "i": 1,
     "rel": "enabling",
     "type": "capacity",
-    "impact": null
+    "impact": null,
+    "impactEstimate": 2
    }
   ],
   "remaining": [
@@ -15629,13 +16668,15 @@
     "i": 0,
     "rel": "enabling",
     "type": "finance",
-    "impact": null
+    "impact": null,
+    "impactEstimate": 8
    },
    {
     "i": 1,
     "rel": "enabling",
     "type": "coordination",
-    "impact": null
+    "impact": null,
+    "impactEstimate": 5
    }
   ],
   "drop": [],
@@ -15686,7 +16727,8 @@
    "reach": 3,
    "lever": 3,
    "urgency": 3
-  }
+  },
+  "estimateBasis": "اعتبار مشروط به وصول و اجراست. سهم آموزش واقعی با مقیاس ۱۹۰۰ نفر سنجیده شده است."
  },
  {
   "page": 241,
@@ -15696,7 +16738,8 @@
     "i": 0,
     "rel": "direct",
     "type": "promotion",
-    "impact": null
+    "impact": null,
+    "impactEstimate": 36
    }
   ],
   "remaining": [
@@ -15704,13 +16747,15 @@
     "i": 0,
     "rel": "enabling",
     "type": "monitoring",
-    "impact": null
+    "impact": null,
+    "impactEstimate": 5
    },
    {
     "i": 1,
     "rel": "enabling",
     "type": "finance",
-    "impact": null
+    "impact": null,
+    "impactEstimate": 10
    }
   ],
   "drop": [],
@@ -15761,7 +16806,8 @@
    "reach": 4,
    "lever": 3,
    "urgency": 3
-  }
+  },
+  "estimateBasis": "تکرار واقعی ۲۸ رویداد سالانه در برابر هدف کل سنجیده می‌شود. رویدادهای سایر دستگاه‌ها جداگانه منتسب نشده‌اند."
  },
  {
   "page": 242,
@@ -15771,13 +16817,15 @@
     "i": 0,
     "rel": "enabling",
     "type": "finance",
-    "impact": null
+    "impact": null,
+    "impactEstimate": 2
    },
    {
     "i": 1,
     "rel": "direct",
     "type": "investment",
-    "impact": null
+    "impact": null,
+    "impactEstimate": 18
    }
   ],
   "remaining": [
@@ -15785,19 +16833,22 @@
     "i": 0,
     "rel": "enabling",
     "type": "finance",
-    "impact": null
+    "impact": null,
+    "impactEstimate": 12
    },
    {
     "i": 1,
     "rel": "direct",
     "type": "investment",
-    "impact": null
+    "impact": null,
+    "impactEstimate": 30
    },
    {
     "i": 2,
     "rel": "direct",
     "type": "investment",
-    "impact": null
+    "impact": null,
+    "impactEstimate": 7
    }
   ],
   "drop": [
@@ -15855,7 +16906,8 @@
    "reach": 3,
    "lever": 3,
    "urgency": 3
-  }
+  },
+  "estimateBasis": "مبنا پیشرفت افزوده و بهره‌برداری فاز نخست است. سهم سرمایه‌گذار و سالن همایش با پیشرفت کلی هم‌پوشانی دارد."
  },
  {
   "page": 243,
@@ -15865,7 +16917,8 @@
     "i": 0,
     "rel": "direct",
     "type": "planning",
-    "impact": null
+    "impact": null,
+    "impactEstimate": 24
    }
   ],
   "remaining": [
@@ -15873,25 +16926,29 @@
     "i": 0,
     "rel": "direct",
     "type": "planning",
-    "impact": null
+    "impact": null,
+    "impactEstimate": 16
    },
    {
     "i": 1,
     "rel": "enabling",
     "type": "coordination",
-    "impact": null
+    "impact": null,
+    "impactEstimate": 4
    },
    {
     "i": 2,
     "rel": "enabling",
     "type": "finance",
-    "impact": null
+    "impact": null,
+    "impactEstimate": 8
    },
    {
     "i": 3,
     "rel": "enabling",
     "type": "operation",
-    "impact": null
+    "impact": null,
+    "impactEstimate": 5
    }
   ],
   "drop": [
@@ -15949,7 +17006,8 @@
    "reach": 3,
    "lever": 3,
    "urgency": 3
-  }
+  },
+  "estimateBasis": "هدف استقرار ژئوپارک است. تکمیل مطالعه و مجوز شرط گذار به اجراست و پیمان مطالعه معادل تکمیل سایت نیست."
  },
  {
   "page": 244,
@@ -15959,7 +17017,8 @@
     "i": 0,
     "rel": "enabling",
     "type": "regulation",
-    "impact": null
+    "impact": null,
+    "impactEstimate": 9
    }
   ],
   "remaining": [
@@ -15967,19 +17026,22 @@
     "i": 0,
     "rel": "enabling",
     "type": "finance",
-    "impact": null
+    "impact": null,
+    "impactEstimate": 10
    },
    {
     "i": 1,
     "rel": "enabling",
     "type": "operation",
-    "impact": null
+    "impact": null,
+    "impactEstimate": 5
    },
    {
     "i": 2,
     "rel": "enabling",
     "type": "finance",
-    "impact": null
+    "impact": null,
+    "impactEstimate": 7
    }
   ],
   "drop": [
@@ -16037,7 +17099,8 @@
    "reach": 2,
    "lever": 3,
    "urgency": 2
-  }
+  },
+  "estimateBasis": "اثر واگذاری و مجوز به تکمیل موزه وابسته است. منابع مختلف ممکن است یک نیاز مالی مشترک را پوشش دهند."
  },
  {
   "page": 246,
@@ -16047,7 +17110,8 @@
     "i": 0,
     "rel": "direct",
     "type": "finance",
-    "impact": null
+    "impact": null,
+    "impactEstimate": 6
    }
   ],
   "remaining": [
@@ -16055,13 +17119,15 @@
     "i": 0,
     "rel": "enabling",
     "type": "capacity",
-    "impact": null
+    "impact": null,
+    "impactEstimate": 12
    },
    {
     "i": 1,
     "rel": "enabling",
     "type": "finance",
-    "impact": null
+    "impact": null,
+    "impactEstimate": 10
    }
   ],
   "drop": [],
@@ -16112,7 +17178,8 @@
    "reach": 3,
    "lever": 3,
    "urgency": 2
-  }
+  },
+  "estimateBasis": "مطالعه و تقویم تدوین پیش‌نیاز تولید مجموعه نهایی‌اند. تأمین منابع به شرط رسیدن به تدوین و چاپ اثر دارد."
  },
  {
   "page": 247,
@@ -16122,43 +17189,50 @@
     "i": 0,
     "rel": "enabling",
     "type": "promotion",
-    "impact": null
+    "impact": null,
+    "impactEstimate": 5
    },
    {
     "i": 1,
     "rel": "enabling",
     "type": "promotion",
-    "impact": null
+    "impact": null,
+    "impactEstimate": 2
    },
    {
     "i": 2,
     "rel": "weak",
     "type": "promotion",
-    "impact": null
+    "impact": null,
+    "impactEstimate": 4
    },
    {
     "i": 3,
     "rel": "enabling",
     "type": "regulation",
-    "impact": null
+    "impact": null,
+    "impactEstimate": 3
    },
    {
     "i": 4,
     "rel": "weak",
     "type": "capacity",
-    "impact": null
+    "impact": null,
+    "impactEstimate": 3
    },
    {
     "i": 5,
     "rel": "weak",
     "type": "operation",
-    "impact": null
+    "impact": null,
+    "impactEstimate": 4
    },
    {
     "i": 6,
     "rel": "weak",
     "type": "promotion",
-    "impact": null
+    "impact": null,
+    "impactEstimate": 3
    }
   ],
   "remaining": [
@@ -16166,19 +17240,22 @@
     "i": 0,
     "rel": "enabling",
     "type": "planning",
-    "impact": null
+    "impact": null,
+    "impactEstimate": 2
    },
    {
     "i": 1,
     "rel": "enabling",
     "type": "planning",
-    "impact": null
+    "impact": null,
+    "impactEstimate": 5
    },
    {
     "i": 2,
     "rel": "enabling",
     "type": "capacity",
-    "impact": null
+    "impact": null,
+    "impactEstimate": 3
    }
   ],
   "drop": [
@@ -16236,7 +17313,8 @@
    "reach": 4,
    "lever": 4,
    "urgency": 3
-  }
+  },
+  "estimateBasis": "ثبت شهر یا نشان اصالت الزاماً برند محصول نیست. سهم‌ها به تبدیل این اعتبار و آموزش به برند قابل استفاده مربوط‌اند."
  },
  {
   "page": 249,

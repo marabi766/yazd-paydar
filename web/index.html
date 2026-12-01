@@ -488,7 +488,7 @@ function hideSplash(now) {
 document.getElementById("splash")?.addEventListener("click", () => hideSplash(true));
 addEventListener("keydown", (e) => { if (document.getElementById("splash") && !document.getElementById("splash").classList.contains("done")) hideSplash(true); }, { once: true });
 // Release number and date, shown at the foot of every page. Raise it with every change that is published.
-const APP_VERSION = { n: "2.8", date: "۱۴۰۵/۰۹/۱۰" };
+const APP_VERSION = { n: "2.9", date: "۱۴۰۵/۰۹/۱۰" };
 /* ================= helpers ================= */
 const NF = new Intl.NumberFormat("fa-IR", { maximumFractionDigits: 1 });
 const weightFormat = new Intl.NumberFormat("fa-IR", { maximumFractionDigits: 3 });
@@ -1028,8 +1028,14 @@ const XLSX = {
     download(makeXlsx("فاصله تا هدف ۱۴۰۷", H, R), "yazd-paydar-gap-1407.xlsx");
   },
   actions(list) {
-    const H = ["شماره", "صفحه", "پروژه", "دستگاه متولی", "نوع", "اقدام", "ارتباط با هدف", "نوع اقدام", "اثر بر هدف ۱۴۰۷ (واحد درصد)", "توضیح ارزیابی کاربرگ", "برچسب دستی", "یادداشت دستی", "توضیح اثر اقدام"];
-    const R = []; list.forEach((s) => ["done", "remaining"].forEach((kind) => s[kind].forEach((t, i) => { const l = label(s, kind, i); if (!l) return; R.push([code(s), s.page, s.title, s.agency, kind === "done" ? "انجام‌شده" : "باقی‌مانده", t, RL[l.rel]?.label || "", ATYPE[l.type] || "", n2(l.impact), s.assess.summary, l.manual ? "بله" : "", l.note || "", (!l.manual && l.impactBasis) || impactDescription(l)]); })));
+    const H = ["شماره", "صفحه", "پروژه", "دستگاه متولی", "نوع", "اقدام", "ارتباط با هدف", "نوع اقدام", "اثر بر هدف ۱۴۰۷ (واحد درصد)", "توضیح ارزیابی کاربرگ", "برچسب دستی", "یادداشت دستی", "توضیح اثر اقدام", "اثر بر مبنای گزارش (واحد درصد)", "برآورد کدکس (واحد درصد)", "برآورد دستی (واحد درصد)", "منبع عدد نمایش‌داده‌شده"];
+    const R = actionStats(list).map(({ s, kind, t, l }) => {
+      const original = l.machine || l, effect = actionEffect(l);
+      return [code(s), s.page, s.title, s.agency, kind === "done" ? "انجام‌شده" : "باقی‌مانده", t,
+        RL[l.rel]?.label || "", ATYPE[l.type] || "", n2(effect.value), s.assess.summary, l.manual ? "بله" : "", l.note || "",
+        original.impactBasis || (original.impactEstimate != null ? s.assess.estimateBasis : "") || "",
+        n2(original.impact), n2(original.impactEstimate), effect.source === "manual" ? n2(effect.value) : "", impactSources[effect.source]];
+    });
     download(makeXlsx("ارزیابی اقدام‌ها", H, R), "yazd-paydar-actions.xlsx");
   },
   scenario(list) {
@@ -1697,36 +1703,30 @@ function vGuide() {
     ${li(["<b>هدف سطحی</b>، مانند «از ۵۸۹ به ۸۰۰ شرکت» یا «جذب سالانه…»: با آخرین عدد سنجیده می‌شود. «پیموده‌شده» یعنی چه سهمی از فاصلهٔ سال پایه تا هدف طی شده است.", "<b>هدف انباشتی</b>، مانند «برقراری ۲۶۰ هزار نقطه» یا هدفی که هر سال یکسان است: جمع کار انجام‌شده با جمع هدف‌های سالانه سنجیده می‌شود.", "جهت هدف از متن عنوان گرفته می‌شود: «کاهش» یعنی هدف رو به پایین است و بقیه رو به بالا."])}
     <div class="tbl-wrap" style="margin-top:8px"><table class="numtable"><thead><tr><th>وضعیت مسیر</th><th>معنی</th></tr></thead><tbody>${GAP.map((g) => `<tr><td>${gpill(g.k)}</td><td style="white-space:normal;text-align:right">${esc(g.long.split(": ")[1] || g.long)}</td></tr>`).join("")}</tbody></table></div>
     <p class="note">این برآورد ساده و خطی است و فرض می‌کند روند تا امروز ادامه پیدا کند. برای کاربرگ‌هایی که فقط یک عدد عملکرد دارند، سرعت قابل سنجش نیست.</p>`)}
-  ${sec("assess", "ارزیابی اقدام‌ها", `<p>کدکس ارتباط اقدام‌ها با شاخص و وزن هر کاربرگ را از روی متن گزارش ارزیابی کرده است.</p>${li(["<b>ارتباط با هدف</b> در پنج گروه مستقیم، زمینه‌ساز، ضعیف، بی‌ارتباط و خلاف هدف ثبت شده است.", "<b>اثر عددی</b> سهم اقدام از هدف یا فاصله تا هدف است. برای اقدام باقی‌مانده، عدد مشروط به اجرای کامل آن است. خط تیره یعنی شواهد برای برآورد عددی کافی نبوده است. صفر یعنی اثر افزایشی صفر ارزیابی شده است."])}<p>برای همین هر برچسب را می‌توانید در پنجرهٔ کاربرگ با زدن روی آن دستی عوض کنید. برچسب دستی در همین مرورگر می‌ماند و در صفحهٔ «${go("assess", "ارزیابی اقدام‌ها")}» می‌توانید فایلش را بگیرید یا وارد کنید.</p>`)}
+  ${sec("assess", "ارزیابی اقدام‌ها", `<p>کدکس ارتباط اقدام‌ها با شاخص و وزن هر کاربرگ را از روی متن گزارش ارزیابی کرده است.</p>${li(["<b>ارتباط با هدف</b> در پنج گروه مستقیم، زمینه‌ساز، ضعیف، بی‌ارتباط و خلاف هدف ثبت شده است.", "<b>اثر عددی</b> سهم اقدام از هدف یا فاصله تا هدف است. برای اقدام باقی‌مانده، عدد مشروط به اجرای کامل آن است. سهم‌های محاسبه‌شده یا منتسب بر مبنای گزارش جدا از برآوردهای کدکس برچسب دارند. برای اهداف کیفی، تحقق کامل مقصود کاربرگ معادل ۱۰۰ فرض شده است. اثرهای چند اقدام می‌توانند هم‌پوشان باشند. صفر یعنی اثر افزایشی صفر ارزیابی شده است."])}<p>برای همین هر برچسب را می‌توانید در پنجرهٔ کاربرگ با زدن روی آن دستی عوض کنید. برچسب دستی در همین مرورگر می‌ماند و در صفحهٔ «${go("assess", "ارزیابی اقدام‌ها")}» می‌توانید فایلش را بگیرید یا وارد کنید.</p>`)}
   ${sec("scen", "سناریو و وزن", `${li(["<b>روند فعلی:</b> اگر سرعت تا ۱۴۰۴ ادامه یابد، در پایان ۱۴۰۵، ۱۴۰۶ و ۱۴۰۷ چند درصد از هدف برنامه به دست می‌آید. این عدد با فرمول و از روی عددهای خود کاربرگ حساب شده است؛ فقط جایی که کاربرگ عدد ندارد یا روندش آشکارا نادرست است، با داوری برآورد شده و این در جدول نوشته شده است.", "<b>اقدامات اصلاحی:</b> برای هر پروژه دو تا پنج اقدام عملی پیشنهاد شده، با دستگاه مسئول، سال آغاز، هزینهٔ تقریبی و افزودهٔ برآوردی تا هر سال. اقدام‌هایی که باید حذف یا جایگزین شوند هم با جایگزینشان آمده‌اند.", "<b>میانگین‌ها:</b> هر پروژه در میانگین حداکثر ۱۰۰٪ به حساب می‌آید تا یک پروژهٔ پیش‌افتاده کمبود بقیه را نپوشاند.", `<b>وزن پیشنهادی:</b> هر پروژه در شش معیار از ۱ تا ۵ نمره گرفته است (${WCRIT.map(([, l]) => l).join("، ")}). وزن نسبی یعنی جمع نمره‌ها تقسیم بر میانگین همه. در صفحهٔ «${go("scenario", "سناریو و پیش‌بینی")}» می‌توانید میان «وزن برابر» و «وزن پیشنهادی» جابه‌جا شوید.`])}<p class="note">وزن‌ها از ارزیابی کدکس و سناریوهای هر کاربرگ و پیشنهادهای اصلاحی از ارزیابی پیشین کلاود هستند؛ برای تصمیم، آن‌ها را با دستگاه متولی و دادهٔ تازه بسنجید.</p>`)}
   ${sec("filters", "فیلترها", li(["ردیف فیلتر بالای صفحه همهٔ بخش‌ها را با هم محدود می‌کند: مجموعه (همه، ۲۹ هدف یا ۱۳۱ کاربرگ)، حوزه، دستگاه متولی، شهرستان، وضعیت تحقق و منبع مالی.", "هر فهرست انتخاب، کادر جست‌وجو دارد و چند گزینه را با هم می‌پذیرد. شمار کاربرگ‌های هر گزینه کنار آن آمده است.", "روی نوار یک حوزه یا دستگاه، یا روی یک شهرستان در نقشه بزنید تا داشبورد به همان مورد محدود شود.", "فیلترهای فعال زیر ردیف فیلتر دیده می‌شوند و با «×» برداشته می‌شوند. «پاک کردن همهٔ فیلترها» همه را برمی‌دارد.", "در هر جدول، با زدن عنوان ستون ترتیب ردیف‌ها عوض می‌شود. روی نماد قیف کنار سرستون بزنید، بازهٔ عددی یا متن دلخواه را وارد کنید و «تأیید» را بزنید. می‌توانید چند ستون را هم‌زمان فیلتر کنید. فیلتر ستونی فقط روی همان جدول اثر دارد.", "مرورگر فیلترهای سراسری و پوسته را به یاد می‌سپارد و دفعهٔ بعد همان‌ها را نشان می‌دهد."]))}
   ${sec("search", "جست‌وجو", `${li(["کادر جست‌وجو در عنوان‌ها، دستگاه‌ها، شهرستان‌ها، اقدام‌ها، ریسک‌ها، موانع، ملاحظات و متن کامل گزارش می‌گردد. نتیجه‌ها در سه گروه می‌آیند و با زدن هر نتیجه، کاربرگ یا همان بند گزارش باز می‌شود.", "غلط تایپی، «ی» و «ک» عربی، نیم‌فاصله، جمع و مفرد (مانند «مدارس» و «مدرسه») و صفحه‌کلید انگلیسی را خود جست‌وجو درست می‌کند.", "هم‌معنی‌ها و کوته‌نوشت‌ها هم گشته می‌شوند؛ مانند «توریست» و «گردشگر»، «AI» و «هوش مصنوعی»، یا «آبفا» و «آب و فاضلاب».", "عبارت دقیق را در گیومه بنویسید. پیش از واژه‌ای که نمی‌خواهید «-» بگذارید. برای رفتن به یک صفحه، «ص» و شمارهٔ صفحه را بنویسید."])}<p>نمونه‌ها (بزنید تا جست‌وجو شود):</p><div class="sr-ex" style="padding:0">${["تحریم", "دانشبنیان", "توریست", "مدارس", "jpvdl", '"آب شرب"', "تحریم -ارز", "ص ۴۵"].map(ex).join("")}</div>`)}
   ${sec("outputs", "اکسل، چاپ و پیوند", li(["<b>دریافت اکسل:</b> در کاوشگر، فاصله تا هدف، ریسک‌ها و کارنامهٔ دستگاه‌ها. فایل راست‌به‌چپ است، سطر عنوانش ثابت می‌ماند و ستون‌ها فیلتر دارند. در هر بخش، همان کاربرگ‌هایی که با فیلترها روی صفحه‌اند در فایل می‌آیند.", "<b>چاپ یا ذخیرهٔ پی‌دی‌اف:</b> در کارنامهٔ هر دستگاه. منو و فیلترها در چاپ پنهان می‌شوند و صفحه برای برگهٔ A4 آماده می‌شود.", "<b>پیوند:</b> دکمهٔ «پیوند» در بالای صفحه نشانی همین نما را با همهٔ فیلترهایش کپی می‌کند. هر کس آن را باز کند، همین را می‌بیند. هر کاربرگ هم نشانی جداگانه‌ای دارد که با باز کردنش در نوار نشانی دیده می‌شود."]))}
   ${sec("data", "منبع داده و محدودیت‌ها", li([`منبع: ${esc(D.meta.source)}؛ ${esc(D.meta.publisher)}، ${esc(D.meta.date)}.`, "کاربرگ‌ها از روی تصویر صفحه‌های گزارش خوانده شده‌اند و همهٔ ۱۶۰ کاربرگ یک بار دیگر خانه‌به‌خانه با گزارش مقایسه شده‌اند.", "موضوع‌بندی ریسک‌ها و موانع ماشینی است و با واژه‌های کلیدی انجام شده؛ جای داوری کارشناس را نمی‌گیرد.", "برای دو کاربرگ (صفحه‌های ۲۰۷ و ۲۰۸)، پیوست گزارش شهرستانی نام نبرده است.", `مرز شهرستان‌ها: ${esc(D.map.attribution)}`]))}
   ${sec("keys", "میان‌برها", li(["<b>/</b> رفتن به کادر جست‌وجو", "<b>↑ و ↓</b> جابه‌جایی میان نتیجه‌های جست‌وجو، و <b>Enter</b> برای باز کردن نتیجه", "<b>Esc</b> بستن کاربرگ، فهرست یا منو", "دکمهٔ پوسته در بالای صفحه میان پوستهٔ سیستم، روشن و تیره می‌چرخد.", "دکمهٔ «جمع کردن منو» پایین منو، منو را به ستونی از نمادها تبدیل می‌کند تا جای بیشتری برای داشبورد بماند. نام هر بخش با نگه‌داشتن نشانگر روی نمادش دیده می‌شود."]))}
-  ${sec("versions", "نسخه‌ها", `<p>شمارهٔ نسخه پایین هر صفحه آمده است. هر تغییر منتشرشده، این شماره را یک پله بالا می‌برد.</p>${li(["<b>۲٫۸</b> توضیح کیفی اثر اقدام‌ها و محاسبهٔ سهم فازهای قابل شمارش.", "<b>۲٫۷</b> بررسی ۴۵ کاربرگ با درصد ناقص و تکمیل مقایسه‌ها با شواهد خود گزارش.", "<b>۲٫۶</b> نمایش عملکرد تا پایان ۱۴۰۴ در برابر هدف همان دوره و هدف نهایی ۱۴۰۷، همراه با صورت و مخرج.", "<b>۲٫۵</b> تفکیک کاربرگ‌های رسیده به هدف و نمایش فاصلهٔ کاربرگ‌های زیر هدف در نمای کلی.", "<b>۲٫۴</b> شمار و فهرست اهداف کمی با تحقق پیش‌بینی‌شدهٔ بیش از ۹۰٪ تا پایان ۱۴۰۷.", "<b>۲٫۳</b> نمایش جداگانهٔ روند فعلی و اقدامات اصلاحی در کارت‌های سناریو و افزایش زمان پویانمایی آغازین.", "<b>۲٫۲</b> ارزیابی مستقل کدکس برای ارتباط و اثر اقدام‌ها و وزن کاربرگ‌ها.", "<b>۲٫۱</b> مرتب‌سازی و فیلتر ستونی در همهٔ جدول‌ها.", "<b>۲٫۰:</b> ارزیابی همهٔ اقدام‌ها (ارتباط، نوع و اثر هر اقدام، با امکان برچسب دستی)، اقدام‌های اصلاحی و جایگزین، سناریوهای ۱۴۰۵ تا ۱۴۰۷ با روند فعلی و با اقدامات اصلاحی، وزن پیشنهادی پروژه‌ها و شمارهٔ رسمی هر کاربرگ.", "<b>۱٫۱۴:</b> لوگوی رادار و پویانمایی ورود. دکمهٔ جمع کردن منو به پایین منو رفت و متن پایین منو هم تراز دوطرفه شد.", "<b>۱٫۱۳:</b> نمودار «درصد تحقق در برابر ریسک» چهار بخش نام‌دار، پویانمایی و راهنمای اندازه گرفت و برچسب‌های همهٔ نمودارها در جای درست نشستند.", "<b>۱٫۱۲:</b> منو در صفحه‌های پهن هم جمع می‌شود و انتخاب در مرورگر می‌ماند.", "<b>۱٫۱۱:</b> صفحهٔ راهنما اضافه شد.", "<b>۱٫۱۰:</b> متن‌های بلند گزارش در صفحه‌های پهن دوستونه شدند.", "<b>۱٫۹:</b> فاصله تا هدف ۱۴۰۷، کارنامهٔ دستگاه‌ها، فایل اکسل، پیوند با فیلتر، نقشهٔ واقعی استان، بازبینی کامل داده‌ها.", "<b>۱٫۸:</b> نمایش شمارهٔ نسخه.", "<b>پیش از ۱٫۸:</b> نخستین نسخهٔ هفت‌بخشی، جست‌وجوی فازی، فهرست‌های انتخاب جست‌وجوپذیر، تراز دوطرفهٔ متن‌ها و منوی سمت راست در همهٔ اندازه‌های صفحه."])}`)}
+  ${sec("versions", "نسخه‌ها", `<p>شمارهٔ نسخه پایین هر صفحه آمده است. هر تغییر منتشرشده، این شماره را یک پله بالا می‌برد.</p>${li(["<b>۲٫۹</b> برآورد جداگانهٔ کدکس برای ۹۲۱ اقدام و تفکیک منبع عددها در کاربرگ و اکسل.", "<b>۲٫۸</b> توضیح کیفی اثر اقدام‌ها و محاسبهٔ سهم فازهای قابل شمارش.", "<b>۲٫۷</b> بررسی ۴۵ کاربرگ با درصد ناقص و تکمیل مقایسه‌ها با شواهد خود گزارش.", "<b>۲٫۶</b> نمایش عملکرد تا پایان ۱۴۰۴ در برابر هدف همان دوره و هدف نهایی ۱۴۰۷، همراه با صورت و مخرج.", "<b>۲٫۵</b> تفکیک کاربرگ‌های رسیده به هدف و نمایش فاصلهٔ کاربرگ‌های زیر هدف در نمای کلی.", "<b>۲٫۴</b> شمار و فهرست اهداف کمی با تحقق پیش‌بینی‌شدهٔ بیش از ۹۰٪ تا پایان ۱۴۰۷.", "<b>۲٫۳</b> نمایش جداگانهٔ روند فعلی و اقدامات اصلاحی در کارت‌های سناریو و افزایش زمان پویانمایی آغازین.", "<b>۲٫۲</b> ارزیابی مستقل کدکس برای ارتباط و اثر اقدام‌ها و وزن کاربرگ‌ها.", "<b>۲٫۱</b> مرتب‌سازی و فیلتر ستونی در همهٔ جدول‌ها.", "<b>۲٫۰:</b> ارزیابی همهٔ اقدام‌ها (ارتباط، نوع و اثر هر اقدام، با امکان برچسب دستی)، اقدام‌های اصلاحی و جایگزین، سناریوهای ۱۴۰۵ تا ۱۴۰۷ با روند فعلی و با اقدامات اصلاحی، وزن پیشنهادی پروژه‌ها و شمارهٔ رسمی هر کاربرگ.", "<b>۱٫۱۴:</b> لوگوی رادار و پویانمایی ورود. دکمهٔ جمع کردن منو به پایین منو رفت و متن پایین منو هم تراز دوطرفه شد.", "<b>۱٫۱۳:</b> نمودار «درصد تحقق در برابر ریسک» چهار بخش نام‌دار، پویانمایی و راهنمای اندازه گرفت و برچسب‌های همهٔ نمودارها در جای درست نشستند.", "<b>۱٫۱۲:</b> منو در صفحه‌های پهن هم جمع می‌شود و انتخاب در مرورگر می‌ماند.", "<b>۱٫۱۱:</b> صفحهٔ راهنما اضافه شد.", "<b>۱٫۱۰:</b> متن‌های بلند گزارش در صفحه‌های پهن دوستونه شدند.", "<b>۱٫۹:</b> فاصله تا هدف ۱۴۰۷، کارنامهٔ دستگاه‌ها، فایل اکسل، پیوند با فیلتر، نقشهٔ واقعی استان، بازبینی کامل داده‌ها.", "<b>۱٫۸:</b> نمایش شمارهٔ نسخه.", "<b>پیش از ۱٫۸:</b> نخستین نسخهٔ هفت‌بخشی، جست‌وجوی فازی، فهرست‌های انتخاب جست‌وجوپذیر، تراز دوطرفهٔ متن‌ها و منوی سمت راست در همهٔ اندازه‌های صفحه."])}`)}
   </div>`;
 }
 
 /* ================= assessment: labelled actions, corrective actions, scenarios, weights ================= */
 // Codex assessed action relevance, supported numeric impacts and project weights.
 // The scenario trajectories and corrective recommendations have separate provenance.
-const enablingRole = {
-  finance: "تأمین منابع اجرای طرح", regulation: "فراهم‌کردن پیش‌نیاز قانونی",
-  planning: "آماده‌سازی برنامهٔ اجرا", coordination: "هماهنگی میان مجریان",
-  capacity: "تقویت توان اجرایی", monitoring: "فراهم‌کردن اطلاعات برای پیگیری",
-  investment: "فراهم‌کردن زیرساخت اجرا", promotion: "جلب مشارکت در طرح", operation: "پشتیبانی از اجرای طرح",
-};
+const impactSources = { report: "بر مبنای گزارش", codex: "برآورد کدکس", manual: "برآورد دستی" };
+function actionEffect(l) {
+  const original = l.machine || l;
+  if (l.manual && Number.isFinite(l.impact)) return { source: "manual", value: l.impact };
+  if (Number.isFinite(original.impact)) return { source: "report", value: original.impact };
+  return { source: "codex", value: original.impactEstimate };
+}
 function impactDescription(l) {
-  if (Number.isFinite(l.impact)) return sp(l.impact) + " واحد درصد";
-  switch (l.rel) {
-    case "direct": return "اثر مستقیم بر شاخص هدف";
-    case "enabling": return enablingRole[l.type] || "فراهم‌کردن پیش‌نیاز اجرا";
-    case "weak": return "ارتباط محدود با تحقق هدف";
-    case "counter": return "در تعارض با هدف یا پایداری طرح";
-    case "none": return "بدون پیوند مستند با شاخص هدف";
-  }
-  return "ارزیابی کیفی ثبت نشده";
+  const { source, value } = actionEffect(l);
+  return impactSources[source] + " · " + sp(value) + " واحد درصد";
 }
 const REL = [
   { k: "direct", label: "مستقیم", long: "مستقیم: خودِ شاخص هدف را تغییر می‌دهد", color: "var(--st-good)" },
@@ -1750,13 +1750,23 @@ function label(s, kind, i) {   // the reader's label where there is one, else th
 // A signed number kept left-to-right inside Persian text (an isolate), so the sign stays in front of the digits.
 const sp = (v) => (v == null || Number.isNaN(v) ? "–" : "\u2066" + (v > 0 ? "+" : v < 0 ? "−" : "") + fa(Math.abs(v)) + "\u2069");
 function effectStats(labels) {
-  const values = labels.map((l) => l.impact).filter(Number.isFinite);
-  return { count: values.length, total: values.length ? sum(values) : null };
+  const groups = {};
+  for (const key of Object.keys(impactSources)) groups[key] = { count: 0, total: 0, mean: null };
+  for (const l of labels) {
+    const { source, value } = actionEffect(l);
+    if (!Number.isFinite(value)) continue;
+    const group = groups[source];
+    group.total += value;
+    group.count++;
+    group.mean = group.total / group.count;
+  }
+  return groups;
 }
-function effectCoverage(estimated, all) {
-  return `${fa(estimated, 0)} از ${fa(all, 0)} اقدام با برآورد عددی`;
+function effectMeans(groups) {
+  return Object.entries(groups).filter(([, g]) => g.count).map(([key, g]) =>
+    impactSources[key] + " " + sp(g.mean) + " (" + fa(g.count, 0) + " اقدام)").join(" · ");
 }
-const relChip = (l) => l ? `<span class="rchip" style="--c:${RL[l.rel]?.color || "var(--st-none)"}"><i></i>${Number.isFinite(l.impact) ? esc(RL[l.rel]?.label || l.rel) + " · " : ""}${esc(impactDescription(l))}${l.manual ? " ✎" : ""}</span>` : "";
+const relChip = (l) => l ? `<span class="rchip" style="--c:${RL[l.rel]?.color || "var(--st-none)"}"><i></i>${esc(RL[l.rel]?.label || l.rel)} · ${esc(impactDescription(l))}${l.manual ? " ✎" : ""}</span>` : "";
 let scenarioW = store.get("yp-weight", "proposed");   // "equal" | "proposed"
 const clamp01 = (v) => Math.max(0, Math.min(100, v));
 function aggregate(list, key, year, weighted) {   // average % of the 1407 goal reached (each project counted up to 100)
@@ -1779,10 +1789,11 @@ function vAssess() {
   const parts = (rows) => REL.map((r) => ({ v: rows.filter((x) => x.l.rel === r.k).length, color: r.color, label: r.label }));
   const share = (rows, ks) => rows.length ? rows.filter((x) => ks.includes(x.l.rel)).length / rows.length * 100 : null;
   const manual = Object.keys(LABELS).length;
-  const types = Object.keys(ATYPE).map((k) => { const g = R.filter((x) => x.l.type === k); const effects = effectStats(g.map((x) => x.l)); return { label: ATYPE[k], key: k, value: g.length, display: fa(g.length, 0), small: `میانگین اثر ${sp(effects.count ? effects.total / effects.count : null)} · ${effectCoverage(effects.count, g.length)}`, stack: REL.map((r) => ({ v: g.filter((x) => x.l.rel === r.k).length, color: r.color, label: r.label })) }; }).filter((r) => r.value).sort((a, b) => b.value - a.value);
+  const types = Object.keys(ATYPE).map((k) => { const g = R.filter((x) => x.l.type === k); const effects = effectStats(g.map((x) => x.l)); return { label: ATYPE[k], key: k, value: g.length, display: fa(g.length, 0), small: `میانگین اثر · ${effectMeans(effects)}`, stack: REL.map((r) => ({ v: g.filter((x) => x.l.rel === r.k).length, color: r.color, label: r.label })) }; }).filter((r) => r.value).sort((a, b) => b.value - a.value);
   const ags = [...new Set(L.map((s) => s.agency))].map((a) => { const g = D0.filter((x) => x.s.agency === a); return { a, n: g.length, eff: share(g, ["direct", "enabling"]), effects: effectStats(g.map((x) => x.l)), counter: g.filter((x) => x.l.rel === "counter").length, none: g.filter((x) => x.l.rel === "none").length }; }).filter((x) => x.n).sort((a, b) => (b.eff ?? -1) - (a.eff ?? -1));
-  const shown = R.filter((x) => assessRel.has(x.l.rel)).sort((a, b) => (a.l.impact ?? Infinity) - (b.l.impact ?? Infinity));
-  return `<div class="page-head card-head"><div><h2>ارزیابی اقدام‌ها</h2><p>کدکس ارتباط اقدام‌های این ${fa(L.length, 0)} کاربرگ را با شاخص همان کاربرگ ارزیابی کرده است. اگر سهم اقدام از هدف قابل محاسبه باشد، آن را به واحد درصد می‌بینید. در سایر موارد، نقش اقدام با عبارت‌هایی مانند «تأمین منابع اجرای طرح» توضیح داده شده است. روی برچسب هر اقدام در کاربرگ بزنید تا آن را دستی عوض کنید.</p></div>
+  const shown = R.filter((x) => assessRel.has(x.l.rel) && (!effectFilter || actionEffect(x.l).source === effectFilter))
+    .sort((a, b) => actionEffect(a.l).value - actionEffect(b.l).value);
+  return `<div class="page-head card-head"><div><h2>ارزیابی اقدام‌ها</h2><p>کدکس ارتباط اقدام‌های این ${fa(L.length, 0)} کاربرگ را با شاخص همان کاربرگ ارزیابی کرده است. «بر مبنای گزارش» از مقدار کار، تعداد فاز یا سهم قابل انتساب در گزارش می‌آید. «برآورد کدکس» داوری دربارهٔ تغییر درصد تحقق هدف ۱۴۰۷ با اجرای اقدام در مقایسه با نبود آن است. برآورد اقدام باقی‌مانده مشروط به اجرای آن تا ۱۴۰۷ است. اقدام‌های مکمل و تکراری می‌توانند هم‌پوشانی داشته باشند. روی برچسب هر اقدام در کاربرگ بزنید تا آن را دستی عوض کنید.</p></div>
     <div class="card-actions"><button type="button" class="icon-btn xl-btn" data-xlsx="actions">دریافت اکسل همهٔ برچسب‌ها</button></div></div>
   <div class="grid kpis">
     ${kpi("اقدام برچسب‌خورده", fa(R.length, 0), `${fa(D0.length, 0)} انجام‌شده و ${fa(R0.length, 0)} باقی‌مانده`)}
@@ -1794,18 +1805,18 @@ function vAssess() {
   </div>
   <div class="grid cols-2">
     <div class="panel"><h3>ارتباط اقدام‌ها با هدف</h3><p class="hint">سهم هر برچسب در اقدام‌های انجام‌شده و باقی‌مانده.</p>${bars([{ label: "انجام‌شده", value: 1, max: 1, stack: parts(D0), display: fa(D0.length, 0) }, { label: "باقی‌مانده", value: 1, max: 1, stack: parts(R0), display: fa(R0.length, 0) }], { max: 1 })}<div class="legend">${REL.map((r) => `<span><i class="sw" style="background:${r.color}"></i>${r.long}</span>`).join("")}</div></div>
-    <div class="panel"><h3>نوع اقدام‌ها</h3><p class="hint">شمار هر نوع و ترکیب ارتباطش با هدف. میانگین اثر در هر گروه فقط بر پایهٔ اقدام‌های دارای برآورد عددی است.</p>${bars(types)}</div>
-    <div class="panel span-2"><h3>کارایی اقدام‌های دستگاه‌ها</h3><p class="hint">سهم اقدام‌های مستقیم یا زمینه‌ساز از میان اقدام‌های انجام‌شده محاسبه شده است. ستون «جمع اثرهای عدددار» فقط سهم‌های قابل برآورد را روی هدف‌های گوناگون جمع می‌کند. این جمع به معنی تحقق یک هدف مشترک نیست. دستگاهی با کاربرگ‌های بیشتر می‌تواند جمع بزرگ‌تری داشته باشد؛ برای مقایسه، اثر هر اقدام را در کاربرگ هدف خودش ببینید.</p>
-      <div class="tbl-wrap"><table><thead><tr><th>دستگاه</th><th>اقدام انجام‌شده</th><th>مستقیم یا زمینه‌ساز</th><th>جمع اثرهای عدددار (واحد درصد)</th><th>اقدام با اثر عددی</th><th>بی‌ارتباط</th><th>خلاف هدف</th></tr></thead><tbody>${ags.map((x) => `<tr style="cursor:default"><td>${esc(x.a)}</td><td class="n">${fa(x.n, 0)}</td><td class="n">${pct(x.eff)}</td><td class="n">${sp(x.effects.total)}</td><td class="n">${fa(x.effects.count, 0)}</td><td class="n">${fa(x.none, 0)}</td><td class="n">${fa(x.counter, 0)}</td></tr>`).join("")}</tbody></table></div></div>
+    <div class="panel"><h3>نوع اقدام‌ها</h3><p class="hint">شمار هر نوع و ترکیب ارتباطش با هدف. میانگین اثر در هر گروه به تفکیک منبع عدد، بر حسب واحد درصد آمده است.</p>${bars(types)}</div>
+    <div class="panel span-2"><h3>کارایی اقدام‌های دستگاه‌ها</h3><p class="hint">سهم اقدام‌های مستقیم یا زمینه‌ساز از میان اقدام‌های انجام‌شده محاسبه شده است. میانگین اثر اقدام‌ها بر هدف کاربرگ خودشان به واحد درصد و جداگانه برای هر منبع نمایش داده می‌شود.</p>
+      <div class="tbl-wrap"><table><thead><tr><th>دستگاه</th><th>اقدام انجام‌شده</th><th>مستقیم یا زمینه‌ساز</th>${Object.values(impactSources).map((v) => `<th>میانگین اثر · ${v}</th>`).join("")}<th>بی‌ارتباط</th><th>خلاف هدف</th></tr></thead><tbody>${ags.map((x) => `<tr style="cursor:default"><td>${esc(x.a)}</td><td class="n">${fa(x.n, 0)}</td><td class="n">${pct(x.eff)}</td>${Object.values(x.effects).map((g) => `<td class="n" data-value="${g.mean ?? ""}">${sp(g.mean)}</td>`).join("")}<td class="n">${fa(x.none, 0)}</td><td class="n">${fa(x.counter, 0)}</td></tr>`).join("")}</tbody></table></div></div>
   </div>
   <div class="panel" style="margin-top:14px"><div class="panel-head"><h3 id="alist">اقدام‌ها (${fa(shown.length, 0)})</h3><div class="theme-chips" style="margin:0">${REL.map((r) => `<button type="button" data-arel="${r.k}" aria-pressed="${assessRel.has(r.k)}">${r.label}</button>`).join("")}</div></div>
-    <p class="hint">ابتدا اقدام‌های دارای سهم عددی از کم به زیاد آمده‌اند. برای بقیه، برچسب نشان می‌دهد اقدام چگونه به هدف مربوط است. با دکمه‌ها برچسب‌های دیگر را هم ببینید.</p>
+    <div class="theme-chips" aria-label="منبع عدد اثر">${Object.entries({"": "همهٔ منابع", ...impactSources}).map(([k, v]) => `<button type="button" data-impact-source="${k}" aria-pressed="${effectFilter === k}">${v}</button>`).join("")}</div>
     <div class="statements">${shown.slice(0, stmtLimit).map((x) => `<div class="stmt"><span class="kind" style="background:color-mix(in srgb, ${RL[x.l.rel].color} 22%, transparent)">${x.kind === "done" ? "انجام‌شده" : "باقی‌مانده"}</span><div><p>${esc(x.t)}</p><p class="note">${relChip(x.l)} ${esc(ATYPE[x.l.type] || "")}${!x.l.manual && x.l.impactBasis ? " · " + esc(x.l.impactBasis) : ""}${x.l.note ? " — " + esc(x.l.note) : ""}</p><a data-ws="${esc(x.s.id)}" tabindex="0" role="button">${esc(code(x.s))} · ${esc(x.s.title)}</a></div></div>`).join("")}</div>
     ${shown.length > stmtLimit ? `<p class="note"><button type="button" class="link-btn" data-more="1">نمایش ${fa(Math.min(60, shown.length - stmtLimit), 0)} اقدام دیگر</button></p>` : ""}</div>
   <div class="panel" style="margin-top:14px"><h3>برچسب‌های دستی</h3><p class="hint">برچسب‌هایی که شما عوض کرده‌اید فقط در همین مرورگر می‌ماند. برای نگه‌داشتن یا فرستادن آن‌ها به همکاران، فایلشان را بگیرید و در مرورگر دیگر وارد کنید.</p>
     <div class="card-actions"><button type="button" class="icon-btn" data-lab="export">دریافت فایل برچسب‌های دستی (${fa(manual, 0)})</button><label class="icon-btn" for="lab-in" style="cursor:pointer">واردکردن فایل برچسب‌ها</label><input type="file" id="lab-in" accept="application/json,.json" hidden><button type="button" class="icon-btn" data-lab="clear">پاک کردن همهٔ برچسب‌های دستی</button></div></div>`;
 }
-let assessRel = new Set(["counter", "none"]);
+let assessRel = new Set(REL.map((r) => r.k)), effectFilter = "";
 
 function scenarioCard(title, current, corrected, detail) {
   return `<div class="kpi"><span>${title}</span>
@@ -1872,8 +1883,8 @@ function assessPanel(s) {
   const ser = [{ label: "روند فعلی", values: { 1404: s.gap?.progress ?? null, ...a.base }, color: "var(--st-critical)" }, { label: "با اقدامات اصلاحی", values: { 1404: s.gap?.progress ?? null, ...a.fix }, color: "var(--st-good)" }];
   const dropText = (d) => { const arr = d.kind === "done" ? s.done : s.remaining; return arr[d.i] ?? ""; };
   return `<div class="panel assess-box"><div class="panel-head"><h3>ارزیابی کدکس</h3><span class="tag">وزن پیشنهادی ${weightFormat.format(a.w)}</span></div>
-    <p class="gap-text">${esc(a.summary || "")}</p>
-    <div class="grid kpis" style="grid-template-columns:repeat(auto-fit,minmax(130px,1fr));margin:8px 0">${kpi("جمع اثرهای عدددار انجام‌شده", sp(doneEffects.total), effectCoverage(doneEffects.count, D0.length))}${kpi("جمع اثرهای عدددار باقی‌مانده", sp(remainingEffects.total), effectCoverage(remainingEffects.count, R0.length))}${kpi("۱۴۰۷ با روند فعلی", pct(a.base?.["1407"]), a.base_basis === "judgement" ? "برآورد با داوری" : "از عدد کاربرگ")}${kpi("۱۴۰۷ با اقدامات اصلاحی", pct(a.fix?.["1407"]), `افزوده ${sp((a.fix?.["1407"] ?? 0) - (a.base?.["1407"] ?? 0))}`)}</div>
+    <p class="gap-text">${esc(a.summary || "")}</p>${a.estimateBasis ? `<p class="note"><b>مبنای برآورد کدکس برای اثر اقدام‌ها</b> ${esc(a.estimateBasis)} برآورد اقدام باقی‌مانده به اجرای آن تا پایان ۱۴۰۷ وابسته است.</p>` : ""}
+    <div class="grid kpis" style="grid-template-columns:repeat(auto-fit,minmax(130px,1fr));margin:8px 0">${[["انجام‌شده", doneEffects], ["باقی‌مانده", remainingEffects]].map(([kind, groups]) => Object.entries(groups).filter(([, g]) => g.count).map(([key, g]) => kpi(`میانگین اثر ${kind} · ${impactSources[key]}`, sp(g.mean), `${fa(g.count, 0)} اقدام · واحد درصد`)).join("")).join("")}${kpi("۱۴۰۷ با روند فعلی", pct(a.base?.["1407"]), a.base_basis === "judgement" ? "برآورد با داوری" : "از عدد کاربرگ")}${kpi("۱۴۰۷ با اقدامات اصلاحی", pct(a.fix?.["1407"]), `افزوده ${sp((a.fix?.["1407"] ?? 0) - (a.base?.["1407"] ?? 0))}`)}</div>
     ${lineChart(ser, { years: ["1404", "1405", "1406", "1407"], mark: "1404", unit: "٪", height: 170 })}<div class="legend">${ser.map((x) => `<span><i class="sw line" style="background:${x.color}"></i>${x.label}</span>`).join("")}</div>
     <p class="note">سناریوی هر کاربرگ و پیشنهادهای اصلاحی از ارزیابی کلاود هستند.</p>${a.base_note ? `<p class="note">${esc(a.base_note)}</p>` : ""}
     ${(a.recommend || []).length ? `<h4 class="sub-h">اقدام‌های اصلاحی پیشنهادی</h4><ol class="rec">${a.recommend.map((r) => `<li><b>${esc(r.action)}</b><div class="m"><span class="tag">${esc(r.owner || "")}</span><span class="tag">آغاز ${faDigits(String(r.start || ""))}</span><span class="tag">${esc(COST[r.cost] || "")}</span><span class="tag">افزوده تا ۱۴۰۷: ${sp(r.gain?.["1407"])} واحد درصد</span><span class="tag">${esc(CONF[r.conf] || "")}</span></div><p class="note">${esc(r.why || "")}</p></li>`).join("")}</ol>` : ""}
@@ -1898,7 +1909,7 @@ function openLabelEditor(btn) {
   const l = label(s, kind, i) || {};
   const ed = document.createElement("div"); ed.className = "lbl-ed";
   ed.innerHTML = `<div class="seg" role="group" aria-label="ارتباط با هدف">${REL.map((r) => `<button type="button" data-er="${r.k}" aria-pressed="${l.rel === r.k}">${r.label}</button>`).join("")}</div>
-    <label>اثر بر هدف ۱۴۰۷ (واحد درصد، می‌تواند منفی باشد) <input type="number" step="any" placeholder="اختیاری" value="${l.impact ?? ""}" data-ei></label>
+    <label>اثر بر هدف ۱۴۰۷ (واحد درصد، می‌تواند منفی باشد) <input type="number" step="any" placeholder="${actionEffect(l.machine || l).value ?? ""}" value="${l.manual ? (l.impact ?? "") : ""}" data-ei></label>
     <label>یادداشت <input type="text" value="${esc(l.note || "")}" data-en placeholder="دلیل تغییر"></label>
     ${l.machine || !l.manual ? `<p class="note">برچسب ماشینی: ${esc(impactDescription(l.machine || l))} ${esc((l.machine || l).impactBasis || "")}</p>` : ""}
     <div class="card-actions"><button type="button" class="icon-btn xl-btn" data-es>ذخیره</button>${l.manual ? `<button type="button" class="icon-btn" data-ex>بازگشت به برچسب ماشینی</button>` : ""}<button type="button" class="icon-btn" data-ec>بستن</button></div>`;
@@ -1970,6 +1981,7 @@ document.getElementById("view").addEventListener("click", (e) => {
   if (act) { const a = act.dataset.act, k = act.dataset.key; if (a === "theme") { riskTheme = k; go("risks", "stmts"); } else setOnly(a, k); return; }
   const cty = t.closest("[data-county]"); if (cty) { const c = cty.dataset.county; F.county.has(c) ? F.county.delete(c) : (F.county.clear(), F.county.add(c)); changed(); return; }
   const me = t.closest("[data-metric]"); if (me) { mapMetric = me.dataset.metric; renderView(); return; }
+  const source = t.closest("[data-impact-source]"); if (source) { effectFilter = source.dataset.impactSource; renderView(); document.getElementById("alist")?.scrollIntoView({ block: "center" }); return; }
   const ar = t.closest("[data-arel]"); if (ar) { const k = ar.dataset.arel; assessRel.has(k) ? assessRel.delete(k) : assessRel.add(k); stmtLimit = 60; renderView(); document.getElementById("alist")?.scrollIntoView({ block: "start" }); return; }
   const wm = t.closest("[data-wmode]"); if (wm) { scenarioW = wm.dataset.wmode; store.set("yp-weight", scenarioW); renderView(); return; }
   const lab = t.closest("[data-lab]");
