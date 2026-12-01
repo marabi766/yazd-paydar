@@ -83,6 +83,15 @@ srv.listen(0, async () => {
   if (!(await count()).startsWith('۲۹')) note(`interact: set «29» shows ${await count()}`);
   await p.click('[data-set="all"]');
   await p.goto(url + '#explorer'); await p.waitForSelector('tbody tr');
+  const agreements = p.locator('#view tr[data-ws="ws-47"]');
+  for (const [percent, expected] of [['450', '۹ از ۲ یعنی ۴۵۰٪'], ['180', '۹ از ۵ یعنی ۱۸۰٪']]) {
+    if (await agreements.locator('td[data-value="' + percent + '"]').filter({hasText: expected}).count() !== 1)
+      note('incorrect agreement comparison for ' + percent);
+  }
+  await agreements.click();
+  if (!(await p.locator('#drawer .comparison').textContent()).includes('نسبت به هدف نهایی ۱۴۰۷: ۹ از ۵ یعنی ۱۸۰٪'))
+    note('worksheet drawer is missing the final agreement calculation');
+  await p.click('#dr-close');
   await p.click('th button[data-sort="ach"]'); await p.waitForTimeout(150);
   const firstAch = await p.textContent('tbody tr td:nth-child(4)');
   const table = p.locator('#view table');

@@ -182,6 +182,9 @@ body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-a
 /* bars (HTML): label | bar | value; bars grow from the right, as text does */
 .bars { display: flex; flex-direction: column; gap: 7px; }
 .bar-row { display: grid; grid-template-columns: minmax(150px, 40%) minmax(60px, 1fr) minmax(52px, auto); gap: 4px 12px; align-items: center; font-size: 12.5px; border-radius: 8px; padding: 3px 4px; }
+.comparison { display: grid; gap: 3px; margin-block: 5px; font-size: 12px; line-height: 1.8; text-align: start; }
+.comparison small { color: var(--muted); }
+.bar-row .comparison { grid-column: 1 / -1; margin: 0 0 5px; }
 .bar-row.click { cursor: pointer; }
 .bar-row.click:hover { background: var(--surface-2); }
 .bar-row .bl { min-width: 0; line-height: 1.45; }
@@ -485,7 +488,7 @@ function hideSplash(now) {
 document.getElementById("splash")?.addEventListener("click", () => hideSplash(true));
 addEventListener("keydown", (e) => { if (document.getElementById("splash") && !document.getElementById("splash").classList.contains("done")) hideSplash(true); }, { once: true });
 // Release number and date, shown at the foot of every page. Raise it with every change that is published.
-const APP_VERSION = { n: "2.5", date: "۱۴۰۵/۰۹/۱۰" };
+const APP_VERSION = { n: "2.6", date: "۱۴۰۵/۰۹/۱۰" };
 /* ================= helpers ================= */
 const NF = new Intl.NumberFormat("fa-IR", { maximumFractionDigits: 1 });
 const weightFormat = new Intl.NumberFormat("fa-IR", { maximumFractionDigits: 3 });
@@ -1007,20 +1010,20 @@ const fundL = (s) => FUNDS.find((f) => f.k === s.fund)?.label || "";
 // The tables a person can take away, each built from what the page shows (filters applied).
 const XLSX = {
   sheets(list, name, file) {
-    const H = ["صفحه", "مجموعه", "حوزه", "عنوان طرح یا پروژه", "واحد سنجش", "دستگاه متولی", "منبع مالی", "شهرستان‌ها", "عملکرد ۱۴۰۲", "عملکرد ۱۴۰۳", "عملکرد ۱۴۰۴", "هدف ۱۴۰۴", "هدف ۱۴۰۷", "درصد تحقق ۱۴۰۴", "درصد تحقق برنامه", "وضعیت تحقق", "فاصله تا ۱۴۰۷", "پیموده‌شده تا هدف (درصد)", "اقدام انجام‌شده", "اقدام باقی‌مانده", "ریسک", "مانع", "اقدامات باقی‌مانده", "ریسک‌ها", "موانع"];
+    const H = ["صفحه", "مجموعه", "حوزه", "عنوان طرح یا پروژه", "واحد سنجش", "دستگاه متولی", "منبع مالی", "شهرستان‌ها", "عملکرد ۱۴۰۲", "عملکرد ۱۴۰۳", "عملکرد ۱۴۰۴", "هدف ۱۴۰۴", "هدف ۱۴۰۷", "درصد تحقق ۱۴۰۴", "درصد تحقق برنامه", "وضعیت تحقق", "فاصله تا ۱۴۰۷", "پیموده‌شده تا هدف (درصد)", "اقدام انجام‌شده", "اقدام باقی‌مانده", "ریسک", "مانع", "اقدامات باقی‌مانده", "ریسک‌ها", "موانع", ...Object.values(comparisonLabels)];
     const R = list.map((s) => {
       const ind = s.rows[0]?.indicator ?? null, rs = s.rows.filter((r) => (r.indicator ?? null) === ind);
       const P = rs.find((r) => r.kind === "perf"), T = rs.find((r) => r.kind === "target");
       const raw = (r, y) => (r ? (r.num[y] ?? (r.raw[y] ?? "")) : "");
       return [s.page, s.set === "t" ? "هدف کمی" : s.scope, s.area, s.title, s.unit || "", s.agency, fundL(s), s.counties.join("، "), raw(P, "1402"), raw(P, "1403"), raw(P, "1404"), raw(T, "1404"), raw(T, "1407"),
         n2(s.ach1404), n2(s.achProg), statusL(s), s.gap ? GS[s.gap.status].label : "", s.gap ? n2(s.gap.progress) : "", s.done.length, s.remaining.length, s.risks.length, s.obstacles.length,
-        s.remaining.join("\n"), s.risks.join("\n"), s.obstacles.join("\n")];
+        s.remaining.join("\n"), s.risks.join("\n"), s.obstacles.join("\n"), ...comparisonExport(s)];
     });
     download(makeXlsx(name || "کاربرگ‌ها", H, R), file || "yazd-paydar-worksheets.xlsx");
   },
   gap(list) {
-    const H = ["صفحه", "عنوان", "دستگاه متولی", "واحد", "نوع هدف", "سال پایه", "مقدار پایه", "آخرین سال", "آخرین مقدار", "سال هدف", "هدف", "جمع انجام‌شده (انباشتی)", "جمع هدف (انباشتی)", "پیموده‌شده (درصد)", "سرعت فعلی در سال", "سرعت لازم در سال", "فعلی به لازم (درصد)", "برآورد سال هدف", "سال رسیدن (برآورد)", "وضعیت", "توضیح"];
-    const R = list.filter((s) => s.gap).map((s) => { const g = s.gap; return [s.page, s.title, s.agency, s.unit || "", g.type === "flow" ? "انباشتی" : "سطحی", g.base?.[0] ?? "", n2(g.base?.[1]), g.latest[0], n2(g.latest[1]), g.goalYear, n2(g.goal), n2(g.done), n2(g.total), n2(g.progress), n2(g.pace), n2(g.need), g.ratio == null ? "" : n2(g.ratio * 100), n2(g.projected), g.eta ? Math.ceil(g.eta) : "", GS[g.status].label, gapText(s)]; });
+    const H = ["صفحه", "عنوان", "دستگاه متولی", "واحد", "نوع هدف", "سال پایه", "مقدار پایه", "آخرین سال", "آخرین مقدار", "سال هدف", "هدف", "جمع انجام‌شده (انباشتی)", "جمع هدف (انباشتی)", "پیموده‌شده (درصد)", "سرعت فعلی در سال", "سرعت لازم در سال", "فعلی به لازم (درصد)", "برآورد سال هدف", "سال رسیدن (برآورد)", "وضعیت", "توضیح", ...Object.values(comparisonLabels)];
+    const R = list.filter((s) => s.gap).map((s) => { const g = s.gap; return [s.page, s.title, s.agency, s.unit || "", g.type === "flow" ? "انباشتی" : "سطحی", g.base?.[0] ?? "", n2(g.base?.[1]), g.latest[0], n2(g.latest[1]), g.goalYear, n2(g.goal), n2(g.done), n2(g.total), n2(g.progress), n2(g.pace), n2(g.need), g.ratio == null ? "" : n2(g.ratio * 100), n2(g.projected), g.eta ? Math.ceil(g.eta) : "", GS[g.status].label, gapText(s), ...comparisonExport(s)]; });
     download(makeXlsx("فاصله تا هدف ۱۴۰۷", H, R), "yazd-paydar-gap-1407.xlsx");
   },
   actions(list) {
@@ -1210,11 +1213,11 @@ function vOverview() {
       const width = Math.min(100, gap ? remaining : s.ach / 1.5);
       const info = [["درصد تحقق", pct(s.ach)], ["دستگاه", s.agency]];
       if (gap) info.push(["فاصله تا هدف", fa(remaining) + " واحد درصد"]);
-      return `<div class="bar-row click" data-ws="${esc(s.id)}" tabindex="0" role="button"${tipAttr(s.title, info)}><div class="bl"><span>${esc(s.title)}</span><em>${esc(s.agency)}</em></div><div class="track"><div class="fill" style="width:${width}%;background:${ST[s.status].color}"></div>${gap ? "" : '<div class="ref" style="right:66.67%"></div>'}</div><div class="bv">${gap ? fa(remaining) : pct(s.ach)}</div></div>`;
+      return `<div class="bar-row click" data-ws="${esc(s.id)}" tabindex="0" role="button"${tipAttr(s.title, info)}><div class="bl"><span>${esc(s.title)}</span><em>${esc(s.agency)}</em></div><div class="track"><div class="fill" style="width:${width}%;background:${ST[s.status].color}"></div>${gap ? "" : '<div class="ref" style="right:66.67%"></div>'}</div><div class="bv">${gap ? fa(remaining) : pct(s.ach)}</div>${comparisonBlock(s.comparisons?.[0])}</div>`;
     }).join("")}</div>`;
   };
   return `
-  <div class="page-head"><h2>تصویر کلی اجرای برنامه در سال ۱۴۰۴</h2><p>همهٔ عددها از کاربرگ‌های گزارش دبیرخانهٔ پایش برنامهٔ یزد پایدار (مهر ۱۴۰۵) خوانده شده و با فیلترهای بالا محدود می‌شود. «درصد تحقق» سنجهٔ اصلی گزارش، یعنی «درصد تحقق هدف برنامه» است: عملکرد تجمعی سال‌های آغاز برنامه بخش بر هدف همان سال‌ها. اگر کاربرگی آن را نداشت، «درصد تحقق هدف سال ۱۴۰۴» به جایش آمده است.</p></div>
+  <div class="page-head"><h2>تصویر کلی اجرای برنامه در سال ۱۴۰۴</h2><p>همهٔ عددها از کاربرگ‌های گزارش دبیرخانهٔ پایش برنامهٔ یزد پایدار (مهر ۱۴۰۵) خوانده شده و با فیلترهای بالا محدود می‌شود. رتبه‌بندی بر پایهٔ درصد تحقق درج‌شده در گزارش است. برای هر کاربرگ می‌توانید عملکرد تا پایان ۱۴۰۴ را هم با هدف همان دوره و هم با هدف نهایی ۱۴۰۷ مقایسه کنید.</p></div>
   <div class="grid kpis">
     ${kpi("کاربرگ", fa(L.length, 0), `${fa(T.length, 0)} هدف کمی و ${fa(S.length, 0)} بخشی و فرابخشی`)}
     ${kpi("دستگاه متولی", fa(agencies.size, 0), `${fa(new Set(L.map((s) => s.area)).size, 0)} حوزه و فصل`)}
@@ -1238,8 +1241,8 @@ function vOverview() {
       ${bars(themeRows, { onClick: "theme" })}</div>
     <div class="panel"><h3>منبع مالی و نوع طرح</h3><p class="hint">تیک‌های سربرگ کاربرگ. هر کاربرگ ممکن است هم «طرح» و هم «فعالیت» یا هم «کمی» و هم «کیفی» باشد.</p>
       ${bars(fundRows, { onClick: "fund", max: L.length })}<div style="height:14px"></div>${bars(typeRows, { max: L.length })}</div>
-    <div class="panel"><h3>کاربرگ‌های رسیده به هدف</h3><p class="hint">تا ۸ کاربرگ با بیشترین تحقق. خط‌چین نشانهٔ هدف ۱۰۰٪ است و طول نوار تا ۱۵۰٪ نمایش داده می‌شود.</p>${mini(met, false)}</div>
-    <div class="panel"><h3>بیشترین فاصله تا هدف</h3><p class="hint">تا ۸ کاربرگ زیر ۱۰۰٪. عدد کنار هر نوار نشان می‌دهد چند واحد درصد تا تحقق کامل باقی مانده است.</p>${mini(below, true)}</div>
+    <div class="panel"><h3>کاربرگ‌های رسیده به هدف</h3><p class="hint">تا ۸ کاربرگ با بیشترین درصد تحقق در گزارش. خط‌چین نشانهٔ هدف ۱۰۰٪ است و طول نوار تا ۱۵۰٪ نمایش داده می‌شود.</p>${mini(met, false)}</div>
+    <div class="panel"><h3>بیشترین فاصله تا هدف</h3><p class="hint">تا ۸ کاربرگ با تحقق کمتر از ۱۰۰٪ در گزارش. عدد کنار هر نوار نشان می‌دهد چند واحد درصد تا تحقق کامل باقی مانده است.</p>${mini(below, true)}</div>
   </div>`;
 }
 
@@ -1282,7 +1285,8 @@ function vTargets() {
     return `<button type="button" class="tcard" data-ws="${esc(s.id)}">
       <div class="meta"><span>${esc(s.agency)}</span>${pill(s.status)}</div>
       <h4>${esc(s.title)}</h4>
-      <div class="gauge-row"><div class="gauge"><i style="width:${w}%;background:${ST[s.status].color}"></i><i style="right:${100 / 1.5}%;width:2px;background:var(--text);opacity:.5;border-radius:0"></i></div><b class="num">${pct(s.ach)}</b></div>
+      <div class="gauge-row"><div class="gauge"><i style="width:${w}%;background:${ST[s.status].color}"></i><i style="right:${100 / 1.5}%;width:2px;background:var(--text);opacity:.5;border-radius:0"></i></div><b class="num" title="درصد تحقق در گزارش">${pct(s.ach)}</b></div>
+      ${comparisonBlock(s.comparisons?.[0])}
       ${ser.length ? lineChart(ser, { compact: true, height: 92, unit: "" }) : ""}
       <div class="counts"><span>انجام‌شده <b>${fa(s.done.length, 0)}</b></span><span>باقی‌مانده <b>${fa(s.remaining.length, 0)}</b></span><span>ریسک و مانع <b>${fa(s.risks.length + s.obstacles.length, 0)}</b></span>${s.unit ? `<span>${esc(s.unit)}</span>` : ""}</div>
     </button>`; }).join("")}</div>`).join("")}`;
@@ -1455,15 +1459,42 @@ function setupTables(root, scope) {
   });
 }
 
+const comparisonLabels = { period: "تا پایان ۱۴۰۴", final: "نسبت به هدف نهایی ۱۴۰۷" };
+const operandFormat = new Intl.NumberFormat("fa-IR", { maximumFractionDigits: 4 });
+function achievement(pair) {
+  const [actual, goal] = pair || [];
+  return actual != null && goal > 0 ? actual / goal * 100 : null;
+}
+function comparisonText(pair) {
+  const [actual, goal] = pair || [];
+  if (actual == null && goal == null) return "دادهٔ عددی کافی نیست";
+  const fmt = (v) => operandFormat.format(v);
+  if (actual == null) return "عملکرد نامشخص، هدف " + fmt(goal);
+  if (goal == null) return "عملکرد " + fmt(actual) + "، هدف نامشخص";
+  if (goal === 0) return fmt(actual) + " از ۰، درصد تعریف نمی‌شود";
+  return fmt(actual) + " از " + fmt(goal) + " یعنی " + pct(achievement(pair));
+}
+function comparisonBlock(c, detail = false) {
+  return `<div class="comparison">${c?.indicator ? `<strong>${esc(c.indicator)}</strong>` : ""}${Object.entries(comparisonLabels).map(([key, label]) => `<div>${label}: <b>${comparisonText(c?.[key])}</b></div>`).join("")}${detail && c ? `<small>${esc(c.basis)}</small>` : ""}</div>`;
+}
+function comparisonExport(s) {
+  return Object.keys(comparisonLabels).map((key) =>
+    (s.comparisons || []).map((c) => (c.indicator ? c.indicator + " ـ " : "") + comparisonText(c[key])).join("\n"));
+}
+const comparisonColumns = Object.entries(comparisonLabels).map(([key, label]) => ({
+  key, label, n: true, get: (s) => achievement(s.comparisons?.[0]?.[key]),
+  show: (s) => comparisonText(s.comparisons?.[0]?.[key]) + (s.comparisons?.[0]?.indicator ? `<small style="display:block">${esc(s.comparisons[0].indicator)}</small>` : ""),
+}));
 const COLS = [
   { key: "page", label: "شماره", n: true, get: (s) => s.no, show: (s) => `${esc(code(s))}<small style="display:block">ص ${fa(s.page, 0)}</small>` },
   { key: "title", label: "عنوان طرح یا پروژه", get: (s) => s.title, show: (s) => `<div class="t">${esc(s.title)}</div><small>${esc(s.area)}${s.unit ? " · " + esc(s.unit) : ""}</small>` },
   { key: "agency", label: "دستگاه متولی", get: (s) => s.agency, show: (s) => esc(s.agency) },
-  { key: "ach", label: "تحقق برنامه", n: true, get: (s) => s.ach, show: (s) => pct(s.ach) + (s.achBasis === "1404" ? "<small> (سال)</small>" : "") },
+  { key: "ach", label: "تحقق در گزارش", n: true, get: (s) => s.ach, show: (s) => pct(s.ach) + (s.achBasis === "1404" ? "<small> (سال)</small>" : "") },
   { key: "y04", label: "تحقق سال ۱۴۰۴", n: true, get: (s) => s.ach1404, show: (s) => pct(s.ach1404) },
   { key: "done", label: "انجام‌شده", n: true, get: (s) => s.done.length, show: (s) => fa(s.done.length, 0) },
   { key: "rem", label: "باقی‌مانده", n: true, get: (s) => s.remaining.length, show: (s) => fa(s.remaining.length, 0) },
   { key: "risk", label: "ریسک و مانع", n: true, get: (s) => s.risks.length + s.obstacles.length, show: (s) => fa(s.risks.length + s.obstacles.length, 0) },
+  ...comparisonColumns,
   { key: "status", label: "وضعیت", get: (s) => STATUS.findIndex((x) => x.k === s.status), show: (s) => pill(s.status) },
 ];
 function vExplorer() {
@@ -1627,8 +1658,8 @@ function vGap() {
       <div class="bars" style="max-height:620px;overflow-y:auto">${risky.slice(0, 40).map(bar).join("") || '<div class="empty">موردی نیست.</div>'}</div></div>
   </div>
   <div class="panel" style="margin-top:14px"><div class="panel-head"><h3>جدول فاصله تا هدف</h3><div class="theme-chips" style="margin:0"><button type="button" data-gapf="" aria-pressed="${!gapFilter}">همه</button>${GAP.map((g) => `<button type="button" data-gapf="${g.k}" aria-pressed="${gapFilter === g.k}">${g.label}</button>`).join("")}<button type="button" class="xl-btn" data-xlsx="gap">دریافت اکسل</button></div></div>
-    <div class="tbl-wrap" style="margin-top:10px"><table><thead><tr><th>صفحه</th><th>عنوان</th><th>نوع هدف</th><th>آخرین عملکرد</th><th>هدف</th><th>پیموده‌شده</th><th>سرعت فعلی در سال</th><th>سرعت لازم در سال</th><th>فعلی به لازم</th><th>وضعیت</th></tr></thead>
-    <tbody>${rows.map((s) => { const g = s.gap; return `<tr data-ws="${esc(s.id)}" tabindex="0"><td class="n">${fa(s.page, 0)}</td><td><div class="t">${esc(s.title)}</div><small>${esc(s.agency)}${s.unit ? " · " + esc(s.unit) : ""}</small></td><td>${g.type === "flow" ? "انباشتی" : "سطحی"}</td><td class="n" data-value="${g.latest[1]}">${fa(g.latest[1])}<small> (${faDigits(String(g.latest[0]))})</small></td><td class="n" data-value="${g.type === "flow" ? g.total : g.goal}">${g.type === "flow" ? fa(g.total) : fa(g.goal)}<small> (${faDigits(String(g.goalYear))})</small></td><td class="n">${pct(g.progress)}</td><td class="n">${g.pace == null ? "–" : fa(g.pace)}</td><td class="n">${g.need == null ? "–" : fa(g.need)}</td><td class="n" data-value="${g.corrected ? g.base1407 : (g.ratio == null ? "" : g.ratio * 100)}">${g.corrected ? `<small>اصلاح‌شده؛ ۱۴۰۷: ${pct(g.base1407)}</small>` : g.ratio == null ? "–" : pct(g.ratio * 100)}</td><td>${gpill(g.status)}</td></tr>`; }).join("")}</tbody></table></div></div>`;
+    <div class="tbl-wrap" style="margin-top:10px"><table><thead><tr><th>صفحه</th><th>عنوان</th><th>نوع هدف</th><th>آخرین عملکرد</th><th>هدف مدل روند</th><th>پیموده‌شده در مدل روند</th>${comparisonColumns.map((c) => `<th>${c.label}</th>`).join("")}<th>سرعت فعلی در سال</th><th>سرعت لازم در سال</th><th>فعلی به لازم</th><th>وضعیت</th></tr></thead>
+    <tbody>${rows.map((s) => { const g = s.gap; return `<tr data-ws="${esc(s.id)}" tabindex="0"><td class="n">${fa(s.page, 0)}</td><td><div class="t">${esc(s.title)}</div><small>${esc(s.agency)}${s.unit ? " · " + esc(s.unit) : ""}</small></td><td>${g.type === "flow" ? "انباشتی" : "سطحی"}</td><td class="n" data-value="${g.latest[1]}">${fa(g.latest[1])}<small> (${faDigits(String(g.latest[0]))})</small></td><td class="n" data-value="${g.type === "flow" ? g.total : g.goal}">${g.type === "flow" ? fa(g.total) : fa(g.goal)}<small> (${faDigits(String(g.goalYear))})</small></td><td class="n">${pct(g.progress)}</td>${comparisonColumns.map((c) => `<td data-value="${esc(c.get(s))}">${c.show(s)}</td>`).join("")}<td class="n">${g.pace == null ? "–" : fa(g.pace)}</td><td class="n">${g.need == null ? "–" : fa(g.need)}</td><td class="n" data-value="${g.corrected ? g.base1407 : (g.ratio == null ? "" : g.ratio * 100)}">${g.corrected ? `<small>اصلاح‌شده؛ ۱۴۰۷: ${pct(g.base1407)}</small>` : g.ratio == null ? "–" : pct(g.ratio * 100)}</td><td>${gpill(g.status)}</td></tr>`; }).join("")}</tbody></table></div></div>`;
 }
 
 function vGuide() {
@@ -1666,7 +1697,7 @@ function vGuide() {
   ${sec("outputs", "اکسل، چاپ و پیوند", li(["<b>دریافت اکسل:</b> در کاوشگر، فاصله تا هدف، ریسک‌ها و کارنامهٔ دستگاه‌ها. فایل راست‌به‌چپ است، سطر عنوانش ثابت می‌ماند و ستون‌ها فیلتر دارند. در هر بخش، همان کاربرگ‌هایی که با فیلترها روی صفحه‌اند در فایل می‌آیند.", "<b>چاپ یا ذخیرهٔ پی‌دی‌اف:</b> در کارنامهٔ هر دستگاه. منو و فیلترها در چاپ پنهان می‌شوند و صفحه برای برگهٔ A4 آماده می‌شود.", "<b>پیوند:</b> دکمهٔ «پیوند» در بالای صفحه نشانی همین نما را با همهٔ فیلترهایش کپی می‌کند. هر کس آن را باز کند، همین را می‌بیند. هر کاربرگ هم نشانی جداگانه‌ای دارد که با باز کردنش در نوار نشانی دیده می‌شود."]))}
   ${sec("data", "منبع داده و محدودیت‌ها", li([`منبع: ${esc(D.meta.source)}؛ ${esc(D.meta.publisher)}، ${esc(D.meta.date)}.`, "کاربرگ‌ها از روی تصویر صفحه‌های گزارش خوانده شده‌اند و همهٔ ۱۶۰ کاربرگ یک بار دیگر خانه‌به‌خانه با گزارش مقایسه شده‌اند.", "موضوع‌بندی ریسک‌ها و موانع ماشینی است و با واژه‌های کلیدی انجام شده؛ جای داوری کارشناس را نمی‌گیرد.", "برای دو کاربرگ (صفحه‌های ۲۰۷ و ۲۰۸)، پیوست گزارش شهرستانی نام نبرده است.", `مرز شهرستان‌ها: ${esc(D.map.attribution)}`]))}
   ${sec("keys", "میان‌برها", li(["<b>/</b> رفتن به کادر جست‌وجو", "<b>↑ و ↓</b> جابه‌جایی میان نتیجه‌های جست‌وجو، و <b>Enter</b> برای باز کردن نتیجه", "<b>Esc</b> بستن کاربرگ، فهرست یا منو", "دکمهٔ پوسته در بالای صفحه میان پوستهٔ سیستم، روشن و تیره می‌چرخد.", "دکمهٔ «جمع کردن منو» پایین منو، منو را به ستونی از نمادها تبدیل می‌کند تا جای بیشتری برای داشبورد بماند. نام هر بخش با نگه‌داشتن نشانگر روی نمادش دیده می‌شود."]))}
-  ${sec("versions", "نسخه‌ها", `<p>شمارهٔ نسخه پایین هر صفحه آمده است. هر تغییر منتشرشده، این شماره را یک پله بالا می‌برد.</p>${li(["<b>۲٫۵</b> تفکیک کاربرگ‌های رسیده به هدف و نمایش فاصلهٔ کاربرگ‌های زیر هدف در نمای کلی.", "<b>۲٫۴</b> شمار و فهرست اهداف کمی با تحقق پیش‌بینی‌شدهٔ بیش از ۹۰٪ تا پایان ۱۴۰۷.", "<b>۲٫۳</b> نمایش جداگانهٔ روند فعلی و اقدامات اصلاحی در کارت‌های سناریو و افزایش زمان پویانمایی آغازین.", "<b>۲٫۲</b> ارزیابی مستقل کدکس برای ارتباط و اثر اقدام‌ها و وزن کاربرگ‌ها.", "<b>۲٫۱</b> مرتب‌سازی و فیلتر ستونی در همهٔ جدول‌ها.", "<b>۲٫۰:</b> ارزیابی همهٔ اقدام‌ها (ارتباط، نوع و اثر هر اقدام، با امکان برچسب دستی)، اقدام‌های اصلاحی و جایگزین، سناریوهای ۱۴۰۵ تا ۱۴۰۷ با روند فعلی و با اقدامات اصلاحی، وزن پیشنهادی پروژه‌ها و شمارهٔ رسمی هر کاربرگ.", "<b>۱٫۱۴:</b> لوگوی رادار و پویانمایی ورود. دکمهٔ جمع کردن منو به پایین منو رفت و متن پایین منو هم تراز دوطرفه شد.", "<b>۱٫۱۳:</b> نمودار «درصد تحقق در برابر ریسک» چهار بخش نام‌دار، پویانمایی و راهنمای اندازه گرفت و برچسب‌های همهٔ نمودارها در جای درست نشستند.", "<b>۱٫۱۲:</b> منو در صفحه‌های پهن هم جمع می‌شود و انتخاب در مرورگر می‌ماند.", "<b>۱٫۱۱:</b> صفحهٔ راهنما اضافه شد.", "<b>۱٫۱۰:</b> متن‌های بلند گزارش در صفحه‌های پهن دوستونه شدند.", "<b>۱٫۹:</b> فاصله تا هدف ۱۴۰۷، کارنامهٔ دستگاه‌ها، فایل اکسل، پیوند با فیلتر، نقشهٔ واقعی استان، بازبینی کامل داده‌ها.", "<b>۱٫۸:</b> نمایش شمارهٔ نسخه.", "<b>پیش از ۱٫۸:</b> نخستین نسخهٔ هفت‌بخشی، جست‌وجوی فازی، فهرست‌های انتخاب جست‌وجوپذیر، تراز دوطرفهٔ متن‌ها و منوی سمت راست در همهٔ اندازه‌های صفحه."])}`)}
+  ${sec("versions", "نسخه‌ها", `<p>شمارهٔ نسخه پایین هر صفحه آمده است. هر تغییر منتشرشده، این شماره را یک پله بالا می‌برد.</p>${li(["<b>۲٫۶</b> نمایش عملکرد تا پایان ۱۴۰۴ در برابر هدف همان دوره و هدف نهایی ۱۴۰۷، همراه با صورت و مخرج.", "<b>۲٫۵</b> تفکیک کاربرگ‌های رسیده به هدف و نمایش فاصلهٔ کاربرگ‌های زیر هدف در نمای کلی.", "<b>۲٫۴</b> شمار و فهرست اهداف کمی با تحقق پیش‌بینی‌شدهٔ بیش از ۹۰٪ تا پایان ۱۴۰۷.", "<b>۲٫۳</b> نمایش جداگانهٔ روند فعلی و اقدامات اصلاحی در کارت‌های سناریو و افزایش زمان پویانمایی آغازین.", "<b>۲٫۲</b> ارزیابی مستقل کدکس برای ارتباط و اثر اقدام‌ها و وزن کاربرگ‌ها.", "<b>۲٫۱</b> مرتب‌سازی و فیلتر ستونی در همهٔ جدول‌ها.", "<b>۲٫۰:</b> ارزیابی همهٔ اقدام‌ها (ارتباط، نوع و اثر هر اقدام، با امکان برچسب دستی)، اقدام‌های اصلاحی و جایگزین، سناریوهای ۱۴۰۵ تا ۱۴۰۷ با روند فعلی و با اقدامات اصلاحی، وزن پیشنهادی پروژه‌ها و شمارهٔ رسمی هر کاربرگ.", "<b>۱٫۱۴:</b> لوگوی رادار و پویانمایی ورود. دکمهٔ جمع کردن منو به پایین منو رفت و متن پایین منو هم تراز دوطرفه شد.", "<b>۱٫۱۳:</b> نمودار «درصد تحقق در برابر ریسک» چهار بخش نام‌دار، پویانمایی و راهنمای اندازه گرفت و برچسب‌های همهٔ نمودارها در جای درست نشستند.", "<b>۱٫۱۲:</b> منو در صفحه‌های پهن هم جمع می‌شود و انتخاب در مرورگر می‌ماند.", "<b>۱٫۱۱:</b> صفحهٔ راهنما اضافه شد.", "<b>۱٫۱۰:</b> متن‌های بلند گزارش در صفحه‌های پهن دوستونه شدند.", "<b>۱٫۹:</b> فاصله تا هدف ۱۴۰۷، کارنامهٔ دستگاه‌ها، فایل اکسل، پیوند با فیلتر، نقشهٔ واقعی استان، بازبینی کامل داده‌ها.", "<b>۱٫۸:</b> نمایش شمارهٔ نسخه.", "<b>پیش از ۱٫۸:</b> نخستین نسخهٔ هفت‌بخشی، جست‌وجوی فازی، فهرست‌های انتخاب جست‌وجوپذیر، تراز دوطرفهٔ متن‌ها و منوی سمت راست در همهٔ اندازه‌های صفحه."])}`)}
   </div>`;
 }
 
@@ -1889,7 +1920,7 @@ function vAgencyCard() {
   <div class="grid cols-2">
     <div class="panel"><h3>وضعیت تحقق در برابر همهٔ دستگاه‌ها</h3><p class="hint">سهم هر وضعیت در کاربرگ‌های این دستگاه و در کل برنامه.</p>${bars([{ label: "این دستگاه", value: 1, max: 1, stack: statusParts(L), display: fa(L.length, 0) }, { label: "همهٔ دستگاه‌ها", value: 1, max: 1, stack: statusParts(SHEETS), display: fa(SHEETS.length, 0) }], { max: 1 })}${legendStatus()}</div>
     <div class="panel"><h3>مسیر تا هدف ۱۴۰۷</h3><p class="hint">برای کاربرگ‌هایی که هدف عددی ۱۴۰۷ و عملکرد دارند.</p>${withGap.length ? bars([{ label: "این دستگاه", value: 1, max: 1, stack: gparts, display: fa(withGap.length, 0) }], { max: 1 }) + `<div class="legend">${GAP.map((g) => `<span><i class="sw" style="background:${g.color}"></i>${g.icon} ${g.label}</span>`).join("")}</div>` : '<div class="empty">کاربرگی با هدف عددی ۱۴۰۷ ندارد.</div>'}</div>
-    <div class="panel span-2"><h3>کاربرگ‌ها</h3><div class="tbl-wrap" style="margin-top:8px"><table><thead><tr><th>صفحه</th><th>عنوان</th><th>حوزه</th><th>تحقق</th><th>وضعیت</th><th>تا ۱۴۰۷</th><th>انجام‌شده</th><th>باقی‌مانده</th><th>ریسک و مانع</th></tr></thead><tbody>${L.slice().sort(by((s) => s.page)).map((s) => `<tr data-ws="${esc(s.id)}" tabindex="0"><td class="n">${fa(s.page, 0)}</td><td><div class="t">${esc(s.title)}</div></td><td>${esc(s.area)}</td><td class="n">${pct(s.ach)}</td><td>${pill(s.status)}</td><td>${s.gap ? gpill(s.gap.status) : "–"}</td><td class="n">${fa(s.done.length, 0)}</td><td class="n">${fa(s.remaining.length, 0)}</td><td class="n">${fa(s.risks.length + s.obstacles.length, 0)}</td></tr>`).join("")}</tbody></table></div></div>
+    <div class="panel span-2"><h3>کاربرگ‌ها</h3><div class="tbl-wrap" style="margin-top:8px"><table><thead><tr><th>صفحه</th><th>عنوان</th><th>حوزه</th><th>تحقق در گزارش</th>${comparisonColumns.map((c) => `<th>${c.label}</th>`).join("")}<th>وضعیت</th><th>چشم‌انداز ۱۴۰۷</th><th>انجام‌شده</th><th>باقی‌مانده</th><th>ریسک و مانع</th></tr></thead><tbody>${L.slice().sort(by((s) => s.page)).map((s) => `<tr data-ws="${esc(s.id)}" tabindex="0"><td class="n">${fa(s.page, 0)}</td><td><div class="t">${esc(s.title)}</div></td><td>${esc(s.area)}</td><td class="n">${pct(s.ach)}</td>${comparisonColumns.map((c) => `<td data-value="${esc(c.get(s))}">${c.show(s)}</td>`).join("")}<td>${pill(s.status)}</td><td>${s.gap ? gpill(s.gap.status) : "–"}</td><td class="n">${fa(s.done.length, 0)}</td><td class="n">${fa(s.remaining.length, 0)}</td><td class="n">${fa(s.risks.length + s.obstacles.length, 0)}</td></tr>`).join("")}</tbody></table></div></div>
     ${themeRows.length ? `<div class="panel span-2"><h3>موضوع ریسک‌ها و موانع</h3><p class="hint">شمار کاربرگ‌های این دستگاه که به هر موضوع اشاره کرده‌اند.</p>${bars(themeRows)}</div>` : ""}
     ${byWs("remaining", "اقدامات باقی‌مانده")}
     ${byWs("obstacles", "موانع")}
@@ -1984,7 +2015,8 @@ function openSheet(id, fromHash) {
     <div class="drawer-head"><div><div class="eyebrow">${s.set === "t" ? `هدف کمی ${fa(s.no, 0)} از ۲۹` : `کاربرگ ${esc(s.scope || "بخشی")} ${fa(s.no, 0)} از ۱۳۱`} · صفحهٔ ${fa(s.page, 0)} گزارش</div><h2 id="dr-title">${esc(s.title)}</h2></div>
       <button class="icon-btn" type="button" id="dr-close" aria-label="بستن"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div>
     <div class="chips-row">${pill(s.status)}<span class="tag">${esc(s.area)}</span><span class="tag">${esc(s.agency)}</span>${s.unit ? `<span class="tag">واحد: ${esc(s.unit)}</span>` : ""}${s.quant ? '<span class="tag">کمی</span>' : ""}${s.qual ? '<span class="tag">کیفی</span>' : ""}${s.project ? '<span class="tag">طرح</span>' : ""}${s.activity ? '<span class="tag">فعالیت</span>' : ""}<span class="tag">${esc(FUNDS.find((f) => f.k === s.fund)?.label || "")}</span></div>
-    <div class="grid kpis" style="grid-template-columns:repeat(auto-fit,minmax(140px,1fr))">${kpi("درصد تحقق هدف ۱۴۰۴", pct(s.ach1404))}${kpi("درصد تحقق هدف برنامه", pct(s.achProg))}${kpi("اقدام انجام‌شده", fa(s.done.length, 0), `${fa(s.remaining.length, 0)} باقی‌مانده`)}${kpi("ریسک و مانع", fa(s.risks.length + s.obstacles.length, 0))}</div>
+    <div class="grid kpis" style="grid-template-columns:repeat(auto-fit,minmax(140px,1fr))">${kpi("تحقق سال ۱۴۰۴ در گزارش", pct(s.ach1404))}${kpi("تحقق تجمعی در گزارش", pct(s.achProg))}${kpi("اقدام انجام‌شده", fa(s.done.length, 0), `${fa(s.remaining.length, 0)} باقی‌مانده`)}${kpi("ریسک و مانع", fa(s.risks.length + s.obstacles.length, 0))}</div>
+    <section class="panel"><h3>عملکرد تا پایان ۱۴۰۴ در مقایسه با دو هدف</h3>${(s.comparisons?.length ? s.comparisons : [null]).map((c) => comparisonBlock(c, true)).join("")}</section>
     ${flagText(s).map((t) => `<p class="flag">⚠ ${t}</p>`).join("")}
     ${assessPanel(s)}
     ${s.gap ? `<div class="panel gap-box"><div class="panel-head"><h3>فاصله تا هدف ${faDigits(String(s.gap.goalYear))}</h3>${gpill(s.gap.status)}</div><p class="gap-text">${esc(gapText(s))}</p></div>` : ""}

@@ -213,6 +213,131 @@ def gap_to_1407(title: str, rows: list[dict]) -> dict | None:
     return out
 
 
+# These worksheets assign a quantity of work to each year. The other numeric
+# rows generally describe the level of an indicator (beds, coverage, etc.).
+ADDITIVE_PAGES = {
+    27, 30, 47, 49, 59, 90, 92, 94, 100, 104, 107, 109, 114, 116, 117, 118,
+    120, 121, 122, 123, 124, 125, 126, 128, 129, 130, 132, 134, 135, 136,
+    139, 140, 143, 145, 150, 151, 153, 154, 155, 156, 157, 158, 159, 160,
+    165, 167, 171, 172, 174, 175, 176, 177, 178, 179, 180, 181, 182,
+    183, 184, 185, 186, 201, 209, 212, 213, 215, 217, 218, 219, 220, 221,
+    235, 237, 239, 240, 241, 247,
+}
+# Physical totals that include the work already in place in the base year.
+INSTALLED_GOALS = {27: 11, 116: 273, 118: 24, 136: 218, 140: 200, 143: 195,
+                   145: 141, 150: 130, 151: 28.5, 153: 27.5, 154: 105,
+                   155: 15, 156: 84, 157: 123, 158: 65, 159: 35}
+PROGRAM_YEARS = ("1403", "1404", "1405", "1406", "1407")
+
+
+def total_of(values):
+    return sum(values) if all(v is not None for v in values) else None
+
+
+def comparisons(page, rows):
+    result = []
+    for perf in (r for r in rows if r["kind"] == "perf"):
+        ind = perf["indicator"]
+        common_target = (page == 41 and ind == "مجموع عملکرد") or (page == 49 and ind == "صدور گواهینامه")
+        target = next((r for r in rows if r["kind"] == "target" and
+                       (r["indicator"] == ind or (common_target and not r["indicator"]))), None)
+        p = perf["num"]
+        if page in {11, 15, 187}:
+            p = next((r["num"] for r in rows if r["kind"] == "perf_adj"), p)
+        t = target["num"] if target else {}
+        actual = final_actual = p.get("1404")
+        plan, final = t.get("1404"), t.get("1407")
+        basis = "مقدار شاخص در سال ۱۴۰۴"
+        if page in ADDITIVE_PAGES or (page == 233 and ind == "تعداد"):
+            actual = final_actual = total_of([p.get(y) for y in PROGRAM_YEARS[:2]])
+            plan = total_of([t.get(y) for y in PROGRAM_YEARS[:2]])
+            final = total_of([t.get(y) for y in PROGRAM_YEARS])
+            basis = "مجموع عملکرد سال‌های ۱۴۰۳ و ۱۴۰۴"
+            if page in INSTALLED_GOALS:
+                final_actual = total_of([p.get("1402"), actual])
+                final = INSTALLED_GOALS[page]
+                basis += "؛ برای مقایسه با کل طرح، عملکرد سال پایه هم منظور شده است."
+            elif page == 117:
+                # The 403-km total includes 115 km scheduled for 1408.
+                final = num(target["cum"]) - t["1408"]
+                final_actual = total_of([p.get("1402"), actual])
+                basis += "؛ هدف ۱۴۰۷ با احتساب سال پایه و کسر سهم ۱۴۰۸ از کل مسیر."
+            elif page in {134, 135, 186, 239} or (page == 233 and ind == "تعداد"):
+                final = sum(v for y in PROGRAM_YEARS if (v := t.get(y)) is not None)
+            elif page == 179:
+                final = 1
+            elif page == 201:
+                final = num(target["cum"])
+                final_actual = total_of([p.get("1402"), actual])
+                basis += "؛ هدف کل مراکز، سال پایه را هم دربر می‌گیرد."
+            elif page == 114:
+                final = 15000  # title in millions, source figures in thousands of trees
+            if page in {94, 100, 145, 150} and actual is None:
+                # The report supplies the subtotal despite a missing annual cell.
+                subtotal = num(perf.get("cum"))
+                if page in {145, 150}:
+                    final_actual = subtotal
+                    actual = subtotal - p["1402"] if subtotal is not None else None
+                else:
+                    actual = final_actual = subtotal
+        elif page in {17, 20, 25, 112, 168, 173, 236}:
+            actual = total_of([p.get(y) for y in PROGRAM_YEARS[:2]])
+            plan = total_of([t.get(y) for y in PROGRAM_YEARS[:2]])
+            final = {17: 2000000, 112: 200}.get(page, final)
+            basis = "برای برنامه تا ۱۴۰۴، مجموع دو سال؛ برای هدف سالانهٔ نهایی، عملکرد سال ۱۴۰۴"
+        elif page in {32, 162, 45}:
+            actual = final_actual = total_of([p.get(y) for y in ("1402", "1403", "1404")])
+            basis = "پوشش تا پایان ۱۴۰۴ با احتساب سال پایه"
+            if page == 45:
+                final = plan
+            else:
+                final = round(plan * 0.6) if plan is not None else None
+                plan = None  # population is the reference population, not a coverage milestone
+                basis += "؛ هدف نهایی پوشش ۶۰٪ جمعیت مبناست."
+        elif page in {37, 39, 43, 51, 56}:
+            base = p.get("1400" if page == 56 else "1402")
+            if page == 43 and base is not None:
+                final = base * 0.4
+            actual, plan, final = [base - v if v is not None and base is not None else None
+                                   for v in (actual, plan, final)]
+            final_actual = actual
+            basis = "میزان کاهش نسبت به سال پایه"
+        elif page == 28:
+            actual = final_actual = num(perf.get("cum"))
+            final = 0.3 * plan if plan is not None else None
+            plan = None
+            basis = "میلیون تن بازیافت‌شده؛ هدف نهایی ۳۰٪ از ۳٬۵۰۰ میلیون تن باطله است."
+        elif page == 58:
+            final_actual = 100 * actual / plan if actual is not None and plan else None
+            actual, plan, final = final_actual, None, 30
+            basis = "سهم محقق‌شده تا پایان ۱۴۰۴، به درصد؛ هدف نهایی ۳۰٪ است."
+        elif page == 35:
+            actual = final_actual = num(perf.get("cum"))
+            plan = total_of([t.get(y) for y in PROGRAM_YEARS[:2]])
+            final = 976016 * 0.5  # area of critical dust sources in the worksheet note
+            basis = "سطح تثبیت‌شده با احتساب سال پایه؛ هدف نهایی نصف ۹۷۶٬۰۱۶ هکتار است."
+        elif page == 23:
+            final = 40
+        elif page == 111:
+            final = 50
+        elif page in {149, 170, 211, 222}:
+            final = {149: 100, 170: 1, 211: 4, 222: 1}[page]
+        elif page in {147, 223, 224, 226, 227, 228, 229, 230, 231, 233, 242, 243, 244}:
+            final = max((t[y] for y in PROGRAM_YEARS if t.get(y) is not None), default=None)
+        elif page == 246 and ind == "درصد":
+            final = 100
+        if (page in {41, 49} and not common_target) or page == 54:
+            basis = "هدف و عملکرد هم‌واحد برای این ردیف ثبت نشده است."
+        if page in {11, 15, 187}:
+            basis += " به قیمت ثابت"
+        result.append(dict(indicator=ind, basis=basis, period=[actual, plan], final=[final_actual, final]))
+    if page == 41:
+        result.sort(key=lambda c: c["indicator"] != "مجموع عملکرد")
+    if page == 49:
+        result.sort(key=lambda c: c["indicator"] != "صدور گواهینامه")
+    return result
+
+
 def status_of(a: float | None) -> str:
     if a is None:
         return "na"
@@ -355,6 +480,7 @@ def main() -> int:
                 "fund": "both" if fp and fv else "public" if fp else "private" if fv else "none",
                 "counties": county_by_page.get(w["page"], []),
                 "rows": rows, "achRaw": achraw, "achByInd": by_ind, "ach1404": a04, "achProg": ap, "ach": ach,
+                "comparisons": comparisons(w["page"], rows),
                 "achBasis": "program" if ap is not None else ("1404" if a04 is not None else None),
                 "status": status_of(ach),
                 **{k: sec[k] for k in ("done", "remaining", "risks", "obstacles", "success", "notes", "other")},
